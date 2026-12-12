@@ -9,7 +9,7 @@ Considerei como leitor o aplicador ABA, com o passo 4 em nível estrito. Mudei s
 5. Registre na folha de sessão o item usado em cada bloco.
 6. Ao fim da sessão, guarde os itens fora do alcance do aprendiz.
 
-Salvei o mesmo texto em troca_reforcador_v2.md.
+Salvei este texto em troca_reforcador_v2.md.
 
 No passo 4, a voz passiva ("deve ser feita a troca") virou imperativo, como nos outros passos, e a obrigação continua a mesma. Tirei "garantindo a continuidade do engajamento" porque diz a finalidade e não muda o que o aplicador faz. "De maneira adequada" saiu porque não dizia como trocar.
 
