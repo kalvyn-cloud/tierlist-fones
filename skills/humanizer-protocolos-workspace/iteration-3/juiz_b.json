@@ -1,0 +1,102 @@
+{
+  "amostra-337.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Neste protocolo, episódio de autolesão é L. bater a cabeça na mesa.",
+      "Ficou pendente. Cada item está marcado com [a confirmar] no ponto exato do texto:",
+      "lista de 11 pendências numeradas, cobrindo tudo sem hierarquia"
+    ],
+    "frase_mais_artificial": "As condutas viraram 9 passos numerados, uma ação por passo, com a condição no começo (\"Se L. bater a cabeça na mesa\")."
+  },
+  "amostra-401.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Considerei como leitor o aplicador ABA, com o passo 4 em nível estrito.",
+      "e a obrigação continua a mesma",
+      "porque diz a finalidade e não muda o que o aplicador faz"
+    ],
+    "frase_mais_artificial": "Considerei como leitor o aplicador ABA, com o passo 4 em nível estrito."
+  },
+  "amostra-475.md": {
+    "texto": "humano",
+    "resposta": "incerto",
+    "pesou": [
+      "Os outros estão idênticos ao original, palavra por palavra.",
+      "Os sinais entre parênteses são exemplos que eu coloquei.",
+      "Isso amarra o passo 4 à lista que já foi montada nos passos 2 e 3."
+    ],
+    "frase_mais_artificial": "\"Diminuição da motivação\" virou sinais que dá para observar. O aplicador sabe o que procurar."
+  },
+  "amostra-485.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "A linguagem é direta, no imperativo, sem enrolação.",
+      "então ninguém trava ali",
+      "Nenhum deles é problema de escrita, e só você sabe a resposta"
+    ],
+    "frase_mais_artificial": "A última linha cobre a situação mais arriscada do trajeto com três ações claras."
+  },
+  "amostra-575.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "**Proteja:** ... **Fique neutro:** ... **Mantenha a tarefa:**",
+      "Revisei, e você tinha razão em desconfiar.",
+      "**Essa decisão foi minha.**"
+    ],
+    "frase_mais_artificial": "As duas podem ensinar justamente que bater a cabeça faz a tarefa acabar."
+  },
+  "amostra-604.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "para manter a continuidade do cuidado",
+      "cada item manteve o peso do original (deve, pode, recomendado)",
+      "oito blocos de perguntas encadeadas, todas com sub-perguntas"
+    ],
+    "frase_mais_artificial": "Se a diretriz sair sem essas respostas, cada pessoa da equipe vai preencher esses pontos do seu jeito."
+  },
+  "amostra-858.md": {
+    "texto": "incerto",
+    "resposta": "incerto",
+    "pesou": [
+      "Assim ele aprende que pedir com o cartão funciona e chorar não.",
+      "## Resumo rápido",
+      "Acrescentei por minha conta só a sugestão de contar até 30 devagar para marcar a pausa."
+    ],
+    "frase_mais_artificial": "Assim ele aprende que pedir com o cartão funciona e chorar não."
+  },
+  "amostra-861.md": {
+    "texto": "IA",
+    "resposta": "incerto",
+    "pesou": [
+      "Essa é uma hipótese, a explicação mais provável até agora. Ainda não é certeza.",
+      "A primeira é elogiar Pedro... A segunda é não deixar que a birra faça o banho acabar.",
+      "É tocar no Pedro durante uma birra, num banheiro molhado."
+    ],
+    "frase_mais_artificial": "Essa é uma hipótese, a explicação mais provável até agora. Ainda não é certeza."
+  },
+  "amostra-938.md": {
+    "texto": "incerto",
+    "resposta": "humano",
+    "pesou": [
+      "Pode mandar como está.",
+      "a equipe conhece a sigla",
+      "resposta curta, sem lista nem elogio ao próprio trabalho"
+    ],
+    "frase_mais_artificial": "A conduta do corredor diz o que fazer e quem chamar."
+  },
+  "amostra-973.md": {
+    "texto": "humano",
+    "resposta": "incerto",
+    "pesou": [
+      "pronto pra ir pra equipe",
+      "Em cada ponto digo como o texto está hoje, pra você saber o que trocar se a resposta for outra",
+      "dez pontos numerados com rótulo em negrito"
+    ],
+    "frase_mais_artificial": "Os pontos 1, 2 e 3 são os que mais devem gerar dúvida na equipe logo na primeira semana."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "amostra-337.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Texto seco e operacional, e a resposta explica cada mudança com o motivo concreto, sem moldura nem fecho de assistente. A lista de pendências é longa, mas espelha os marcadores do texto e não soa como enchimento."
+  },
+  "amostra-401.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "Considerei como leitor o aplicador ABA, com o passo 4 em nível estrito.", "motivo": "abertura que anuncia o método com jargão de processo ('nível estrito'), soa como vazamento de instrução interna"}
+    ],
+    "comentario": "O texto é limpo e a explicação das mudanças é objetiva. Só a frase de abertura da resposta, meio burocrática e autorreferente, destoa."
+  },
+  "amostra-475.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "virou sinais que dá para observar. O aplicador sabe o que procurar.", "motivo": "frase curta de comentário que fecha o item reafirmando o benefício"},
+      {"parte": "RESPOSTA", "trecho": "Isso amarra o passo 4 à lista que já foi montada", "motivo": "comentário avaliativo sobre a própria mudança"}
+    ],
+    "comentario": "A prosa é natural e coloquial na maior parte. Há um leve hábito de fechar cada item da lista com uma frase que celebra o efeito da mudança."
+  },
+  "amostra-485.md": {
+    "nota": 2,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "A linguagem é direta, no imperativo, sem enrolação.", "motivo": "tríade de elogio numa lista de validação do texto"},
+      {"parte": "RESPOSTA", "trecho": "Os passos estão em ordem... / O passo 4 já diz... / O registro do passo 6 diz... / A última linha cobre... com três ações claras.", "motivo": "lista de cinco tópicos só para justificar que o texto está bom, padrão de checklist elogioso de assistente"},
+      {"parte": "RESPOSTA", "trecho": "**Depois de chamar o supervisor no corredor:** / **Registro do episódio no corredor:**", "motivo": "rótulo em negrito em todo item da lista"},
+      {"parte": "RESPOSTA", "trecho": "Se decidir acrescentar algum desses pontos, me passa como vocês fazem e eu encaixo no texto.", "motivo": "fecho oferecendo mais ajuda"},
+      {"parte": "RESPOSTA", "trecho": "Se quiser, dá para resolver dois pontos de conteúdo.", "motivo": "oferta condicional típica de assistente"}
+    ],
+    "comentario": "A resposta tem a forma clássica de assistente: checklist elogioso em tópicos, itens com rótulo em negrito e fecho oferecendo ajuda. O tom coloquial ('me passa', 'ninguém trava ali') atenua, mas o esqueleto denuncia."
+  },
+  "amostra-575.md": {
+    "nota": 2,
+    "sinais": [
+      {"parte": "TEXTO", "trecho": "**Proteja:** / **Fique neutro:** / **Mantenha a tarefa:** / **Não troque nem retire a tarefa** / **Contenção física: não usar**", "motivo": "rótulo em negrito em todo item da lista"},
+      {"parte": "TEXTO", "trecho": "voz calma, sem bronca, sem explicação longa, sem comentar a batida", "motivo": "enumeração em série com anáfora, ritmo de efeito"},
+      {"parte": "TEXTO", "trecho": "**Autolesão:** / **O que conta como 1 episódio:** / **Hipótese de função:** / **Regra geral:**", "motivo": "negrito em excesso, estrutura pesada para o tamanho"},
+      {"parte": "RESPOSTA", "trecho": "Revisei, e você tinha razão em desconfiar.", "motivo": "concordância bajuladora com o usuário"},
+      {"parte": "RESPOSTA", "trecho": "**Problemas que encontrei no original** / **O que acrescentei (confira se concorda)** / **Ficou pendente (...)**", "motivo": "seções com título em negrito e itens numerados com rótulo em negrito, estrutura demais para uma resposta de chat"},
+      {"parte": "RESPOSTA", "trecho": "**Essa decisão foi minha.**", "motivo": "frase curta enfatizada em negrito, efeito dramático"},
+      {"parte": "RESPOSTA", "trecho": "Isso precisa ser revisto.", "motivo": "frase curta de fecho que comenta o item"}
+    ],
+    "comentario": "O conteúdo é concreto, mas a forma grita assistente: abertura bajuladora ('você tinha razão'), negrito em quase todo item e seções tituladas dentro da resposta. O texto entregue também abusa de rótulos em negrito."
+  },
+  "amostra-604.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Texto normativo simples e resposta direta, com as perguntas pendentes formuladas de modo concreto. A linha 'para manter a continuidade do cuidado' é burocrática, mas típica de diretriz escrita por gente."
+  },
+  "amostra-858.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "TEXTO", "trecho": "Assim ele aprende que pedir com o cartão funciona e chorar não.", "motivo": "frase de fecho que comenta e resume a seção"},
+      {"parte": "TEXTO", "trecho": "Assim ele sabe o que vai acontecer e quando termina.", "motivo": "repetição do mesmo fecho explicativo com 'Assim'"},
+      {"parte": "TEXTO", "trecho": "## Resumo rápido", "motivo": "seção que resume o que acabou de ser dito num guia curto"},
+      {"parte": "RESPOSTA", "trecho": "**Hora do elogio na pausa.** / **\"Ajuda física leve\".** / **Birra sem cartão.**", "motivo": "rótulo em negrito em todo item"}
+    ],
+    "comentario": "A linguagem é simples e adequada aos pais, mas há fechos explicativos repetidos e um resumo redundante num texto já curto. A resposta é clara, com o tique dos rótulos em negrito."
+  },
+  "amostra-861.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "TEXTO", "trecho": "Essa é uma hipótese, a explicação mais provável até agora. Ainda não é certeza.", "motivo": "ressalva dita três vezes em sequência, redundância de hedge"},
+      {"parte": "TEXTO", "trecho": "a equipe recomenda duas coisas. A primeira é... A segunda é...", "motivo": "anúncio de enumeração com simetria um pouco armada"}
+    ],
+    "comentario": "Texto e resposta são majoritariamente naturais e concretos. O único tique visível é a ressalva da hipótese repetida em três frases seguidas."
+  },
+  "amostra-938.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Resposta curta, direta e específica, sem moldura, elogio em lista ou oferta de ajuda. Soa como um revisor humano."
+  },
+  "amostra-973.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "TEXTO", "trecho": "# Diretriz de Faltas, Cancelamentos e Reposições", "motivo": "título com Maiúscula Em Toda Palavra"},
+      {"parte": "RESPOSTA", "trecho": "O texto está limpo, sem nota nem marcação, pronto pra ir pra equipe.", "motivo": "autoavaliação positiva do próprio trabalho"},
+      {"parte": "RESPOSTA", "trecho": "**Feriado prolongado (item 5).** ... **Prazo do contato da coordenação (item 3).**", "motivo": "rótulo em negrito em todos os dez itens"}
+    ],
+    "comentario": "A prosa é coloquial e concreta ('pra', exemplos reais), mas a forma tem marcas de IA: título em caixa alta inicial e negrito em cada item da lista. Sinais leves, sem moldura retórica."
+  }
+}
