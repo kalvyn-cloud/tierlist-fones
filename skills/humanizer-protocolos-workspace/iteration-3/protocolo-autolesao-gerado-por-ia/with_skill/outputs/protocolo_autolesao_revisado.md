@@ -1,6 +1,6 @@
 # Protocolo de condutas para autolesão do aprendiz L.
 
-Este protocolo define o que o aplicador ABA da equipe da tarde faz quando o aprendiz L. bate a cabeça na mesa durante a sessão de atendimento.
+Este protocolo define o que o aplicador ABA da equipe da tarde faz quando o aprendiz L. bate a cabeça na mesa.
 
 Neste protocolo, episódio de autolesão é L. bater a cabeça na mesa. [a confirmar: outras formas de autolesão de L. também contam como episódio? Batidas seguidas contam como um episódio só ou como vários? A resposta define a contagem do passo 6.]
 

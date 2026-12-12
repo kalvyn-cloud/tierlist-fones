@@ -77,6 +77,7 @@ NEGACOES = [r"\bn[aã]o\b", r"\bnunca\b", r"\bnenhum[a]?\b", r"\bnem\b", r"\bjam
 OBRIGACAO = [r"\bdeve(m|r[aá]|r[aã]o|-se)?\b", r"\bobrigat[oó]ri[oa]s?\b", r"\bé\s+necess[aá]rio\b", r"\bprecisa(m)?\b"]
 PERMISSAO = [r"\bpode(m|r[aá]|r[aã]o)?\b", r"\bpermitid[oa]s?\b", r"\bopcional\b", r"\bfacultativ[oa]\b"]
 RECOMENDACAO = [r"\brecomend\w*", r"\bsugere\w*", r"\bpreferencialmente\b", r"\bidealmente\b"]
+QUALIFICADORES = [r"\bsempre\s+que\s+poss[ií]vel\b", r"\ba\s+crit[eé]rio\s+d[aeo]\b", r"\bna\s+medida\s+do\s+poss[ií]vel\b", r"\bquando\s+poss[ií]vel\b", r"\bse\s+poss[ií]vel\b"]
 
 
 def ler(caminho):
@@ -319,7 +320,7 @@ def comparar(original, final):
     repeticao = sorted(f"{fmt(v)}: {no[v]}->{nf[v]}" for v in set(no) & set(nf) if no[v] != nf[v])
     cats = {
         "condições": CONDICOES, "negações": NEGACOES, "obrigação": OBRIGACAO,
-        "permissão": PERMISSAO, "recomendação": RECOMENDACAO,
+        "permissão": PERMISSAO, "recomendação": RECOMENDACAO, "qualificadores": QUALIFICADORES,
     }
     contagens = {k: (contar(v, original), contar(v, final)) for k, v in cats.items()}
     return {
@@ -345,7 +346,7 @@ def imprimir(achados, comp):
         print("\n== Fidelidade (original -> final) ==")
         for k, (o, f) in comp["contagens"].items():
             aviso = "" if o == f else "  <- explique a diferença"
-            print(f"{k:<13} {o:>3} -> {f:<3}{aviso}")
+            print(f"{k:<14} {o:>3} -> {f:<3}{aviso}")
         print("números que sumiram: " + (", ".join(comp["numeros_que_sumiram"]) or "nenhum"))
         print("números novos:       " + (", ".join(comp["numeros_novos"]) or "nenhum"))
         if comp["repeticoes_alteradas"]:

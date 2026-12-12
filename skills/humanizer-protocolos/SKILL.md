@@ -3,7 +3,7 @@ name: humanizer-protocolos
 description: "Revisa e reescreve protocolos, diretrizes, procedimentos, protocolos de condutas, POPs, rotinas e guias de orientação em português brasileiro. Remove sinais de texto gerado por IA e aplica princípios do ASD-STE100 adaptados ao português: uma ação por passo, condição antes da ação, agente visível, modalidade explícita (deve, pode), um termo por conceito e lacunas marcadas em vez de inventadas. Use sempre que pedirem para revisar, limpar, humanizar, simplificar, padronizar ou deixar mais claro para a equipe um texto operacional, inclusive rascunhos feitos por IA, mesmo que a pessoa não cite STE nem linguagem controlada. Não use para relatórios, artigos ou mensagens comuns."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   baseado-em: "ASD-STE100 Issue 9; Português Técnico Controlado 1.3.0; Lei 15.263/2025; ISO 24495-1:2023; humanizer 3.1.0; deai-text"
 ---
 
@@ -26,7 +26,7 @@ A skill se sustenta sozinha. Os critérios vêm de fontes externas, listadas em 
 - controlado: as regras centrais abaixo, adaptadas do ASD-STE100 e da Lei 15.263/2025;
 - sem sinal de IA: nenhum item de nível 1 de `references/sinais-ia-ptbr.md` e nenhuma forma do texto que denuncie geração automática.
 
-Se houver no ambiente uma skill de voz, estilo da casa ou revisão final, use-a depois desta, como camada extra. Ela não substitui nenhum dos critérios acima, e nenhuma delas afrouxa as regras de instrução.
+Quando o texto sai em nome de uma pessoa e existe uma skill com a voz dela, ou quando o pedido cita um estilo da casa, use essa skill depois desta, como camada extra. Ela não substitui nenhum dos critérios acima e não afrouxa as regras de instrução. Sem esse motivo, não carregue outras skills.
 
 ## Passo 0: leitor, nível e pedido
 
@@ -58,9 +58,9 @@ Reescrita completa, revisão pontual ("só o passo 3") ou diagnóstico ("o que e
 2. Classifique cada trecho: instrução, condição ou exceção, descrição ou justificativa, segurança, registro, nota. Muitos defeitos são de categoria errada, como instrução escondida em nota, justificativa escrita como comando ou condição de segurança no meio de um parágrafo descritivo.
 3. Marque os padrões com o resumo abaixo e com `references/catalogo.md`, que traz sinais, motivo e pares antes e depois. O grupo A justifica edição na primeira ocorrência. Padrões marcados como *fraco sozinho* precisam de outros sinais no mesmo trecho.
 4. Reescreva. Mantenha cada regra, condição, número, prazo, exceção, responsável e modalidade. Quando a correção exigiria um dado que a fonte não tem, não preencha: use `[a confirmar: pergunta específica]` no ponto exato (veja "Lacunas").
-5. Confira a fidelidade. Compare original e versão final: passos, condições (se, quando, caso, exceto, até, antes, após), números com unidade, negações e modalidades (deve, pode, é proibido). Toda diferença precisa de motivo. Se puder rodar Python, use `python3 scripts/verificar.py final.txt --original original.txt`. O script lista frases longas, sinais mecânicos e de IA, e números, condições, negações e modais que sumiram ou apareceram. Ele aponta suspeitas; quem decide é você.
+5. Confira a fidelidade. Compare original e versão final: passos, condições (se, quando, caso, exceto, até, antes, após), números com unidade, negações, modalidades (deve, pode, é proibido) e qualificadores que mudam a força da regra (sempre que possível, a critério de, preferencialmente). Toda diferença precisa de motivo e entra na resposta. Se puder rodar Python, use `python3 scripts/verificar.py final.txt --original original.txt`. O script lista frases longas, sinais mecânicos e de IA, e números, condições, negações e modais que sumiram ou apareceram. Ele aponta suspeitas; quem decide é você.
 6. Revise o texto final com `references/sinais-ia-ptbr.md` e depois revise do mesmo jeito o rascunho da sua resposta. Corrija todo item de nível 1, os de nível 2 quando se acumulam e a forma do texto (simetria, estrutura demais, rótulos em negrito, fecho que resume). Corrigir é dizer o que a frase quer dizer ou cortar; trocar por sinônimo deixa o sinal no lugar.
-7. Leia como o destinatário. Onde uma pessoa treinada precisaria perguntar algo, há uma lacuna a marcar ou uma frase a reescrever.
+7. Leia como o destinatário. Onde uma pessoa treinada precisaria perguntar algo, há uma lacuna a marcar ou uma frase a reescrever. Se você escreveu um resumo das orientações (numa introdução, por exemplo), confira se ele diz exatamente o que os passos dizem; resumo que diverge dos passos cria duas regras. Na dúvida, não resuma.
 8. Entregue no formato do pedido (veja "O que entregar").
 
 ## Regras centrais

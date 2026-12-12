@@ -1,0 +1,18 @@
+{
+ "02": {
+  "passed": false,
+  "evidence": "faltando=[] novos=[2.0]"
+ },
+ "05": {
+  "passed": true,
+  "evidence": "nenhum"
+ },
+ "06": {
+  "passed": true,
+  "evidence": "16/18 frases com até 20 palavras (89%)"
+ },
+ "01_mech": {
+  "passed": true,
+  "evidence": "jargão literal: nenhum"
+ }
+}
