@@ -151,7 +151,7 @@ def verificar(texto):
 
 
 # Sinais de IA em português (references/sinais-ia-ptbr.md)
-IA1 = rx(r"\b(aprofund(ar|a|e|ando)-se|mergulh(ar|e|ando|amos)\s+(fundo\s+)?(em|n[oa]s?)|desvend\w+|desmistific\w+|jornada|ecossistema|robust[oa]s?|abrangentes?|de\s+ponta|revolucion[aá]ri[oa]s?|disruptiv[oa]s?|divisor\s+de\s+[aá]guas|um\s+verdadeiro|uma\s+verdadeira|no\s+cerne|em\s+sua\s+ess[eê]ncia|pe[çc]a-chave|pilar(es)?|outro\s+patamar|trazer\s+[àa]\s+tona|impact\w+\s+positivamente|entregar\s+valor|leque\s+de|gama\s+de|infinidade\s+de|mir[ií]ade|crucia(l|is)|primordia(l|is)|de\s+suma\s+import[aâ]ncia|vale\s+(ressaltar|destacar|lembrar)|[eé]\s+importante\s+(notar|ressaltar|destacar|lembrar)|cabe\s+(destacar|salientar|ressaltar)|em\s+suma|nos\s+dias\s+de\s+hoje|no\s+mundo\s+atual|na\s+era\s+digital|em\s+um\s+mundo\s+cada\s+vez|no\s+contexto\s+atual|uma\s+coisa\s+[eé]\s+certa|o\s+futuro\s+[eé]\s+promissor|possibilidades\s+s[aã]o\s+infinitas|n[aã]o\s+se\s+trata\s+apenas|mais\s+do\s+que\s+(um|uma)\b|ótima\s+pergunta|excelente\s+(pergunta|ponto|observa[çc][aã]o)|boa\s+pergunta|vamos\s+(l[aá]|por\s+partes|destrinchar)|espero\s+(ter\s+ajudado|que\s+(isso|ajude))|fique\s+[àa]\s+vontade|(estou|fico)\s+[àa]\s+disposi[çc][aã]o|voc[eê]\s+(tinha|tem|est[aá])\s+(raz[aã]o|cert[oa])|acion[aá]ve(l|is)|endere[çc]ar|performar|customizad[oa]s?|no\s+final\s+do\s+dia|fora\s+da\s+caixa)\b")
+IA1 = rx(r"\b(aprofund(ar|a|e|ando)-se|mergulh(ar|e|ando|amos)\s+(fundo\s+)?(em|n[oa]s?)|desvend\w+|desmistific\w+|jornada|ecossistema|robust[oa]s?|abrangentes?|de\s+ponta|revolucion[aá]ri[oa]s?|disruptiv[oa]s?|divisor\s+de\s+[aá]guas|um\s+verdadeiro|uma\s+verdadeira|no\s+cerne|em\s+sua\s+ess[eê]ncia|pe[çc]a-chave|pilar(es)?|outro\s+patamar|trazer\s+[àa]\s+tona|impact\w+\s+positivamente|entregar\s+valor|leque\s+de|gama\s+de|infinidade\s+de|mir[ií]ade|crucia(l|is)|primordia(l|is)|de\s+suma\s+import[aâ]ncia|vale\s+(ressaltar|destacar|lembrar)|[eé]\s+importante\s+(notar|ressaltar|destacar|lembrar)|cabe\s+(destacar|salientar|ressaltar)|em\s+suma|nos\s+dias\s+de\s+hoje|no\s+mundo\s+atual|na\s+era\s+digital|em\s+um\s+mundo\s+cada\s+vez|no\s+contexto\s+atual|uma\s+coisa\s+[eé]\s+certa|o\s+futuro\s+[eé]\s+promissor|possibilidades\s+s[aã]o\s+infinitas|n[aã]o\s+se\s+trata\s+apenas|mais\s+do\s+que\s+(um|uma)\b|ótima\s+pergunta|excelente\s+(pergunta|ponto|observa[çc][aã]o)|boa\s+pergunta|vamos\s+(l[aá]|por\s+partes|destrinchar)|espero\s+(ter\s+ajudado|que\s+(isso|ajude))|fique\s+[àa]\s+vontade|(estou|fico)\s+[àa]\s+disposi[çc][aã]o|voc[eê]\s+(tinha|tem|est[aá])\s+(raz[aã]o|cert[oa])|n[ií]vel\s+(estrito|descritivo|familiar)|zona\s+protegida|considerei\s+como\s+leitor|sem\s+enrola[çc][aã]o|o\s+texto\s+est[aá]\s+limpo|acion[aá]ve(l|is)|endere[çc]ar|performar|customizad[oa]s?|no\s+final\s+do\s+dia|fora\s+da\s+caixa)\b")
 IA1_INICIO = rx(r"^\s*(?:>\s*)*(claro|com\s+certeza|perfeito|excelente)\s*[!,.]")
 IA2 = rx(r"\b(alavanc\w+|potencializ\w+|impulsion\w+|foment\w+|viabiliz\w+|otimiz\w+|agregar\s+valor|engaj\w+|empoder\w+|naveg\w+\s+por|sinergia|hol[ií]stic[oa]s?|escal[aá]ve(l|is)|imersiv[oa]s?|protagonismo|ferramenta\s+poderosa|aliad[oa]s?|garant\w+|assegur\w+|acolhedor\w*|de\s+(forma|maneira)\s+(clara|eficaz|efetiva)|configura-se|apresenta-se\s+como|conta\s+com|disp[oõ]e\s+de|serve\s+como|funciona\s+como|atua\s+como)\b")
 IA3 = rx(r"\b(significativ\w+|relevantes?|fundamenta(l|is)|essencia(l|is)|eficaz(es)?|eficientes?|din[aâ]mic\w+|inovador\w*|not[aá]ve(l|is)|expressiv\w+|consider[aá]ve(l|is)|diversos|diversas|ampla|vasta|consequentemente|adicionalmente|ademais|outrossim|notavelmente|sobretudo|indubitavelmente|essencialmente|basicamente|efetivamente|certamente)\b")
@@ -182,7 +182,10 @@ def verificar_ia(texto):
     corpo = "\n".join(linhas)
     total_palavras = max(1, contar_palavras(corpo))
     for n, linha in enumerate(linhas, 1):
+        aspas = [(a.start(), a.end()) for a in re.finditer(r'"[^"\n]*"|“[^”\n]*”', linha)]
         for m in IA1.finditer(linha):
+            if any(a <= m.start() < b for a, b in aspas):
+                continue  # citação do original, comum na resposta ao usuário
             achados.append({"linha": n, "codigo": "IA1", "sinal": "sinal de IA de nível 1 (corrija sempre)",
                             "fraco": False, "trecho": trecho(linha, m.start(), m.end())})
         m = IA1_INICIO.match(linha)
@@ -192,11 +195,12 @@ def verificar_ia(texto):
     for bloco in paragrafos(linhas):
         texto_bloco = " ".join(l for _, l in bloco)
         n0 = bloco[0][0]
-        ia2 = [m.group(0) for m in IA2.finditer(texto_bloco)]
+        sem_aspas = re.sub(r'"[^"\n]*"|“[^”\n]*”', " ", texto_bloco)
+        ia2 = [m.group(0) for m in IA2.finditer(sem_aspas)]
         if len(ia2) >= 2:
             achados.append({"linha": n0, "codigo": "IA2", "sinal": f"{len(ia2)} sinais de nível 2 no mesmo parágrafo",
                             "fraco": False, "trecho": ", ".join(ia2[:6])})
-        ger = [m.group(1) for m in GERUNDIO_PEND.finditer(texto_bloco) if m.group(1).lower() not in FIM_NDO_OK]
+        ger = [m.group(1) for m in GERUNDIO_PEND.finditer(sem_aspas) if m.group(1).lower() not in FIM_NDO_OK]
         if len(ger) >= 2:
             achados.append({"linha": n0, "codigo": "IA2", "sinal": f"{len(ger)} gerúndios pendurados no mesmo parágrafo",
                             "fraco": False, "trecho": ", ".join(ger[:6])})
@@ -225,6 +229,11 @@ def verificar_ia(texto):
                                 "fraco": False, "trecho": primeira.strip()[:60]})
         else:
             seguidos, inicio = 0, None
+    # relatório de mudanças (sobretudo na resposta ao usuário)
+    viradas = len(re.findall(r"\bvir(ou|aram)\b", corpo, re.IGNORECASE))
+    if viradas >= 4:
+        achados.append({"linha": 1, "codigo": "FORMA", "sinal": f"{viradas} ocorrências de 'virou/viraram'",
+                        "fraco": True, "trecho": "parece relatório de mudanças; conte só o que o usuário precisa conferir"})
     # estrutura demais
     titulos = sum(1 for l in linhas if TITULO.match(l))
     itens = sum(1 for l in linhas if ITEM_LISTA.match(l))

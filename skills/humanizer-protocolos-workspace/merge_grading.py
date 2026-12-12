@@ -1,6 +1,10 @@
 import json, sys, pathlib, importlib.util, re
 it = pathlib.Path(sys.argv[1]); spec = importlib.util.spec_from_file_location("j", sys.argv[2]); j = importlib.util.module_from_spec(spec); spec.loader.exec_module(j)
-for case in sorted(p for p in it.iterdir() if p.is_dir()):
+if hasattr(j, "cegos"):
+    for caso, cfgs in j.cegos(it).items():
+        for cfg, d in cfgs.items():
+            j.J.setdefault(caso, {}).setdefault(cfg, {}).update(d)
+for case in sorted(p for p in it.iterdir() if (p / "eval_metadata.json").exists()):
     meta = json.loads((case / "eval_metadata.json").read_text()); asserts = meta["assertions"]
     for cfg in sorted(p for p in case.iterdir() if p.is_dir()):
         mech = json.loads((cfg / "mech.json").read_text()); jud = j.J.get(case.name, {}).get(cfg.name, {})

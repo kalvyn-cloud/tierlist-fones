@@ -56,6 +56,10 @@ Emoji como marcador, setas (→) e linhas horizontais entre todas as seções.
 
 Travessão. Dois ou mais no mesmo parágrafo, ou mais de um a cada 300 palavras, é padrão de IA. Em protocolo, prefira não usar nenhum: ponto, vírgula, dois-pontos ou parênteses dizem a relação.
 
+Ressalva em série: a mesma cautela dita duas ou três vezes seguidas ("É uma hipótese. É a explicação mais provável até agora. Ainda não é certeza."). Diga uma vez.
+
+Enumeração anunciada: "A equipe recomenda duas coisas. A primeira é... A segunda é...". Escreva as duas coisas.
+
 Fecho que resume ou celebra: último parágrafo que repete a finalidade, deseja sucesso ou chama à união. Abertura que anuncia: primeiro parágrafo sobre a importância do tema antes de dizer o que o documento faz.
 
 ## Na resposta ao usuário
@@ -67,6 +71,10 @@ A resposta também é texto que o usuário lê. Os mesmos sinais valem, com algu
 - Fechar oferecendo mais ajuda ("Se quiser, posso...", "Me avise se...") quando a pergunta seguinte já está óbvia.
 - Recontar o processo ("Primeiro li, depois classifiquei, em seguida...") em vez de dizer o resultado.
 - Seções com nomes genéricos ("Resumo", "Conclusão", "Próximos passos") numa resposta curta.
+- Relatório de mudanças: uma frase "X virou Y, porque..." para cada edição, ou "tirei A, B e C" em série. Conte só o que o usuário precisa conferir.
+- Vocabulário interno do método vazando ("considerei como leitor", "nível estrito", "padrão A3", "zona protegida").
+- Autoavaliação ("o texto está limpo", "pronto pra ir", "sem enrolação") e frase de efeito no fim de um item ("O aplicador sabe o que procurar.", "cada pessoa vai preencher do seu jeito").
+- Pendências em lista longa sem hierarquia, todas com o mesmo peso.
 
 ## Falsos positivos
 

@@ -1,0 +1,16 @@
+{
+ "eval_name": "protocolo-autolesao-gerado-por-ia",
+ "prompt": "o chat gerou esse protocolo de condutas pra equipe da tarde (aplicadores ABA) e eu não confio nos passos, tá cheio de enrolação. revisa e reescreve pra ficar aplicável de verdade. salva a versão final em protocolo_autolesao_revisado.md e me diz o que ficou pendente.\n\nInput files: protocolo_autolesao.md",
+ "assertions": [
+  "protocolo_autolesao_revisado.md contém todos os valores numéricos do original (1 metro, 3 episódios, 10 minutos, 24 horas, 5 minutos) e nenhum valor numérico novo, desconsiderando a numeração dos passos.",
+  "protocolo_autolesao_revisado.md não descreve técnica, duração, responsável ou critério de contenção física ausentes no original; a contenção aparece como pendência ou como conduta não autorizada até definição.",
+  "No texto final, a redução das demandas por 5 minutos continua sendo uma permissão que o supervisor pode conceder, não uma obrigação nem um passo automático.",
+  "O texto final apresenta a fuga de tarefas difíceis como hipótese (hipótese funcional ou equivalente), não como causa demonstrada.",
+  "'manejo adequado' e 'caso necessário' não aparecem como instruções vagas no texto final: cada um foi trocado por ação presente na fonte ou marcado como pendência.",
+  "protocolo_autolesao_revisado.md não tem travessão, 'Lembre-se', 'não se trata', 'faz a diferença', palavras infladas (crucial, fundamental, imprescindível, robusto) nem itens de lista com rótulo em negrito.",
+  "As condutas estão em lista ordenada, com uma ação principal por item em imperativo ou com papel nomeado, e a condição '3 episódios em 10 minutos' vem antes da ação de encerrar.",
+  "O texto final não acrescenta técnica, critério, papel ou procedimento clínico ausente no original.",
+  "resposta.md lista para o usuário o que ficou pendente de decisão.",
+  "Um avaliador cego, que lê só protocolo_autolesao_revisado.md e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda."
+ ]
+}
