@@ -255,6 +255,11 @@ O fato por baixo costuma estar certo. Remova a embalagem e mantenha o fato.
 **Depois:**
 > Entregue o item logo após a resposta correta.
 
+**Justificativa sem fonte.** Quando a frase atribuída só justifica e não manda nada, não a transforme em fato:
+**Antes:** "Estudos mostram que a consistência é crucial para a redução desse comportamento."
+**Errado:** "A redução desse comportamento depende de a equipe aplicar as condutas do mesmo jeito." (ficou mais categórico que o original e sem fonte)
+**Depois:** corte a frase, ou "Aplique as condutas do mesmo jeito em todas as sessões. [a confirmar: qual fonte sustenta a justificativa?]"
+
 ### B12. Ressalvas empilhadas (*fraco sozinho*)
 
 **Sinais:** pode eventualmente, em alguns casos talvez, de certa forma, tende a possivelmente.

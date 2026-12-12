@@ -15,13 +15,13 @@ def nums(t):
     return {k: v for k, v in c.items()}
 
 def fid(orig, final):
-    co, cf = V.numeros(orig), V.numeros(final)
-    falt = sorted((co - cf).elements()); novos = sorted((cf - co).elements())
+    co, cf = set(V.numeros(orig)), set(V.numeros(final))
+    falt = sorted(co - cf); novos = sorted(cf - co)
     return (not falt and not novos), f"faltando={falt} novos={novos}"
 
 DASH = re.compile(r"[—–]")
 def proibidos(final, termos):
-    achados = [t for t in termos if re.search(t, final, re.I)]
+    achados = [t for t in termos if re.search(t, final, re.I | re.M)]
     if DASH.search(final): achados.append("travessão")
     return (not achados), ("nenhum" if not achados else "encontrado: " + ", ".join(achados))
 
@@ -71,6 +71,14 @@ def run(case, rundir):
         r["06"] = frases_curtas(f)
         jar = [t for t in [r"\bDRA\b", r"hipotetiz", r"reforçamento", r"esquiva"] if re.search(t, f, re.I)]
         r["01_mech"] = (not jar, "jargão literal: " + (", ".join(jar) or "nenhum") + ("; contém 'extinção' (conferir explicação)" if re.search("extinç", f, re.I) else ""))
+    elif case == "texto-ja-adequado-nao-reescrever":
+        o = ler(out / "transicao_ambientes.md"); rev = out / "transicao_ambientes_revisado.md"
+        f = ler(rev) if rev.exists() else o
+        po, pf = passos(o), passos(f)
+        iguais = sum(1 for k in po if po[k] == pf.get(k))
+        cond = [l.strip() for l in o.splitlines() if l.startswith("Se o aprendiz se jogar")][0]
+        r["01"] = (iguais >= 5 and cond in f, f"revisado={rev.exists()}; passos idênticos={iguais}/6; conduta do corredor idêntica={cond in f}")
+        r["02"] = fid(o, f)
     return r
 
 if __name__ == "__main__":

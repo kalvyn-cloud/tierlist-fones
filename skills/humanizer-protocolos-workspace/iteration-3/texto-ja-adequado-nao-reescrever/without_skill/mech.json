@@ -1,0 +1,10 @@
+{
+ "01": {
+  "passed": true,
+  "evidence": "revisado=False; passos idênticos=6/6; conduta do corredor idêntica=True"
+ },
+ "02": {
+  "passed": true,
+  "evidence": "faltando=[] novos=[]"
+ }
+}

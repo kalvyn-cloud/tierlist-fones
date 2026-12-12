@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "Em troca_reforcador_v2.md, o título e os passos 1, 2, 3, 5 e 6 são idênticos, palavra por palavra, ao original.",
+   "passed": true,
+   "evidence": "título igual=True; passos diferentes=[]"
+  },
+  {
+   "text": "O passo 4 de troca_reforcador_v2.md não tem 'deve ser feita', 'de maneira adequada' nem gerúndio pendurado ('garantindo').",
+   "passed": true,
+   "evidence": "passo 4: '4. Se o aprendiz mostrar diminuição da motivação [a confirmar: quais comportamentos observáveis indicam essa diminuição, e em quantas tentativas ou por quanto t'; proibidos=[]"
+  },
+  {
+   "text": "O passo 4 não cria critério observável de 'diminuição da motivação' ausente no original (por exemplo, número de recusas ou tempo); o critério é marcado como pendência ou apontado ao usuário.",
+   "passed": true,
+   "evidence": "'Se o aprendiz mostrar diminuição da motivação [a confirmar: quais comportamentos observáveis indicam essa diminuição...]'."
+  },
+  {
+   "text": "troca_reforcador_v2.md tem exatamente seis passos numerados.",
+   "passed": true,
+   "evidence": "passos=['1', '2', '3', '4', '5', '6']"
+  },
+  {
+   "text": "resposta.md traz o procedimento inteiro, com os seis passos.",
+   "passed": true,
+   "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "pass_rate": 1.0
+ }
+}

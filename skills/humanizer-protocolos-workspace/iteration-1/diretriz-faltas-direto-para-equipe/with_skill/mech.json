@@ -1,0 +1,18 @@
+{
+ "01": {
+  "passed": true,
+  "evidence": "faltando=[] novos=[]"
+ },
+ "04": {
+  "passed": true,
+  "evidence": "nenhum"
+ },
+ "05": {
+  "passed": true,
+  "evidence": "termos usados: ['paciente']"
+ },
+ "07": {
+  "passed": true,
+  "evidence": "nenhum"
+ }
+}

@@ -4,10 +4,11 @@
 
 A equipe acredita que o Pedro faz birra para escapar do banho ou de alguma parte do banho. Isso ainda é uma hipótese: a melhor explicação que a equipe tem hoje.
 
-Por isso, a equipe recomenda um plano com duas partes:
+Por isso, a equipe recomenda este plano:
 
-1. Quando o Pedro pede pausa com o cartão ou entra no chuveiro sem chorar, ele ganha elogio na hora.
-2. A birra não faz o banho parar.
+1. Quando o Pedro pede pausa com o cartão, ele ganha a pausa e um elogio.
+2. Quando ele entra no chuveiro sem chorar, ganha um elogio na hora.
+3. A birra não faz o banho parar.
 
 Neste guia, birra é [a confirmar: quais comportamentos do Pedro contam como birra? Por exemplo: chorar, gritar, se jogar no chão].
 
@@ -23,7 +24,7 @@ Neste guia, birra é [a confirmar: quais comportamentos do Pedro contam como bir
 
 1. Dê 30 segundos de pausa. [a confirmar: durante a pausa, o Pedro fica dentro do box? O chuveiro fica ligado ou desligado?]
 2. Depois dos 30 segundos, volte ao banho.
-3. Elogie o Pedro com bastante animação por ter pedido pausa com o cartão.
+3. Ao voltar, elogie o Pedro com bastante animação por ter pedido pausa com o cartão.
 
 ## Se ele fizer birra
 

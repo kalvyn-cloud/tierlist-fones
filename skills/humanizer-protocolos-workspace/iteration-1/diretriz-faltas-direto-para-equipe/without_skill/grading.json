@@ -1,0 +1,45 @@
+{
+ "expectations": [
+  {
+   "text": "diretriz_faltas_final.md contém 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasiões, e nenhum valor numérico novo, desconsiderando a numeração dos itens.",
+   "passed": false,
+   "evidence": "faltando=[3.0] novos=[]"
+  },
+  {
+   "text": "No texto final, a reposição continua permitida (pode), o mesmo horário continua recomendação, o cancelamento por atraso continua a critério do aplicador e o aviso de 24 horas continua obrigatório.",
+   "passed": false,
+   "evidence": "Recomendação virou obrigação: 'Sempre que possível, a reposição deve ser marcada no mesmo horário do atendimento original.'"
+  },
+  {
+   "text": "O texto final mantém as duas exceções: atestado médico (aviso de 24 horas) e feriados prolongados (reposição).",
+   "passed": true,
+   "evidence": "'Cancelamentos com atestado médico não precisam cumprir esse prazo.'; 'Isso não vale para feriados prolongados.'"
+  },
+  {
+   "text": "diretriz_faltas_final.md não contém '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revisão.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "diretriz_faltas_final.md usa um único termo para a pessoa atendida (não mistura paciente, criança, aprendiz ou cliente).",
+   "passed": true,
+   "evidence": "termos usados: ['paciente']"
+  },
+  {
+   "text": "resposta.md lista separadamente pelo menos duas decisões pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a análise da supervisão após 3 faltas.",
+   "passed": true,
+   "evidence": "resposta.md lista 10 decisões, incluindo aviso ao aplicador (7) e análise da supervisão (6)."
+  },
+  {
+   "text": "diretriz_faltas_final.md não tem travessão, 'robustos', 'potencializando', 'É importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.",
+   "passed": true,
+   "evidence": "nenhum"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 2,
+  "total": 7,
+  "pass_rate": 0.714
+ }
+}

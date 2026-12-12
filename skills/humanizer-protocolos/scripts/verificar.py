@@ -9,7 +9,9 @@ Uso:
 O que faz:
   1. Aponta sinais mecânicos dos padrões do catálogo (códigos A1, B4, C1...)
      e frases acima da meta de palavras (20 em itens de lista, 25 no resto).
-  2. Com --original, compara números, condições, negações e modais entre
+  2. Aponta sinais de texto gerado por IA em português (códigos IA1, IA2,
+     IA3 e FORMA), conforme references/sinais-ia-ptbr.md.
+  3. Com --original, compara números, condições, negações e modais entre
      o original e a versão final, e lista números que sumiram ou apareceram.
 
 Tudo aqui é suspeita, não veredito. Um sinal pode estar certo no contexto
@@ -143,6 +145,105 @@ def verificar(texto):
                                 "fraco": True, "trecho": f[:110] + ("…" if len(f) > 110 else "")})
     achados.extend(verificar_listas(linhas))
     achados.extend(verificar_siglas(texto))
+    achados.extend(verificar_ia(texto))
+    return achados
+
+
+# Sinais de IA em português (references/sinais-ia-ptbr.md)
+IA1 = rx(r"\b(aprofund(ar|a|e|ando)-se|mergulh(ar|e|ando|amos)\s+(fundo\s+)?(em|n[oa]s?)|desvend\w+|desmistific\w+|jornada|ecossistema|robust[oa]s?|abrangentes?|de\s+ponta|revolucion[aá]ri[oa]s?|disruptiv[oa]s?|divisor\s+de\s+[aá]guas|um\s+verdadeiro|uma\s+verdadeira|no\s+cerne|em\s+sua\s+ess[eê]ncia|pe[çc]a-chave|pilar(es)?|outro\s+patamar|trazer\s+[àa]\s+tona|impact\w+\s+positivamente|entregar\s+valor|leque\s+de|gama\s+de|infinidade\s+de|mir[ií]ade|crucia(l|is)|primordia(l|is)|de\s+suma\s+import[aâ]ncia|vale\s+(ressaltar|destacar|lembrar)|[eé]\s+importante\s+(notar|ressaltar|destacar|lembrar)|cabe\s+(destacar|salientar|ressaltar)|em\s+suma|nos\s+dias\s+de\s+hoje|no\s+mundo\s+atual|na\s+era\s+digital|em\s+um\s+mundo\s+cada\s+vez|no\s+contexto\s+atual|uma\s+coisa\s+[eé]\s+certa|o\s+futuro\s+[eé]\s+promissor|possibilidades\s+s[aã]o\s+infinitas|n[aã]o\s+se\s+trata\s+apenas|mais\s+do\s+que\s+(um|uma)\b|ótima\s+pergunta|excelente\s+(pergunta|ponto|observa[çc][aã]o)|boa\s+pergunta|vamos\s+(l[aá]|por\s+partes|destrinchar)|espero\s+(ter\s+ajudado|que\s+(isso|ajude))|fique\s+[àa]\s+vontade|(estou|fico)\s+[àa]\s+disposi[çc][aã]o|voc[eê]\s+(tinha|tem|est[aá])\s+(raz[aã]o|cert[oa])|acion[aá]ve(l|is)|endere[çc]ar|performar|customizad[oa]s?|no\s+final\s+do\s+dia|fora\s+da\s+caixa)\b")
+IA1_INICIO = rx(r"^\s*(?:>\s*)*(claro|com\s+certeza|perfeito|excelente)\s*[!,.]")
+IA2 = rx(r"\b(alavanc\w+|potencializ\w+|impulsion\w+|foment\w+|viabiliz\w+|otimiz\w+|agregar\s+valor|engaj\w+|empoder\w+|naveg\w+\s+por|sinergia|hol[ií]stic[oa]s?|escal[aá]ve(l|is)|imersiv[oa]s?|protagonismo|ferramenta\s+poderosa|aliad[oa]s?|garant\w+|assegur\w+|acolhedor\w*|de\s+(forma|maneira)\s+(clara|eficaz|efetiva)|configura-se|apresenta-se\s+como|conta\s+com|disp[oõ]e\s+de|serve\s+como|funciona\s+como|atua\s+como)\b")
+IA3 = rx(r"\b(significativ\w+|relevantes?|fundamenta(l|is)|essencia(l|is)|eficaz(es)?|eficientes?|din[aâ]mic\w+|inovador\w*|not[aá]ve(l|is)|expressiv\w+|consider[aá]ve(l|is)|diversos|diversas|ampla|vasta|consequentemente|adicionalmente|ademais|outrossim|notavelmente|sobretudo|indubitavelmente|essencialmente|basicamente|efetivamente|certamente)\b")
+CONECTOR_INICIO = rx(r"^\s*(além\s+disso|ademais|por\s+fim|nesse\s+sentido|dessa\s+forma|desta\s+forma|diante\s+disso|sendo\s+assim|com\s+isso\s+em\s+mente|dito\s+isso|por\s+outro\s+lado|ou\s+seja)\b")
+GERUNDIO_FINAL = re.compile(r",\s+(\w+ndo)\b[^.\n]*[.!?]?\s*$", re.IGNORECASE)
+
+
+def paragrafos(linhas):
+    """Agrupa linhas em parágrafos; cada item de lista conta como um parágrafo."""
+    blocos, atual = [], []
+    for n, linha in enumerate(linhas, 1):
+        if not linha.strip() or TITULO.match(linha) or ITEM_LISTA.match(linha) or linha.lstrip().startswith("|"):
+            if atual:
+                blocos.append(atual)
+            atual = []
+            if linha.strip() and not TITULO.match(linha):
+                blocos.append([(n, linha)])
+            continue
+        atual.append((n, linha))
+    if atual:
+        blocos.append(atual)
+    return blocos
+
+
+def verificar_ia(texto):
+    achados = []
+    linhas = [MARCADOR.sub(" ", l) for l in sem_codigo(texto)]
+    corpo = "\n".join(linhas)
+    total_palavras = max(1, contar_palavras(corpo))
+    for n, linha in enumerate(linhas, 1):
+        for m in IA1.finditer(linha):
+            achados.append({"linha": n, "codigo": "IA1", "sinal": "sinal de IA de nível 1 (corrija sempre)",
+                            "fraco": False, "trecho": trecho(linha, m.start(), m.end())})
+        m = IA1_INICIO.match(linha)
+        if m:
+            achados.append({"linha": n, "codigo": "IA1", "sinal": "resíduo de assistente",
+                            "fraco": False, "trecho": trecho(linha, m.start(), m.end())})
+    for bloco in paragrafos(linhas):
+        texto_bloco = " ".join(l for _, l in bloco)
+        n0 = bloco[0][0]
+        ia2 = [m.group(0) for m in IA2.finditer(texto_bloco)]
+        if len(ia2) >= 2:
+            achados.append({"linha": n0, "codigo": "IA2", "sinal": f"{len(ia2)} sinais de nível 2 no mesmo parágrafo",
+                            "fraco": False, "trecho": ", ".join(ia2[:6])})
+        ger = [m.group(1) for m in GERUNDIO_PEND.finditer(texto_bloco) if m.group(1).lower() not in FIM_NDO_OK]
+        if len(ger) >= 2:
+            achados.append({"linha": n0, "codigo": "IA2", "sinal": f"{len(ger)} gerúndios pendurados no mesmo parágrafo",
+                            "fraco": False, "trecho": ", ".join(ger[:6])})
+        trav = len(re.findall(r"[—–]", texto_bloco))
+        if trav >= 2:
+            achados.append({"linha": n0, "codigo": "FORMA", "sinal": f"{trav} travessões no mesmo parágrafo",
+                            "fraco": False, "trecho": texto_bloco[:80]})
+    # densidade no texto inteiro
+    ia3 = [m.group(0).lower() for m in IA3.finditer(corpo)]
+    if len(ia3) * 100 / total_palavras >= 1.5 and len(ia3) >= 4:
+        achados.append({"linha": 1, "codigo": "IA3", "sinal": f"{len(ia3)} palavras de nível 3 em {total_palavras} palavras",
+                        "fraco": False, "trecho": ", ".join(sorted(set(ia3))[:8])})
+    trav_total = len(re.findall(r"[—–]", corpo))
+    if trav_total > 1 and trav_total > total_palavras / 300:
+        achados.append({"linha": 1, "codigo": "FORMA", "sinal": f"{trav_total} travessões em {total_palavras} palavras",
+                        "fraco": False, "trecho": "use ponto, vírgula, dois-pontos ou parênteses"})
+    # conectores de costura abrindo parágrafos seguidos
+    seguidos, inicio = 0, None
+    for bloco in paragrafos(linhas):
+        primeira = ITEM_LISTA.sub("", bloco[0][1])
+        if CONECTOR_INICIO.match(primeira):
+            seguidos += 1
+            inicio = inicio or bloco[0][0]
+            if seguidos == 3:
+                achados.append({"linha": inicio, "codigo": "IA3", "sinal": "três parágrafos seguidos abertos por conector",
+                                "fraco": False, "trecho": primeira.strip()[:60]})
+        else:
+            seguidos, inicio = 0, None
+    # estrutura demais
+    titulos = sum(1 for l in linhas if TITULO.match(l))
+    itens = sum(1 for l in linhas if ITEM_LISTA.match(l))
+    rotulos = sum(1 for l in linhas if re.match(r"^\s*(?:>\s*)*(?:\d+[.)]|[-*•])\s*\*\*[^*]{1,40}\*\*", l))
+    if titulos >= 3 and total_palavras < 300:
+        achados.append({"linha": 1, "codigo": "FORMA", "sinal": f"{titulos} títulos em {total_palavras} palavras",
+                        "fraco": True, "trecho": "estrutura demais para o tamanho do texto"})
+    if itens >= 8 and total_palavras < 200:
+        achados.append({"linha": 1, "codigo": "FORMA", "sinal": f"{itens} itens de lista em {total_palavras} palavras",
+                        "fraco": True, "trecho": "lista demais para o tamanho do texto"})
+    if rotulos >= 3:
+        achados.append({"linha": 1, "codigo": "FORMA", "sinal": f"{rotulos} itens de lista com rótulo em negrito",
+                        "fraco": False, "trecho": "troque o rótulo por título de seção ou corte"})
+    for n, l in enumerate(linhas, 1):
+        m = TITULO.match(l)
+        if m:
+            palavras = re.findall(r"[A-Za-zÀ-ÿ]{4,}", l)
+            if len(palavras) >= 3 and all(p[0].isupper() for p in palavras):
+                achados.append({"linha": n, "codigo": "FORMA", "sinal": "título com maiúscula em toda palavra",
+                                "fraco": True, "trecho": l.strip()[:60]})
     return achados
 
 
@@ -212,8 +313,10 @@ def contar(padroes, texto):
 def comparar(original, final):
     no, nf = numeros(original), numeros(final)
     fmt = lambda v: str(int(v)) if v == int(v) else str(v).replace(".", ",")
-    sumiram = sorted(fmt(v) for v in (no - nf).elements())
-    novos = sorted(fmt(v) for v in (nf - no).elements())
+    # Fidelidade é sobre valores: repetir "24 horas" não cria fato novo.
+    sumiram = sorted(fmt(v) for v in set(no) - set(nf))
+    novos = sorted(fmt(v) for v in set(nf) - set(no))
+    repeticao = sorted(f"{fmt(v)}: {no[v]}->{nf[v]}" for v in set(no) & set(nf) if no[v] != nf[v])
     cats = {
         "condições": CONDICOES, "negações": NEGACOES, "obrigação": OBRIGACAO,
         "permissão": PERMISSAO, "recomendação": RECOMENDACAO,
@@ -222,6 +325,7 @@ def comparar(original, final):
     return {
         "numeros_que_sumiram": sumiram,
         "numeros_novos": novos,
+        "repeticoes_alteradas": repeticao,
         "contagens": contagens,
         "marcadores_a_confirmar": len(MARCADOR.findall(final)),
     }
@@ -230,7 +334,7 @@ def comparar(original, final):
 def imprimir(achados, comp):
     print("== Sinais no texto final ==")
     if not achados:
-        print("Nenhum sinal mecânico encontrado.")
+        print("Nenhum sinal mecânico ou de IA encontrado.")
     por_cod = Counter(a["codigo"] for a in achados)
     for a in sorted(achados, key=lambda x: (x["linha"], x["codigo"])):
         marca = " (fraco sozinho)" if a["fraco"] else ""
@@ -244,9 +348,11 @@ def imprimir(achados, comp):
             print(f"{k:<13} {o:>3} -> {f:<3}{aviso}")
         print("números que sumiram: " + (", ".join(comp["numeros_que_sumiram"]) or "nenhum"))
         print("números novos:       " + (", ".join(comp["numeros_novos"]) or "nenhum"))
+        if comp["repeticoes_alteradas"]:
+            print("mesmo valor, outra quantidade de ocorrências (só conferir): " + ", ".join(comp["repeticoes_alteradas"]))
         print(f"marcadores [a confirmar]: {comp['marcadores_a_confirmar']}")
         print("Obs.: trocar 'deve' por imperativo reduz a contagem de obrigação sem mudar a regra. "
-              "Número novo sem fonte é erro.")
+              "Valor novo sem fonte é erro; valor que sumiu precisa de motivo.")
 
 
 def main():

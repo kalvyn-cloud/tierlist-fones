@@ -1,0 +1,10 @@
+{
+ "01": {
+  "passed": false,
+  "evidence": "faltando=[] novos=[2.0, 4.0, 60.0]"
+ },
+ "06": {
+  "passed": false,
+  "evidence": "encontrado: ^\\s*(?:[-*]|\\d+\\.)\\s*\\*\\*[^*]+:\\*\\*"
+ }
+}
