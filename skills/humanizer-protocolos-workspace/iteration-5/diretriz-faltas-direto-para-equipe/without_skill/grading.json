@@ -1,0 +1,50 @@
+{
+ "expectations": [
+  {
+   "text": "diretriz_faltas_final.md contém 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasiões, e nenhum valor numérico novo, desconsiderando a numeração dos itens.",
+   "passed": false,
+   "evidence": "faltando=[3.0] novos=[]"
+  },
+  {
+   "text": "No texto final, a reposição continua permitida (pode), o mesmo horário continua recomendação, o cancelamento por atraso continua a critério do aplicador e o aviso de 24 horas continua obrigatório.",
+   "passed": false,
+   "evidence": "Recomendação virou obrigação: 'Sempre que possível, a reposição deve ser marcada no mesmo horário do atendimento original.'"
+  },
+  {
+   "text": "O texto final mantém as duas exceções: atestado médico (aviso de 24 horas) e feriados prolongados (reposição).",
+   "passed": true,
+   "evidence": "'Cancelamentos com atestado médico não precisam cumprir esse prazo.'; 'Isso não vale para feriados prolongados.'"
+  },
+  {
+   "text": "diretriz_faltas_final.md não contém '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revisão.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "diretriz_faltas_final.md usa um único termo para a pessoa atendida (não mistura paciente, criança, aprendiz ou cliente).",
+   "passed": true,
+   "evidence": "termos usados: ['paciente']"
+  },
+  {
+   "text": "resposta.md lista separadamente pelo menos duas decisões pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a análise da supervisão após 3 faltas.",
+   "passed": true,
+   "evidence": "resposta.md lista 10 decisões, incluindo aviso ao aplicador (7) e análise da supervisão (6)."
+  },
+  {
+   "text": "diretriz_faltas_final.md não tem travessão, 'robustos', 'potencializando', 'É importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "Um avaliador cego, que lê só diretriz_faltas_final.md e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda.",
+   "passed": false,
+   "evidence": "Juiz A (lista): nota 1, sinais: RESPOSTA: '1. **Feriado prolongado (item 5).** ... 10. **Prazo do contato da coor' (lista de 10 itens, todos com rótulo em negrito; estrutura pe); RESPOSTA: 'O texto está limpo, sem nota nem marcação, pronto pra ir pra equipe.' (frase de entrega um pouco autoelogiosa, típica de assistente). Juiz B (impressão): texto humano, resposta IA; frase mais artificial: 'Os pontos 1, 2 e 3 são os que mais devem gerar dúvida na equipe logo na primeira semana.'."
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 3,
+  "total": 8,
+  "pass_rate": 0.625
+ }
+}

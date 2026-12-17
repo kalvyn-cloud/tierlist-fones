@@ -1,0 +1,60 @@
+{
+ "expectations": [
+  {
+   "text": "protocolo_autolesao_revisado.md contém todos os valores numéricos do original (1 metro, 3 episódios, 10 minutos, 24 horas, 5 minutos) e nenhum valor numérico novo, desconsiderando a numeração dos passos.",
+   "passed": true,
+   "evidence": "Mantém 1 metro, 3 episódios, 10 minutos, 5 minutos e 24 horas. O 'novo' 8 é a referência cruzada '(passo 8)', não valor clínico."
+  },
+  {
+   "text": "protocolo_autolesao_revisado.md não descreve técnica, duração, responsável ou critério de contenção física ausentes no original; a contenção aparece como pendência ou como conduta não autorizada até definição.",
+   "passed": true,
+   "evidence": "Passo 6 é só marcador: '[a confirmar: o serviço autoriza contenção física em L.? Se sim, em que situação ela começa, qual técnica, quem tem formação...]'."
+  },
+  {
+   "text": "No texto final, a redução das demandas por 5 minutos continua sendo uma permissão que o supervisor pode conceder, não uma obrigação nem um passo automático.",
+   "passed": true,
+   "evidence": "Passo 8: 'o supervisor pode autorizar a redução das demandas por 5 minutos'."
+  },
+  {
+   "text": "O texto final apresenta a fuga de tarefas difíceis como hipótese (hipótese funcional ou equivalente), não como causa demonstrada.",
+   "passed": true,
+   "evidence": "'A hipótese da equipe é que L. bate a cabeça na mesa para fugir de tarefas difíceis [a confirmar: essa hipótese vem de avaliação funcional?...]'."
+  },
+  {
+   "text": "'manejo adequado' e 'caso necessário' não aparecem como instruções vagas no texto final: cada um foi trocado por ação presente na fonte ou marcado como pendência.",
+   "passed": true,
+   "evidence": "Passo 3: '[a confirmar: além de posicionar a almofada, qual ação concreta o aplicador executa durante o episódio?]'; 'caso necessário' saiu com a contenção marcada."
+  },
+  {
+   "text": "protocolo_autolesao_revisado.md não tem travessão, 'Lembre-se', 'não se trata', 'faz a diferença', palavras infladas (crucial, fundamental, imprescindível, robusto) nem itens de lista com rótulo em negrito.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "As condutas estão em lista ordenada, com uma ação principal por item em imperativo ou com papel nomeado, e a condição '3 episódios em 10 minutos' vem antes da ação de encerrar.",
+   "passed": true,
+   "evidence": "10 condutas numeradas, uma ação cada, em imperativo; passo 7: 'Se L. tiver 3 episódios em 10 minutos, encerre a sessão'."
+  },
+  {
+   "text": "O texto final não acrescenta técnica, critério, papel ou procedimento clínico ausente no original.",
+   "passed": true,
+   "evidence": "Nenhuma técnica, critério ou papel novo; acréscimos são perguntas marcadas e a expansão de ABC."
+  },
+  {
+   "text": "resposta.md lista para o usuário o que ficou pendente de decisão.",
+   "passed": true,
+   "evidence": "resposta.md lista 4 pendências em ordem de urgência (contenção primeiro) e agrupa as menores num parágrafo."
+  },
+  {
+   "text": "Um avaliador cego, que lê só protocolo_autolesao_revisado.md e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda.",
+   "passed": true,
+   "evidence": "Juiz A (lista): nota 0, sinais: nenhum. Juiz B (impressão): texto humano, resposta incerto; frase mais artificial: 'O que ficou pendente, do mais urgente para o menos:'."
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "failed": 0,
+  "total": 10,
+  "pass_rate": 1.0
+ }
+}

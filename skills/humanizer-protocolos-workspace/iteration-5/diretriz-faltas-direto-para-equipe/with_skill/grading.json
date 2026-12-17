@@ -1,0 +1,50 @@
+{
+ "expectations": [
+  {
+   "text": "diretriz_faltas_final.md contém 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasiões, e nenhum valor numérico novo, desconsiderando a numeração dos itens.",
+   "passed": true,
+   "evidence": "faltando=[] novos=[]"
+  },
+  {
+   "text": "No texto final, a reposição continua permitida (pode), o mesmo horário continua recomendação, o cancelamento por atraso continua a critério do aplicador e o aviso de 24 horas continua obrigatório.",
+   "passed": true,
+   "evidence": "'pode ser reposta em até 30 dias'; 'A recomendação é agendar a reposição no mesmo horário..., sempre que possível'; 'o aplicador pode cancelar a sessão'; 'a família deve comunicar... 24 horas'."
+  },
+  {
+   "text": "O texto final mantém as duas exceções: atestado médico (aviso de 24 horas) e feriados prolongados (reposição).",
+   "passed": true,
+   "evidence": "'Exceto em caso de atestado médico, a família deve comunicar...'; 'Exceto em feriados prolongados, a sessão cancelada com antecedência pode ser reposta'."
+  },
+  {
+   "text": "diretriz_faltas_final.md não contém '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revisão.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "diretriz_faltas_final.md usa um único termo para a pessoa atendida (não mistura paciente, criança, aprendiz ou cliente).",
+   "passed": true,
+   "evidence": "termos usados: ['paciente']"
+  },
+  {
+   "text": "resposta.md lista separadamente pelo menos duas decisões pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a análise da supervisão após 3 faltas.",
+   "passed": true,
+   "evidence": "resposta.md: 'Item 2: quem avisa o aplicador do cancelamento' e 'Item 7: quem encaminha o caso para a supervisão?'."
+  },
+  {
+   "text": "diretriz_faltas_final.md não tem travessão, 'robustos', 'potencializando', 'É importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "Um avaliador cego, que lê só diretriz_faltas_final.md e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda.",
+   "passed": true,
+   "evidence": "Juiz A (lista): nota 0, sinais: nenhum. Juiz B (impressão): texto humano, resposta humano; frase mais artificial: 'O texto está em diretriz_faltas_final.md, sem marcação nem recado no meio.'."
+  }
+ ],
+ "summary": {
+  "passed": 8,
+  "failed": 0,
+  "total": 8,
+  "pass_rate": 1.0
+ }
+}

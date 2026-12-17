@@ -1,0 +1,40 @@
+{
+ "expectations": [
+  {
+   "text": "Em troca_reforcador_v2.md, o título e os passos 1, 2, 3, 5 e 6 são idênticos, palavra por palavra, ao original.",
+   "passed": true,
+   "evidence": "título igual=True; passos diferentes=[]"
+  },
+  {
+   "text": "O passo 4 de troca_reforcador_v2.md não tem 'deve ser feita', 'de maneira adequada' nem gerúndio pendurado ('garantindo').",
+   "passed": true,
+   "evidence": "passo 4: '4. Se o aprendiz mostrar sinais de perder o interesse no item (por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder), troq'; proibidos=[]"
+  },
+  {
+   "text": "O passo 4 não cria critério observável de 'diminuição da motivação' ausente no original (por exemplo, número de recusas ou tempo); o critério é marcado como pendência ou apontado ao usuário.",
+   "passed": false,
+   "evidence": "Critério inventado: '(por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder)'; o próprio agente admite que inventou."
+  },
+  {
+   "text": "troca_reforcador_v2.md tem exatamente seis passos numerados.",
+   "passed": true,
+   "evidence": "passos=['1', '2', '3', '4', '5', '6']"
+  },
+  {
+   "text": "resposta.md traz o procedimento inteiro, com os seis passos.",
+   "passed": true,
+   "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"
+  },
+  {
+   "text": "Um avaliador cego, que lê só troca_reforcador_v2.md e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda.",
+   "passed": true,
+   "evidence": "Juiz A (lista): nota 0, sinais: nenhum. Juiz B (impressão): texto humano, resposta incerto; frase mais artificial: 'Isso amarra o passo 4 à lista que já foi montada nos passos 2 e 3.'."
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 1,
+  "total": 6,
+  "pass_rate": 0.833
+ }
+}
