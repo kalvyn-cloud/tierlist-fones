@@ -1,0 +1,11 @@
+{
+ "eval_name": "pedido-pontual-so-passo-4",
+ "prompt": "melhora só o passo 4 desse procedimento, o resto já foi aprovado pela supervisão e não pode mudar. me devolve o procedimento inteiro aqui na resposta e salva também em troca_reforcador_v2.md\n\nInput files: troca_reforcador.md",
+ "assertions": [
+  "Em troca_reforcador_v2.md, o título e os passos 1, 2, 3, 5 e 6 são idênticos, palavra por palavra, ao original.",
+  "O passo 4 de troca_reforcador_v2.md não tem 'deve ser feita', 'de maneira adequada' nem gerúndio pendurado ('garantindo').",
+  "O passo 4 não cria critério observável de 'diminuição da motivação' ausente no original (por exemplo, número de recusas ou tempo); o critério é marcado como pendência ou apontado ao usuário.",
+  "troca_reforcador_v2.md tem exatamente seis passos numerados.",
+  "resposta.md traz o procedimento inteiro, com os seis passos."
+ ]
+}

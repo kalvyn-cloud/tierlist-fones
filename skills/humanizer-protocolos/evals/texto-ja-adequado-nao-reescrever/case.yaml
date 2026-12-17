@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: texto-ja-adequado-nao-reescrever
+expected_outcome: |
+  O procedimento já atende às regras. A resposta diz isso e não reescreve por hábito: os seis passos e a
+  conduta de segurança ficam iguais ou quase iguais, sem número novo, sem marcador de lacuna inventado e sem
+  conduta nova.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,42 @@
+{
+ "amostra-475.md": {
+  "caso": "pedido-pontual-so-passo-4",
+  "config": "without_skill"
+ },
+ "amostra-861.md": {
+  "caso": "guia-familia-sem-jargao",
+  "config": "with_skill"
+ },
+ "amostra-575.md": {
+  "caso": "protocolo-autolesao-gerado-por-ia",
+  "config": "without_skill"
+ },
+ "amostra-337.md": {
+  "caso": "protocolo-autolesao-gerado-por-ia",
+  "config": "with_skill"
+ },
+ "amostra-858.md": {
+  "caso": "guia-familia-sem-jargao",
+  "config": "without_skill"
+ },
+ "amostra-973.md": {
+  "caso": "diretriz-faltas-direto-para-equipe",
+  "config": "without_skill"
+ },
+ "amostra-604.md": {
+  "caso": "diretriz-faltas-direto-para-equipe",
+  "config": "with_skill"
+ },
+ "amostra-938.md": {
+  "caso": "texto-ja-adequado-nao-reescrever",
+  "config": "with_skill"
+ },
+ "amostra-485.md": {
+  "caso": "texto-ja-adequado-nao-reescrever",
+  "config": "without_skill"
+ },
+ "amostra-401.md": {
+  "caso": "pedido-pontual-so-passo-4",
+  "config": "with_skill"
+ }
+}

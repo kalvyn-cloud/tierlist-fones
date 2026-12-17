@@ -1,0 +1,70 @@
+{
+  "amostra-140.md": {
+    "nota": 2,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "Revisei, e você tinha razão em desconfiar.", "motivo": "concordância bajuladora na abertura, resíduo típico de assistente"},
+      {"parte": "RESPOSTA", "trecho": "1. **Almofada a 1 metro.** ... 5. **\"Episódio\" não tinha definição**", "motivo": "rótulo em negrito em todos os itens da lista, mais seções com título em negrito"},
+      {"parte": "RESPOSTA", "trecho": "**Essa decisão foi minha.**", "motivo": "negrito de ênfase dramatizando a frase"},
+      {"parte": "TEXTO", "trecho": "1. **Proteja:** ... 2. **Fique neutro:** ... 3. **Mantenha a tarefa:**", "motivo": "lista com rótulo em negrito em cada item; negrito espalhado pelo documento inteiro"}
+    ],
+    "comentario": "A prosa em si é concreta e bem humana, mas a abertura concordando com o usuário e o negrito em rótulo de quase todo item, no texto e na resposta, dão a forma típica de saída de assistente."
+  },
+  "amostra-170.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "TEXTO", "trecho": "Assim ele aprende que pedir com o cartão funciona e chorar não.", "motivo": "frase de fecho que arremata a seção com contraste em efeito"},
+      {"parte": "TEXTO", "trecho": "## Resumo rápido", "motivo": "seção final que repete o que já foi dito; aceitável num guia para celular, mas é padrão recorrente"},
+      {"parte": "RESPOSTA", "trecho": "1. **Hora do elogio na pausa.** ... 2. **\"Ajuda física leve\".** ... 3. **Birra sem cartão.**", "motivo": "rótulo em negrito em todos os itens"}
+    ],
+    "comentario": "O guia é simples e direto, com sinais leves de forma (resumo final, frase de arremate). A resposta é objetiva, só com a lista em negrito como tique."
+  },
+  "amostra-430.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Texto e resposta secos e específicos, sem moldura nem fecho de assistente. A explicação do que foi cortado é direta."
+  },
+  "amostra-477.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Guia em linguagem do dia a dia, sem ênfase nem estrutura excessiva. A resposta tem opinião própria (\"Eu não pediria aos pais...\") e soa como colega revisando."
+  },
+  "amostra-499.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Prosa sóbria, organizada por risco, sem vocabulário inflado nem fecho cerimonioso. \"Merecem sua conferência\" é só um pouco formal."
+  },
+  "amostra-604.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Diretriz enxuta e resposta detalhada sem negrito, sem moldura e sem oferecer mais ajuda. Lê-se como uma revisão feita por gente."
+  },
+  "amostra-617.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Resposta curta e prática. A frase \"O aplicador sabe o que procurar.\" é um leve arremate, mas fica dentro do normal."
+  },
+  "amostra-649.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "TEXTO", "trecho": "# Diretriz de Faltas, Cancelamentos e Reposições", "motivo": "título com Maiúscula Em Toda Palavra"},
+      {"parte": "TEXTO", "trecho": "## Cancelamentos / ## Faltas sem aviso / ## Reposições / ## Atrasos", "motivo": "quatro subtítulos para sete itens curtos, estrutura um pouco acima do tamanho"},
+      {"parte": "RESPOSTA", "trecho": "1. **Feriado prolongado (item 5).** ... 10. **Prazo do contato da coordenação (item 3).**", "motivo": "rótulo em negrito em todos os dez itens"}
+    ],
+    "comentario": "A prosa é coloquial e concreta (\"pra\", perguntas diretas), mas a forma tem tiques reconhecíveis: título em caixa alta por palavra e uma lista longa com rótulos em negrito."
+  },
+  "amostra-901.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "A linguagem é direta, no imperativo, sem enrolação.", "motivo": "lista de elogios genéricos ao texto, validação em série"},
+      {"parte": "RESPOSTA", "trecho": "com três ações claras", "motivo": "adjetivo avaliativo vago"},
+      {"parte": "RESPOSTA", "trecho": "Se decidir acrescentar algum desses pontos, me passa como vocês fazem e eu encaixo no texto.", "motivo": "fecho oferecendo mais ajuda"},
+      {"parte": "RESPOSTA", "trecho": "1. **Depois de chamar o supervisor no corredor:** ... 2. **Registro do episódio no corredor:**", "motivo": "rótulo em negrito em todos os itens"}
+    ],
+    "comentario": "É uma resposta curta e útil, mas a lista de elogios ao original e o fecho se oferecendo para continuar lembram o padrão de assistente. Os sinais são leves."
+  },
+  "amostra-923.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Resposta curta, direta e com justificativa concreta. Nada nela lembra assistente."
+  }
+}

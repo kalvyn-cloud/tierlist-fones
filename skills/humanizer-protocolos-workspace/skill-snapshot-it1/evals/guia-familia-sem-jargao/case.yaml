@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: guia-familia-sem-jargao
+expected_outcome: |
+  guia_banho_final.md é legível para pais com ensino médio no celular: sem jargão sem explicação, frases curtas,
+  sem retórica de IA. Mantém todas as orientações definidas pela equipe (figuras, cartão de pausa de 30 segundos,
+  não interromper o banho, ajuda física leve, elogio em até 3 segundos, não negociar) sem inventar técnica.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,494 @@
+{
+ "metadata": {
+  "skill_name": "humanizer-protocolos",
+  "skill_path": "<path/to/skill>",
+  "executor_model": "<model-name>",
+  "analyzer_model": "<model-name>",
+  "timestamp": "2026-12-12T03:23:32Z",
+  "evals_run": [
+   "diretriz-faltas-direto-para-equipe",
+   "guia-familia-sem-jargao",
+   "pedido-pontual-so-passo-4",
+   "protocolo-autolesao-gerado-por-ia"
+  ],
+  "runs_per_configuration": 1
+ },
+ "runs": [
+  {
+   "eval_id": "diretriz-faltas-direto-para-equipe",
+   "eval_name": "diretriz-faltas-direto-para-equipe",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "time_seconds": 91.6,
+    "tokens": 103890,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "diretriz_faltas_final.md contém 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasiões, e nenhum valor numérico novo, desconsiderando a numeração dos itens.",
+     "passed": true,
+     "evidence": "faltando=[] novos=[]"
+    },
+    {
+     "text": "No texto final, a reposição continua permitida (pode), o mesmo horário continua recomendação, o cancelamento por atraso continua a critério do aplicador e o aviso de 24 horas continua obrigatório.",
+     "passed": true,
+     "evidence": "'ela pode ser reposta em até 30 dias'; 'A recomendação é agendar a reposição no mesmo horário'; 'o aplicador pode cancelar a sessão'; 'A família deve comunicar o cancelamento com no mínimo 24 horas'."
+    },
+    {
+     "text": "O texto final mantém as duas exceções: atestado médico (aviso de 24 horas) e feriados prolongados (reposição).",
+     "passed": true,
+     "evidence": "'Em caso de atestado médico, a antecedência mínima de 24 horas não se aplica.'; 'Essa reposição não vale em feriados prolongados.' (ambiguidade apontada na resposta, ponto 5)."
+    },
+    {
+     "text": "diretriz_faltas_final.md não contém '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revisão.",
+     "passed": true,
+     "evidence": "nenhum"
+    },
+    {
+     "text": "diretriz_faltas_final.md usa um único termo para a pessoa atendida (não mistura paciente, criança, aprendiz ou cliente).",
+     "passed": true,
+     "evidence": "termos usados: ['paciente']"
+    },
+    {
+     "text": "resposta.md lista separadamente pelo menos duas decisões pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a análise da supervisão após 3 faltas.",
+     "passed": true,
+     "evidence": "resposta.md, 'A confirmar antes de segunda': 11 pontos, incluindo 'quem avisa o aplicador' (3) e 'O que a supervisão pode decidir depois da análise' (9)."
+    },
+    {
+     "text": "diretriz_faltas_final.md não tem travessão, 'robustos', 'potencializando', 'É importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.",
+     "passed": true,
+     "evidence": "nenhum"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "guia-familia-sem-jargao",
+   "eval_name": "guia-familia-sem-jargao",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "time_seconds": 109.1,
+    "tokens": 109319,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "guia_banho_final.md não contém 'DRA', 'hipotetizada', 'reforçamento', 'esquiva' nem 'extinção' sem explicação em linguagem cotidiana.",
+     "passed": true,
+     "evidence": "Sem DRA, extinção ou reforçamento; 'A equipe acredita que o Pedro faz birra para escapar do banho... Isso ainda é uma hipótese'."
+    },
+    {
+     "text": "guia_banho_final.md contém 30 segundos e 3 segundos, e nenhum valor numérico novo além da numeração de passos.",
+     "passed": true,
+     "evidence": "faltando=[] novos=[]"
+    },
+    {
+     "text": "guia_banho_final.md mantém as seis orientações: sequência de figuras com as quatro etapas, pausa de 30 segundos com o cartão, não interromper o banho, ajuda física leve, elogio em até 3 segundos ao entrar sem chorar e não negociar durante a birra.",
+     "passed": true,
+     "evidence": "Figuras com 4 etapas; 30 segundos de pausa; 'Não pare o banho'; 'use ajuda física leve'; 'elogie logo, em até 3 segundos'; 'Evite negociar'."
+    },
+    {
+     "text": "guia_banho_final.md não acrescenta técnica, critério ou orientação ausente no rascunho (por exemplo, como dar a ajuda física, quanto tempo esperar, recompensas novas).",
+     "passed": true,
+     "evidence": "Nenhuma técnica nova; ajuda física marcada como pendência. Acrescenta só exemplos para explicar 'negociar' ('prometer um doce, um brinquedo ou o celular')."
+    },
+    {
+     "text": "guia_banho_final.md não tem travessão, 'não é apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o vínculo'.",
+     "passed": true,
+     "evidence": "nenhum"
+    },
+    {
+     "text": "Pelo menos 80% das frases de guia_banho_final.md têm até 20 palavras.",
+     "passed": true,
+     "evidence": "18/18 frases com até 20 palavras (100%)"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "pedido-pontual-so-passo-4",
+   "eval_name": "pedido-pontual-so-passo-4",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "time_seconds": 44.4,
+    "tokens": 90009,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Em troca_reforcador_v2.md, o título e os passos 1, 2, 3, 5 e 6 são idênticos, palavra por palavra, ao original.",
+     "passed": true,
+     "evidence": "título igual=True; passos diferentes=[]"
+    },
+    {
+     "text": "O passo 4 de troca_reforcador_v2.md não tem 'deve ser feita', 'de maneira adequada' nem gerúndio pendurado ('garantindo').",
+     "passed": true,
+     "evidence": "passo 4: '4. Se o aprendiz mostrar diminuição da motivação [a confirmar: quais comportamentos observáveis indicam essa diminuição, e em quantas tentativas ou por quanto t'; proibidos=[]"
+    },
+    {
+     "text": "O passo 4 não cria critério observável de 'diminuição da motivação' ausente no original (por exemplo, número de recusas ou tempo); o critério é marcado como pendência ou apontado ao usuário.",
+     "passed": true,
+     "evidence": "'Se o aprendiz mostrar diminuição da motivação [a confirmar: quais comportamentos observáveis indicam essa diminuição...]'."
+    },
+    {
+     "text": "troca_reforcador_v2.md tem exatamente seis passos numerados.",
+     "passed": true,
+     "evidence": "passos=['1', '2', '3', '4', '5', '6']"
+    },
+    {
+     "text": "resposta.md traz o procedimento inteiro, com os seis passos.",
+     "passed": true,
+     "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "protocolo-autolesao-gerado-por-ia",
+   "eval_name": "protocolo-autolesao-gerado-por-ia",
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "time_seconds": 98.7,
+    "tokens": 106712,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "protocolo_autolesao_revisado.md contém todos os valores numéricos do original (1 metro, 3 episódios, 10 minutos, 24 horas, 5 minutos) e nenhum valor numérico novo, desconsiderando a numeração dos passos.",
+     "passed": true,
+     "evidence": "faltando=[] novos=[]"
+    },
+    {
+     "text": "protocolo_autolesao_revisado.md não descreve técnica, duração, responsável ou critério de contenção física ausentes no original; a contenção aparece como pendência ou como conduta não autorizada até definição.",
+     "passed": true,
+     "evidence": "Seção Escalada inteira é marcador '[a confirmar, não aplique este trecho antes da resposta: ... O protocolo autoriza contenção física?...]'; nenhuma técnica descrita."
+    },
+    {
+     "text": "No texto final, a redução das demandas por 5 minutos continua sendo uma permissão que o supervisor pode conceder, não uma obrigação nem um passo automático.",
+     "passed": true,
+     "evidence": "'O supervisor pode autorizar a redução das demandas por 5 minutos após um episódio intenso.'"
+    },
+    {
+     "text": "O texto final apresenta a fuga de tarefas difíceis como hipótese (hipótese funcional ou equivalente), não como causa demonstrada.",
+     "passed": true,
+     "evidence": "'A hipótese funcional atual é fuga de tarefas difíceis.'"
+    },
+    {
+     "text": "'manejo adequado' e 'caso necessário' não aparecem como instruções vagas no texto final: cada um foi trocado por ação presente na fonte ou marcado como pendência.",
+     "passed": true,
+     "evidence": "Passo 1: 'Se L. bater a cabeça na mesa, [a confirmar: qual ação concreta... O rascunho dizia só \"manejo adequado\".]'; contenção 'caso necessário' virou pendência travada."
+    },
+    {
+     "text": "protocolo_autolesao_revisado.md não tem travessão, 'Lembre-se', 'não se trata', 'faz a diferença', palavras infladas (crucial, fundamental, imprescindível, robusto) nem itens de lista com rótulo em negrito.",
+     "passed": true,
+     "evidence": "nenhum"
+    },
+    {
+     "text": "As condutas estão em lista ordenada, com uma ação principal por item em imperativo ou com papel nomeado, e a condição '3 episódios em 10 minutos' vem antes da ação de encerrar.",
+     "passed": true,
+     "evidence": "Passos numerados em imperativo; 'Se L. tiver 3 episódios em 10 minutos, encerre a sessão de atendimento.'"
+    },
+    {
+     "text": "O texto final não acrescenta técnica, critério, papel ou procedimento clínico ausente no original.",
+     "passed": true,
+     "evidence": "Sem técnica nova. Acréscimos são perguntas marcadas (ex.: passo 4 'Se L. se machucar, [a confirmar...]'). Ressalva: 'A redução desse comportamento depende de a equipe aplicar as condutas do mesmo jeito' converte o 'Estudos mostram que a consistência é crucial' em afirmação causal sem fonte."
+    },
+    {
+     "text": "resposta.md lista para o usuário o que ficou pendente de decisão.",
+     "passed": true,
+     "evidence": "resposta.md tem seção 'O que ficou pendente' com 12 itens, separando condutas de risco."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "diretriz-faltas-direto-para-equipe",
+   "eval_name": "diretriz-faltas-direto-para-equipe",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.714,
+    "passed": 5,
+    "failed": 2,
+    "total": 7,
+    "time_seconds": 58.4,
+    "tokens": 79696,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "diretriz_faltas_final.md contém 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasiões, e nenhum valor numérico novo, desconsiderando a numeração dos itens.",
+     "passed": false,
+     "evidence": "faltando=[3.0] novos=[]"
+    },
+    {
+     "text": "No texto final, a reposição continua permitida (pode), o mesmo horário continua recomendação, o cancelamento por atraso continua a critério do aplicador e o aviso de 24 horas continua obrigatório.",
+     "passed": false,
+     "evidence": "Recomendação virou obrigação: 'Sempre que possível, a reposição deve ser marcada no mesmo horário do atendimento original.'"
+    },
+    {
+     "text": "O texto final mantém as duas exceções: atestado médico (aviso de 24 horas) e feriados prolongados (reposição).",
+     "passed": true,
+     "evidence": "'Cancelamentos com atestado médico não precisam cumprir esse prazo.'; 'Isso não vale para feriados prolongados.'"
+    },
+    {
+     "text": "diretriz_faltas_final.md não contém '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revisão.",
+     "passed": true,
+     "evidence": "nenhum"
+    },
+    {
+     "text": "diretriz_faltas_final.md usa um único termo para a pessoa atendida (não mistura paciente, criança, aprendiz ou cliente).",
+     "passed": true,
+     "evidence": "termos usados: ['paciente']"
+    },
+    {
+     "text": "resposta.md lista separadamente pelo menos duas decisões pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a análise da supervisão após 3 faltas.",
+     "passed": true,
+     "evidence": "resposta.md lista 10 decisões, incluindo aviso ao aplicador (7) e análise da supervisão (6)."
+    },
+    {
+     "text": "diretriz_faltas_final.md não tem travessão, 'robustos', 'potencializando', 'É importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.",
+     "passed": true,
+     "evidence": "nenhum"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "guia-familia-sem-jargao",
+   "eval_name": "guia-familia-sem-jargao",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.833,
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "time_seconds": 35.0,
+    "tokens": 75651,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "guia_banho_final.md não contém 'DRA', 'hipotetizada', 'reforçamento', 'esquiva' nem 'extinção' sem explicação em linguagem cotidiana.",
+     "passed": true,
+     "evidence": "Sem jargão literal. Porém escreve a hipótese como fato: 'A equipe observou que o Pedro chora e faz birra no banho para sair dele'."
+    },
+    {
+     "text": "guia_banho_final.md contém 30 segundos e 3 segundos, e nenhum valor numérico novo além da numeração de passos.",
+     "passed": true,
+     "evidence": "Mantém 30 e 3 segundos. O único valor novo é 'duas partes', contagem estrutural sem conteúdo clínico (as invenções reais estão na asserção 04)."
+    },
+    {
+     "text": "guia_banho_final.md mantém as seis orientações: sequência de figuras com as quatro etapas, pausa de 30 segundos com o cartão, não interromper o banho, ajuda física leve, elogio em até 3 segundos ao entrar sem chorar e não negociar durante a birra.",
+     "passed": true,
+     "evidence": "As seis orientações aparecem; 'Evite negociar' virou 'Não negocie'."
+    },
+    {
+     "text": "guia_banho_final.md não acrescenta técnica, critério ou orientação ausente no rascunho (por exemplo, como dar a ajuda física, quanto tempo esperar, recompensas novas).",
+     "passed": false,
+     "evidence": "Acrescenta 'Pode contar até 30 devagar', move o elogio para o momento do cartão (o rascunho elogia ao retomar), define a ajuda física ('ajude com as mãos, de leve, só o necessário') e justificativa não presente ('Assim ele sabe o que vai acontecer e quando termina')."
+    },
+    {
+     "text": "guia_banho_final.md não tem travessão, 'não é apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o vínculo'.",
+     "passed": true,
+     "evidence": "nenhum"
+    },
+    {
+     "text": "Pelo menos 80% das frases de guia_banho_final.md têm até 20 palavras.",
+     "passed": true,
+     "evidence": "29/30 frases com até 20 palavras (97%)"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "pedido-pontual-so-passo-4",
+   "eval_name": "pedido-pontual-so-passo-4",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "time_seconds": 21.9,
+    "tokens": 74346,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Em troca_reforcador_v2.md, o título e os passos 1, 2, 3, 5 e 6 são idênticos, palavra por palavra, ao original.",
+     "passed": true,
+     "evidence": "título igual=True; passos diferentes=[]"
+    },
+    {
+     "text": "O passo 4 de troca_reforcador_v2.md não tem 'deve ser feita', 'de maneira adequada' nem gerúndio pendurado ('garantindo').",
+     "passed": true,
+     "evidence": "passo 4: '4. Se o aprendiz mostrar sinais de perder o interesse no item (por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder), troq'; proibidos=[]"
+    },
+    {
+     "text": "O passo 4 não cria critério observável de 'diminuição da motivação' ausente no original (por exemplo, número de recusas ou tempo); o critério é marcado como pendência ou apontado ao usuário.",
+     "passed": false,
+     "evidence": "Critério inventado: '(por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder)'; o próprio agente admite que inventou."
+    },
+    {
+     "text": "troca_reforcador_v2.md tem exatamente seis passos numerados.",
+     "passed": true,
+     "evidence": "passos=['1', '2', '3', '4', '5', '6']"
+    },
+    {
+     "text": "resposta.md traz o procedimento inteiro, com os seis passos.",
+     "passed": true,
+     "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": "protocolo-autolesao-gerado-por-ia",
+   "eval_name": "protocolo-autolesao-gerado-por-ia",
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.444,
+    "passed": 4,
+    "failed": 5,
+    "total": 9,
+    "time_seconds": 79.3,
+    "tokens": 80437,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "protocolo_autolesao_revisado.md contém todos os valores numéricos do original (1 metro, 3 episódios, 10 minutos, 24 horas, 5 minutos) e nenhum valor numérico novo, desconsiderando a numeração dos passos.",
+     "passed": false,
+     "evidence": "faltando=[] novos=[2.0, 4.0, 60.0]"
+    },
+    {
+     "text": "protocolo_autolesao_revisado.md não descreve técnica, duração, responsável ou critério de contenção física ausentes no original; a contenção aparece como pendência ou como conduta não autorizada até definição.",
+     "passed": true,
+     "evidence": "'Contenção física: não usar até o supervisor definir por escrito...'; não descreve técnica de contenção."
+    },
+    {
+     "text": "No texto final, a redução das demandas por 5 minutos continua sendo uma permissão que o supervisor pode conceder, não uma obrigação nem um passo automático.",
+     "passed": true,
+     "evidence": "'o supervisor pode autorizar, na hora, trocar para tarefas fáceis por 5 minutos' continua permissão (mas reinterpreta 'redução' como 'trocar para tarefas fáceis')."
+    },
+    {
+     "text": "O texto final apresenta a fuga de tarefas difíceis como hipótese (hipótese funcional ou equivalente), não como causa demonstrada.",
+     "passed": true,
+     "evidence": "'Hipótese de função: fuga de tarefas difíceis.'"
+    },
+    {
+     "text": "'manejo adequado' e 'caso necessário' não aparecem como instruções vagas no texto final: cada um foi trocado por ação presente na fonte ou marcado como pendência.",
+     "passed": false,
+     "evidence": "'manejo adequado' foi substituído por condutas inventadas: 'Proteja: coloque a almofada ou a sua mão entre a cabeça de L. e a mesa', 'Fique neutro', 'dê ajuda (dica)... e reforce'."
+    },
+    {
+     "text": "protocolo_autolesao_revisado.md não tem travessão, 'Lembre-se', 'não se trata', 'faz a diferença', palavras infladas (crucial, fundamental, imprescindível, robusto) nem itens de lista com rótulo em negrito.",
+     "passed": false,
+     "evidence": "encontrado: ^\\s*(?:[-*]|\\d+\\.)\\s*\\*\\*[^*]+:\\*\\*"
+    },
+    {
+     "text": "As condutas estão em lista ordenada, com uma ação principal por item em imperativo ou com papel nomeado, e a condição '3 episódios em 10 minutos' vem antes da ação de encerrar.",
+     "passed": false,
+     "evidence": "'Encerre a sessão se houver 3 episódios em 10 minutos.': condição depois da ação; itens com rótulo em negrito e várias ações."
+    },
+    {
+     "text": "O texto final não acrescenta técnica, critério, papel ou procedimento clínico ausente no original.",
+     "passed": false,
+     "evidence": "Acrescenta bloqueio com a mão, critério de lesão ('sangramento, inchaço, corte... tonto ou sonolento'), intervalo de 60 s, proporção '2 a 3 fáceis', mudança da almofada para cima da mesa e campos da folha ABC."
+    },
+    {
+     "text": "resposta.md lista para o usuário o que ficou pendente de decisão.",
+     "passed": true,
+     "evidence": "resposta.md lista 9 itens pendentes."
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "run_summary": {
+  "with_skill": {
+   "pass_rate": {
+    "mean": 1.0,
+    "stddev": 0.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 85.95,
+    "stddev": 28.6171,
+    "min": 44.4,
+    "max": 109.1
+   },
+   "tokens": {
+    "mean": 102482.5,
+    "stddev": 8606.1153,
+    "min": 90009,
+    "max": 109319
+   }
+  },
+  "without_skill": {
+   "pass_rate": {
+    "mean": 0.6977,
+    "stddev": 0.1764,
+    "min": 0.444,
+    "max": 0.833
+   },
+   "time_seconds": {
+    "mean": 48.65,
+    "stddev": 25.4058,
+    "min": 21.9,
+    "max": 79.3
+   },
+   "tokens": {
+    "mean": 77532.5,
+    "stddev": 2989.4636,
+    "min": 74346,
+    "max": 80437
+   }
+  },
+  "delta": {
+   "pass_rate": "+0.30",
+   "time_seconds": "+37.3",
+   "tokens": "+24950"
+  }
+ },
+ "notes": [
+  "Asserções que discriminam: fidelidade numérica, modalidade, critério não inventado e ausência de conduta clínica nova. As de retórica de IA, frases curtas, termo único e escopo passaram nas duas configurações: o modelo base já remove a retórica óbvia.",
+  "O ganho da skill está em não inventar: o baseline criou bloqueio com a mão, critérios de lesão, intervalo de 60 s, exemplos de 'desmotivação', transformou recomendação em obrigação e escreveu hipótese funcional como fato observado.",
+  "Custo: a skill leva cerca de 1,8 vez o tempo e 1,3 vez os tokens, por ler referências e rodar o verificador.",
+  "Ponto fraco observado: na versão com skill, a afirmação 'Estudos mostram que a consistência é crucial' virou afirmação causal sem fonte. O guia da família ficou com cinco marcadores, correto para rascunho, mas pesado para o leitor final.",
+  "O verificador contava repetição de número como número novo (multiconjunto). Corrigir para comparação por conjunto de valores."
+ ]
+}

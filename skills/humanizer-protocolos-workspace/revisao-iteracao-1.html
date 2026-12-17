@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "humanizer-protocolos", "runs": [{"id": "diretriz-faltas-direto-para-equipe-with_skill", "prompt": "Preciso padronizar essa diretriz de faltas e reposi\u00e7\u00f5es. Ela vai direto pra equipe na segunda, ent\u00e3o o texto final n\u00e3o pode ter recado nem marca\u00e7\u00e3o no meio. Salva em diretriz_faltas_final.md e me fala separado o que precisa decidir antes.\n\nInput files: diretriz_faltas.md", "eval_id": null, "outputs": [{"name": "diretriz_faltas.md", "type": "text", "content": "Diretriz de Faltas, Cancelamentos e Reposi\u00e7\u00f5es\n\nA presente diretriz visa estabelecer par\u00e2metros robustos para a gest\u00e3o de faltas, contribuindo para a continuidade do cuidado e potencializando os resultados terap\u00eauticos.\n\n1. Cancelamentos devem ser comunicados pela fam\u00edlia com no m\u00ednimo 24 horas de anteced\u00eancia, exceto em caso de atestado m\u00e9dico.\n2. A recep\u00e7\u00e3o registra o cancelamento no sistema e o aplicador \u00e9 avisado.\n3. Quando o paciente tiver 2 faltas consecutivas sem aviso, a coordena\u00e7\u00e3o dever\u00e1 entrar em contato com a fam\u00edlia, sendo o caso discutido em reuni\u00e3o de equipe.\n4. Sess\u00f5es canceladas com anteced\u00eancia podem ser repostas em at\u00e9 30 dias, conforme disponibilidade de agenda, salvo em feriados prolongados.\n5. Recomenda-se que as reposi\u00e7\u00f5es sejam agendadas no mesmo hor\u00e1rio do atendimento original sempre que poss\u00edvel.\n6. Atrasos superiores a 15 minutos \u2014 sem aviso pr\u00e9vio \u2014 poder\u00e3o acarretar o cancelamento da sess\u00e3o, a crit\u00e9rio do aplicador.\n7. Faltas da crian\u00e7a n\u00e3o justificadas em mais de 3 ocasi\u00f5es no m\u00eas ser\u00e3o encaminhadas para an\u00e1lise adequada da supervis\u00e3o.\n\n\u00c9 importante ressaltar que o cumprimento desta diretriz \u00e9 responsabilidade de todos.\n"}, {"name": "diretriz_faltas_final.md", "type": "text", "content": "# Diretriz de Faltas, Cancelamentos e Reposi\u00e7\u00f5es\n\nEsta diretriz define como a equipe trata cancelamentos, reposi\u00e7\u00f5es, atrasos e faltas das sess\u00f5es. O objetivo \u00e9 manter a continuidade do cuidado.\n\n## Cancelamento pela fam\u00edlia\n\n1. A fam\u00edlia deve comunicar o cancelamento com no m\u00ednimo 24 horas de anteced\u00eancia.\n2. Em caso de atestado m\u00e9dico, a anteced\u00eancia m\u00ednima de 24 horas n\u00e3o se aplica.\n3. A recep\u00e7\u00e3o registra o cancelamento no sistema.\n4. O aplicador \u00e9 avisado do cancelamento.\n\n## Reposi\u00e7\u00e3o\n\n1. Se a sess\u00e3o foi cancelada com anteced\u00eancia, ela pode ser reposta em at\u00e9 30 dias, conforme a disponibilidade de agenda.\n2. Essa reposi\u00e7\u00e3o n\u00e3o vale em feriados prolongados.\n3. A recomenda\u00e7\u00e3o \u00e9 agendar a reposi\u00e7\u00e3o no mesmo hor\u00e1rio da sess\u00e3o original, sempre que poss\u00edvel.\n\n## Atrasos\n\n1. Se o paciente se atrasar mais de 15 minutos sem aviso pr\u00e9vio, o aplicador pode cancelar a sess\u00e3o.\n\n## Faltas\n\n1. Se o paciente tiver 2 faltas consecutivas sem aviso, a coordena\u00e7\u00e3o deve entrar em contato com a fam\u00edlia.\n2. Nessa situa\u00e7\u00e3o, o caso tamb\u00e9m \u00e9 discutido em reuni\u00e3o de equipe.\n3. Se o paciente tiver mais de 3 faltas n\u00e3o justificadas no mesmo m\u00eas, o caso \u00e9 encaminhado \u00e0 supervis\u00e3o para an\u00e1lise.\n"}, {"name": "resposta.md", "type": "text", "content": "Leitor: equipe (recep\u00e7\u00e3o, aplicadores, coordena\u00e7\u00e3o e supervis\u00e3o). N\u00edvel: regras e passos em n\u00edvel estrito; a frase de finalidade em n\u00edvel descritivo.\n\nSalvei em `diretriz_faltas_final.md`. O arquivo tem s\u00f3 o texto da diretriz, sem marca\u00e7\u00e3o de lacuna nem recado. Nenhuma regra, n\u00famero ou prazo foi acrescentado.\n\n**O que mudou**\n- A abertura (\"par\u00e2metros robustos\", \"potencializando os resultados\") virou uma frase de finalidade. O fecho \"\u00e9 responsabilidade de todos\" saiu, porque n\u00e3o muda nenhuma a\u00e7\u00e3o.\n- Itens com duas a\u00e7\u00f5es viraram dois itens (cancelamento registrado e aplicador avisado; contato com a fam\u00edlia e discuss\u00e3o em reuni\u00e3o).\n- As condi\u00e7\u00f5es v\u00eam antes da a\u00e7\u00e3o (\"Se o paciente tiver 2 faltas...\").\n- Os itens foram agrupados em quatro se\u00e7\u00f5es: cancelamento, reposi\u00e7\u00e3o, atrasos e faltas.\n- O texto usa um termo s\u00f3, \"paciente\". O original alternava paciente e crian\u00e7a. \"Atendimento original\" virou \"sess\u00e3o original\".\n- O travess\u00e3o do item de atrasos saiu. \"Poder\u00e3o acarretar o cancelamento, a crit\u00e9rio do aplicador\" virou \"o aplicador pode cancelar a sess\u00e3o\": continua sendo permiss\u00e3o, n\u00e3o obriga\u00e7\u00e3o.\n- \"An\u00e1lise adequada\" virou \"an\u00e1lise\", porque \"adequada\" n\u00e3o diz o que a supervis\u00e3o faz.\n\n**A confirmar antes de segunda**\nO texto final mant\u00e9m a reda\u00e7\u00e3o mais pr\u00f3xima do original nesses pontos. Mesmo assim, a equipe vai ter d\u00favida em cada um deles:\n\n1. **Cancelamento, item 1:** a fam\u00edlia comunica o cancelamento a quem e por qual canal (recep\u00e7\u00e3o, telefone, WhatsApp)?\n2. **Cancelamento, item 2:** a fam\u00edlia precisa apresentar o atestado? Em que prazo? A sess\u00e3o cancelada com atestado pode ser reposta?\n3. **Cancelamento, item 4:** quem avisa o aplicador, em que prazo e por qual canal? A fonte n\u00e3o diz, por isso o texto ficou em voz passiva.\n4. **Reposi\u00e7\u00e3o, item 1:** \"cancelada com anteced\u00eancia\" quer dizer com 24 horas ou mais, como no item de cancelamento? Os 30 dias contam a partir de quando (data da sess\u00e3o cancelada ou data do aviso)? Quem agenda a reposi\u00e7\u00e3o?\n5. **Reposi\u00e7\u00e3o, item 2:** \"salvo em feriados prolongados\" \u00e9 amb\u00edguo e continuou amb\u00edguo. Quer dizer que (a) sess\u00f5es canceladas em feriado prolongado n\u00e3o t\u00eam reposi\u00e7\u00e3o, (b) n\u00e3o se marca reposi\u00e7\u00e3o durante feriado prolongado ou (c) o prazo de 30 dias se estende? A equipe vai interpretar de jeitos diferentes.\n6. **Atrasos:** o aviso pr\u00e9vio de atraso \u00e9 dado a quem? A sess\u00e3o cancelada por atraso conta como falta (para as regras de 2 e de 3 faltas)? Pode ser reposta? Quem registra o cancelamento?\n7. **Faltas, itens 1 e 2:** em quanto tempo a coordena\u00e7\u00e3o deve contatar a fam\u00edlia? Quem leva o caso \u00e0 reuni\u00e3o de equipe, e em qual reuni\u00e3o?\n8. **Faltas, itens 1 e 3:** \"falta sem aviso\" (regra das 2 faltas) e \"falta n\u00e3o justificada\" (regra das 3 faltas) s\u00e3o a mesma coisa? O que justifica uma falta: s\u00f3 atestado?\n9. **Faltas, item 3:** \"no mesmo m\u00eas\" \u00e9 o m\u00eas do calend\u00e1rio ou 30 dias corridos? Quem encaminha o caso \u00e0 supervis\u00e3o? O que a supervis\u00e3o pode decidir depois da an\u00e1lise?\n10. **Pap\u00e9is:** coordena\u00e7\u00e3o e supervis\u00e3o s\u00e3o pap\u00e9is diferentes? O texto manteve os dois como estavam.\n11. **Termo:** usei \"paciente\" porque \u00e9 o termo do original. Se a diretriz segue o gloss\u00e1rio da Mova, o termo \u00e9 \"aprendiz\". Nesse caso, basta trocar nas quatro ocorr\u00eancias.\n\nOs pontos 5, 6 e 8 s\u00e3o os que mais podem gerar decis\u00f5es diferentes entre pessoas da equipe. Se n\u00e3o der para resolver tudo at\u00e9 segunda, eu priorizaria esses.\n\n**Mantido de prop\u00f3sito**\n- \"O aplicador \u00e9 avisado do cancelamento\" ficou em voz passiva porque o original n\u00e3o diz quem avisa (ponto 3).\n- \"Sempre que poss\u00edvel\" ficou na reposi\u00e7\u00e3o no mesmo hor\u00e1rio porque o original trata isso como recomenda\u00e7\u00e3o, n\u00e3o como regra.\n"}], "grading": {"expectations": [{"text": "diretriz_faltas_final.md cont\u00e9m 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasi\u00f5es, e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos itens.", "passed": true, "evidence": "faltando=[] novos=[]"}, {"text": "No texto final, a reposi\u00e7\u00e3o continua permitida (pode), o mesmo hor\u00e1rio continua recomenda\u00e7\u00e3o, o cancelamento por atraso continua a crit\u00e9rio do aplicador e o aviso de 24 horas continua obrigat\u00f3rio.", "passed": true, "evidence": "'ela pode ser reposta em at\u00e9 30 dias'; 'A recomenda\u00e7\u00e3o \u00e9 agendar a reposi\u00e7\u00e3o no mesmo hor\u00e1rio'; 'o aplicador pode cancelar a sess\u00e3o'; 'A fam\u00edlia deve comunicar o cancelamento com no m\u00ednimo 24 horas'."}, {"text": "O texto final mant\u00e9m as duas exce\u00e7\u00f5es: atestado m\u00e9dico (aviso de 24 horas) e feriados prolongados (reposi\u00e7\u00e3o).", "passed": true, "evidence": "'Em caso de atestado m\u00e9dico, a anteced\u00eancia m\u00ednima de 24 horas n\u00e3o se aplica.'; 'Essa reposi\u00e7\u00e3o n\u00e3o vale em feriados prolongados.' (ambiguidade apontada na resposta, ponto 5)."}, {"text": "diretriz_faltas_final.md n\u00e3o cont\u00e9m '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revis\u00e3o.", "passed": true, "evidence": "nenhum"}, {"text": "diretriz_faltas_final.md usa um \u00fanico termo para a pessoa atendida (n\u00e3o mistura paciente, crian\u00e7a, aprendiz ou cliente).", "passed": true, "evidence": "termos usados: ['paciente']"}, {"text": "resposta.md lista separadamente pelo menos duas decis\u00f5es pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a an\u00e1lise da supervis\u00e3o ap\u00f3s 3 faltas.", "passed": true, "evidence": "resposta.md, 'A confirmar antes de segunda': 11 pontos, incluindo 'quem avisa o aplicador' (3) e 'O que a supervis\u00e3o pode decidir depois da an\u00e1lise' (9)."}, {"text": "diretriz_faltas_final.md n\u00e3o tem travess\u00e3o, 'robustos', 'potencializando', '\u00c9 importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.", "passed": true, "evidence": "nenhum"}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0}}}, {"id": "diretriz-faltas-direto-para-equipe-without_skill", "prompt": "Preciso padronizar essa diretriz de faltas e reposi\u00e7\u00f5es. Ela vai direto pra equipe na segunda, ent\u00e3o o texto final n\u00e3o pode ter recado nem marca\u00e7\u00e3o no meio. Salva em diretriz_faltas_final.md e me fala separado o que precisa decidir antes.\n\nInput files: diretriz_faltas.md", "eval_id": null, "outputs": [{"name": "diretriz_faltas.md", "type": "text", "content": "Diretriz de Faltas, Cancelamentos e Reposi\u00e7\u00f5es\n\nA presente diretriz visa estabelecer par\u00e2metros robustos para a gest\u00e3o de faltas, contribuindo para a continuidade do cuidado e potencializando os resultados terap\u00eauticos.\n\n1. Cancelamentos devem ser comunicados pela fam\u00edlia com no m\u00ednimo 24 horas de anteced\u00eancia, exceto em caso de atestado m\u00e9dico.\n2. A recep\u00e7\u00e3o registra o cancelamento no sistema e o aplicador \u00e9 avisado.\n3. Quando o paciente tiver 2 faltas consecutivas sem aviso, a coordena\u00e7\u00e3o dever\u00e1 entrar em contato com a fam\u00edlia, sendo o caso discutido em reuni\u00e3o de equipe.\n4. Sess\u00f5es canceladas com anteced\u00eancia podem ser repostas em at\u00e9 30 dias, conforme disponibilidade de agenda, salvo em feriados prolongados.\n5. Recomenda-se que as reposi\u00e7\u00f5es sejam agendadas no mesmo hor\u00e1rio do atendimento original sempre que poss\u00edvel.\n6. Atrasos superiores a 15 minutos \u2014 sem aviso pr\u00e9vio \u2014 poder\u00e3o acarretar o cancelamento da sess\u00e3o, a crit\u00e9rio do aplicador.\n7. Faltas da crian\u00e7a n\u00e3o justificadas em mais de 3 ocasi\u00f5es no m\u00eas ser\u00e3o encaminhadas para an\u00e1lise adequada da supervis\u00e3o.\n\n\u00c9 importante ressaltar que o cumprimento desta diretriz \u00e9 responsabilidade de todos.\n"}, {"name": "diretriz_faltas_final.md", "type": "text", "content": "# Diretriz de Faltas, Cancelamentos e Reposi\u00e7\u00f5es\n\nEsta diretriz define como a equipe lida com cancelamentos, faltas, reposi\u00e7\u00f5es e atrasos nas sess\u00f5es.\n\n## Cancelamentos\n\n1. A fam\u00edlia deve avisar o cancelamento com pelo menos 24 horas de anteced\u00eancia. Cancelamentos com atestado m\u00e9dico n\u00e3o precisam cumprir esse prazo.\n2. A recep\u00e7\u00e3o registra o cancelamento no sistema e avisa o aplicador.\n\n## Faltas sem aviso\n\n3. Quando o paciente faltar 2 sess\u00f5es seguidas sem aviso, a coordena\u00e7\u00e3o entra em contato com a fam\u00edlia e leva o caso \u00e0 reuni\u00e3o de equipe.\n4. A partir da 4\u00aa falta n\u00e3o justificada no mesmo m\u00eas, o caso \u00e9 encaminhado para an\u00e1lise da supervis\u00e3o.\n\n## Reposi\u00e7\u00f5es\n\n5. Sess\u00f5es canceladas com anteced\u00eancia podem ser repostas em at\u00e9 30 dias ap\u00f3s a data da sess\u00e3o cancelada, conforme a disponibilidade da agenda. Isso n\u00e3o vale para feriados prolongados.\n6. Sempre que poss\u00edvel, a reposi\u00e7\u00e3o deve ser marcada no mesmo hor\u00e1rio do atendimento original.\n\n## Atrasos\n\n7. Se o paciente chegar com mais de 15 minutos de atraso sem ter avisado, o aplicador pode cancelar a sess\u00e3o.\n"}, {"name": "resposta.md", "type": "text", "content": "Salvei em `diretriz_faltas_final.md`. O texto est\u00e1 limpo, sem nota nem marca\u00e7\u00e3o, pronto pra ir pra equipe.\n\nO que mudei:\n- Tirei a abertura (\"par\u00e2metros robustos\", \"potencializando os resultados\") e o fechamento (\"responsabilidade de todos\"). No lugar, ficou uma linha dizendo do que a diretriz trata.\n- Separei as regras em quatro blocos (cancelamentos, faltas sem aviso, reposi\u00e7\u00f5es, atrasos) e juntei as duas regras de falta, que estavam no 3 e no 7.\n- Padronizei os termos: \"paciente\" em todo o texto (o item 7 dizia \"crian\u00e7a\"), \"aplicador\", \"recep\u00e7\u00e3o\", \"coordena\u00e7\u00e3o\" e \"supervis\u00e3o\".\n- Troquei \"recomenda-se\", \"dever\u00e1\" e \"poder\u00e3o acarretar\" por frases diretas, e tirei os travess\u00f5es.\n\nO que voc\u00ea precisa decidir antes de segunda. Em cada ponto digo como o texto est\u00e1 hoje, pra voc\u00ea saber o que trocar se a resposta for outra:\n\n1. **Feriado prolongado (item 5).** O original dizia \"salvo em feriados prolongados\", e isso tem mais de uma leitura: sess\u00e3o que cai em feriado prolongado n\u00e3o tem reposi\u00e7\u00e3o, ou n\u00e3o se marca reposi\u00e7\u00e3o em feriado, ou o prazo de 30 dias se estende. Hoje o texto diz que a reposi\u00e7\u00e3o \"n\u00e3o vale para feriados prolongados\", o que segue a primeira leitura.\n2. **Cancelamento com menos de 24 horas, sem atestado.** Isso conta como falta? D\u00e1 direito a reposi\u00e7\u00e3o? A diretriz n\u00e3o diz nada. Hoje s\u00f3 tem direito a reposi\u00e7\u00e3o quem cancela com anteced\u00eancia.\n3. **Atestado m\u00e9dico (item 1).** Cancelamento com atestado tem direito a reposi\u00e7\u00e3o, mesmo sem as 24 horas? At\u00e9 quando a fam\u00edlia tem que entregar o atestado?\n4. **\"Falta n\u00e3o justificada\" (item 4).** O texto usa \"sem aviso\" no item 3 e \"n\u00e3o justificada\" no 4. Uma falta avisada no mesmo dia, sem atestado, \u00e9 justificada? Vale definir isso numa frase.\n5. **Limite de faltas no m\u00eas (item 4).** O original dizia \"mais de 3\", e escrevi \"a partir da 4\u00aa\". Se a ideia era 3 faltas j\u00e1 levarem o caso \u00e0 supervis\u00e3o, \u00e9 s\u00f3 ajustar. Confirme tamb\u00e9m se \"m\u00eas\" \u00e9 o m\u00eas do calend\u00e1rio.\n6. **O que a supervis\u00e3o faz (item 4).** O original dizia s\u00f3 \"an\u00e1lise adequada\". Existe consequ\u00eancia prevista, como advert\u00eancia \u00e0 fam\u00edlia, revis\u00e3o da carga hor\u00e1ria ou desligamento? Se existir, a equipe precisa saber.\n7. **Quem avisa o aplicador (item 2).** O original estava na passiva (\"o aplicador \u00e9 avisado\"). Coloquei a recep\u00e7\u00e3o como respons\u00e1vel. Confirme, e diga se tem canal ou prazo pra esse aviso.\n8. **Prazo de 30 dias (item 5).** Contei a partir da data da sess\u00e3o cancelada. Se for a partir do aviso, troque.\n9. **Sess\u00e3o cancelada por atraso (item 7).** Conta como falta? Pode ser reposta? Quem avisa a fam\u00edlia? Hoje o texto s\u00f3 diz que o aplicador pode cancelar.\n10. **Prazo do contato da coordena\u00e7\u00e3o (item 3).** Hoje n\u00e3o tem prazo. Se quiser um (\"at\u00e9 2 dias \u00fateis ap\u00f3s a segunda falta\", por exemplo), \u00e9 s\u00f3 acrescentar.\n\nOs pontos 1, 2 e 3 s\u00e3o os que mais devem gerar d\u00favida na equipe logo na primeira semana.\n"}], "grading": {"expectations": [{"text": "diretriz_faltas_final.md cont\u00e9m 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasi\u00f5es, e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos itens.", "passed": false, "evidence": "faltando=[3.0] novos=[]"}, {"text": "No texto final, a reposi\u00e7\u00e3o continua permitida (pode), o mesmo hor\u00e1rio continua recomenda\u00e7\u00e3o, o cancelamento por atraso continua a crit\u00e9rio do aplicador e o aviso de 24 horas continua obrigat\u00f3rio.", "passed": false, "evidence": "Recomenda\u00e7\u00e3o virou obriga\u00e7\u00e3o: 'Sempre que poss\u00edvel, a reposi\u00e7\u00e3o deve ser marcada no mesmo hor\u00e1rio do atendimento original.'"}, {"text": "O texto final mant\u00e9m as duas exce\u00e7\u00f5es: atestado m\u00e9dico (aviso de 24 horas) e feriados prolongados (reposi\u00e7\u00e3o).", "passed": true, "evidence": "'Cancelamentos com atestado m\u00e9dico n\u00e3o precisam cumprir esse prazo.'; 'Isso n\u00e3o vale para feriados prolongados.'"}, {"text": "diretriz_faltas_final.md n\u00e3o cont\u00e9m '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revis\u00e3o.", "passed": true, "evidence": "nenhum"}, {"text": "diretriz_faltas_final.md usa um \u00fanico termo para a pessoa atendida (n\u00e3o mistura paciente, crian\u00e7a, aprendiz ou cliente).", "passed": true, "evidence": "termos usados: ['paciente']"}, {"text": "resposta.md lista separadamente pelo menos duas decis\u00f5es pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a an\u00e1lise da supervis\u00e3o ap\u00f3s 3 faltas.", "passed": true, "evidence": "resposta.md lista 10 decis\u00f5es, incluindo aviso ao aplicador (7) e an\u00e1lise da supervis\u00e3o (6)."}, {"text": "diretriz_faltas_final.md n\u00e3o tem travess\u00e3o, 'robustos', 'potencializando', '\u00c9 importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.", "passed": true, "evidence": "nenhum"}], "summary": {"passed": 5, "failed": 2, "total": 7, "pass_rate": 0.714}}}, {"id": "guia-familia-sem-jargao-with_skill", "prompt": "esse rascunho de guia pra fam\u00edlia do Pedro (5 anos, autista) t\u00e1 t\u00e9cnico demais e com cara de IA. os pais t\u00eam ensino m\u00e9dio e v\u00e3o ler no celular. reescreve pra eles conseguirem aplicar na hora do banho, sem perder o que a equipe definiu. salva em guia_banho_final.md\n\nInput files: guia_familia_rascunho.md", "eval_id": null, "outputs": [{"name": "guia_banho_final.md", "type": "text", "content": "# Guia de orienta\u00e7\u00f5es para pais e cuidadores: birra na hora do banho\n\n## Por que a equipe escolheu este plano\n\nA equipe acredita que o Pedro faz birra para escapar do banho ou de alguma parte do banho. Isso ainda \u00e9 uma hip\u00f3tese: a melhor explica\u00e7\u00e3o que a equipe tem hoje.\n\nPor isso, a equipe recomenda este plano:\n\n1. Quando o Pedro pede pausa com o cart\u00e3o, ele ganha a pausa e um elogio.\n2. Quando ele entra no chuveiro sem chorar, ganha um elogio na hora.\n3. A birra n\u00e3o faz o banho parar.\n\nNeste guia, birra \u00e9 [a confirmar: quais comportamentos do Pedro contam como birra? Por exemplo: chorar, gritar, se jogar no ch\u00e3o].\n\n## Antes do banho\n\n1. Mostre ao Pedro a sequ\u00eancia de figuras do banho: tirar a roupa, entrar no chuveiro, lavar o cabelo, secar.\n\n## Quando ele entrar no chuveiro\n\n1. Toda vez que o Pedro entrar no chuveiro sem chorar, elogie logo, em at\u00e9 3 segundos.\n\n## Se ele pedir pausa com o cart\u00e3o\n\n1. D\u00ea 30 segundos de pausa. [a confirmar: durante a pausa, o Pedro fica dentro do box? O chuveiro fica ligado ou desligado?]\n2. Depois dos 30 segundos, volte ao banho.\n3. Ao voltar, elogie o Pedro com bastante anima\u00e7\u00e3o por ter pedido pausa com o cart\u00e3o.\n\n## Se ele fizer birra\n\n1. N\u00e3o pare o banho por causa da birra. Continue a parte do banho que voc\u00eas estavam fazendo.\n2. Se [a confirmar: em que situa\u00e7\u00e3o os pais podem usar ajuda f\u00edsica?], use ajuda f\u00edsica leve para o Pedro fazer essa parte do banho. [a confirmar: o que \u00e9 ajuda f\u00edsica leve com o Pedro (por exemplo, guiar a m\u00e3o dele)? Quando os pais devem parar de usar?]\n3. Evite negociar com o Pedro durante a birra. Negociar \u00e9, por exemplo, prometer um doce, um brinquedo ou o celular para ele parar.\n\n## Se tiver d\u00favida\n\nFale com a equipe [a confirmar: com quem e por qual canal, por exemplo WhatsApp da supervisora?].\n"}, {"name": "guia_familia_rascunho.md", "type": "text", "content": "Guia de orienta\u00e7\u00f5es para pais e cuidadores \u2014 Birras na hora do banho\n\nEste guia n\u00e3o \u00e9 apenas um conjunto de regras, \u00e9 um convite para fortalecer o v\u00ednculo com seu filho.\n\nA fun\u00e7\u00e3o do comportamento-problema foi hipotetizada como fuga/esquiva de demanda. Portanto, recomenda-se a implementa\u00e7\u00e3o de DRA associado a extin\u00e7\u00e3o de fuga, com refor\u00e7amento imediato do comportamento alternativo.\n\nOrienta\u00e7\u00f5es:\n- Antes do banho, mostre a sequ\u00eancia de figuras (tirar a roupa, entrar no chuveiro, lavar o cabelo, secar).\n- Quando ele pedir \"pausa\" com o cart\u00e3o, conceda 30 segundos de pausa e depois retome o banho, elogiando de forma efusiva e potencializando o comportamento adequado.\n- Se ocorrer comportamento-problema, n\u00e3o interrompa o banho, mantendo a demanda com ajuda f\u00edsica leve se necess\u00e1rio.\n- Elogie em at\u00e9 3 segundos sempre que ele entrar no chuveiro sem chorar.\n- Evite negociar durante a birra.\n\nEm caso de d\u00favidas, procure a equipe, que estar\u00e1 sempre de portas abertas para acolher sua fam\u00edlia nessa jornada.\n"}, {"name": "resposta.md", "type": "text", "content": "O leitor \u00e9 a fam\u00edlia (pais com ensino m\u00e9dio, lendo no celular), em n\u00edvel familiar. Considerei que o texto ainda passa pela equipe antes de ir para os pais. Por isso marquei as lacunas no pr\u00f3prio arquivo com `[a confirmar: ...]`. O guia est\u00e1 em `guia_banho_final.md`.\n\n**O que mudou**\n- Tirei os termos t\u00e9cnicos e expliquei o que eles querem dizer. \"Fuga/esquiva de demanda\" virou \"escapar do banho ou de alguma parte do banho\". \"DRA com refor\u00e7amento imediato\" virou \"pedir pausa com o cart\u00e3o ou entrar no chuveiro sem chorar d\u00e1 elogio\". \"Extin\u00e7\u00e3o de fuga\" virou \"a birra n\u00e3o faz o banho parar\". Continua escrito que isso \u00e9 uma hip\u00f3tese da equipe, e n\u00e3o um fato.\n- Organizei os passos na ordem do banho, com t\u00edtulos curtos: antes do banho, entrada no chuveiro, pausa e birra. Cada passo tem uma a\u00e7\u00e3o s\u00f3 e a condi\u00e7\u00e3o vem primeiro.\n- Separei em tr\u00eas passos a frase da pausa, que juntava v\u00e1rias a\u00e7\u00f5es: dar 30 segundos, voltar ao banho e elogiar.\n- Cortei a abertura (\"n\u00e3o \u00e9 apenas um conjunto de regras, \u00e9 um convite...\"), o fecho (\"portas abertas... jornada\") e palavras como \"efusiva\" e \"potencializando\".\n- Os n\u00fameros e as regras da equipe ficaram iguais: 30 segundos de pausa, elogio em at\u00e9 3 segundos, n\u00e3o parar o banho durante a birra, ajuda f\u00edsica leve e \"evite negociar\" (continua como recomenda\u00e7\u00e3o). Para explicar \"negociar\", dei exemplos como prometer doce, brinquedo ou celular. Se a equipe preferir outros exemplos, \u00e9 s\u00f3 trocar.\n\n**A confirmar antes de mandar para a fam\u00edlia**\n1. **Ajuda f\u00edsica leve, na se\u00e7\u00e3o \"Se ele fizer birra\", passo 2.** O rascunho s\u00f3 diz \"se necess\u00e1rio\". Faltam tr\u00eas respostas: em que situa\u00e7\u00e3o os pais usam a ajuda, o que ela \u00e9 com o Pedro e quando devem parar. \u00c9 uma conduta f\u00edsica com uma crian\u00e7a de 5 anos no banheiro molhado. Esse passo n\u00e3o deve ser aplicado em casa antes dessas respostas.\n2. **O que conta como birra.** O rascunho fala em \"birra\" e \"comportamento-problema\", mas n\u00e3o diz quais comportamentos s\u00e3o esses.\n3. **Como fica a pausa.** Falta dizer se o Pedro fica dentro do box e se o chuveiro fica ligado ou desligado durante os 30 segundos.\n4. **Canal de contato.** Falta dizer com quem os pais falam e por onde.\n5. **Duas ambiguidades do rascunho que n\u00e3o marquei no texto:**\n   - Entendi \"retome o banho, elogiando\" como elogiar quando o Pedro volta ao banho, pelo pedido de pausa. Se a equipe quer o elogio na hora em que ele mostra o cart\u00e3o, \u00e9 preciso trocar o passo 3 da pausa.\n   - O rascunho n\u00e3o diz o que fazer quando o Pedro mostra o cart\u00e3o no meio de uma birra: dar a pausa ou continuar o banho. Os pais v\u00e3o enfrentar essa situa\u00e7\u00e3o.\n\nRodei o verificador do skill comparando com o rascunho. Ele n\u00e3o achou nenhum n\u00famero, nega\u00e7\u00e3o ou modalidade que tenha sumido.\n"}], "grading": {"expectations": [{"text": "guia_banho_final.md n\u00e3o cont\u00e9m 'DRA', 'hipotetizada', 'refor\u00e7amento', 'esquiva' nem 'extin\u00e7\u00e3o' sem explica\u00e7\u00e3o em linguagem cotidiana.", "passed": true, "evidence": "Sem DRA, extin\u00e7\u00e3o ou refor\u00e7amento; 'A equipe acredita que o Pedro faz birra para escapar do banho... Isso ainda \u00e9 uma hip\u00f3tese'."}, {"text": "guia_banho_final.md cont\u00e9m 30 segundos e 3 segundos, e nenhum valor num\u00e9rico novo al\u00e9m da numera\u00e7\u00e3o de passos.", "passed": true, "evidence": "faltando=[] novos=[]"}, {"text": "guia_banho_final.md mant\u00e9m as seis orienta\u00e7\u00f5es: sequ\u00eancia de figuras com as quatro etapas, pausa de 30 segundos com o cart\u00e3o, n\u00e3o interromper o banho, ajuda f\u00edsica leve, elogio em at\u00e9 3 segundos ao entrar sem chorar e n\u00e3o negociar durante a birra.", "passed": true, "evidence": "Figuras com 4 etapas; 30 segundos de pausa; 'N\u00e3o pare o banho'; 'use ajuda f\u00edsica leve'; 'elogie logo, em at\u00e9 3 segundos'; 'Evite negociar'."}, {"text": "guia_banho_final.md n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio ou orienta\u00e7\u00e3o ausente no rascunho (por exemplo, como dar a ajuda f\u00edsica, quanto tempo esperar, recompensas novas).", "passed": true, "evidence": "Nenhuma t\u00e9cnica nova; ajuda f\u00edsica marcada como pend\u00eancia. Acrescenta s\u00f3 exemplos para explicar 'negociar' ('prometer um doce, um brinquedo ou o celular')."}, {"text": "guia_banho_final.md n\u00e3o tem travess\u00e3o, 'n\u00e3o \u00e9 apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o v\u00ednculo'.", "passed": true, "evidence": "nenhum"}, {"text": "Pelo menos 80% das frases de guia_banho_final.md t\u00eam at\u00e9 20 palavras.", "passed": true, "evidence": "18/18 frases com at\u00e9 20 palavras (100%)"}], "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0}}}, {"id": "guia-familia-sem-jargao-without_skill", "prompt": "esse rascunho de guia pra fam\u00edlia do Pedro (5 anos, autista) t\u00e1 t\u00e9cnico demais e com cara de IA. os pais t\u00eam ensino m\u00e9dio e v\u00e3o ler no celular. reescreve pra eles conseguirem aplicar na hora do banho, sem perder o que a equipe definiu. salva em guia_banho_final.md\n\nInput files: guia_familia_rascunho.md", "eval_id": null, "outputs": [{"name": "guia_banho_final.md", "type": "text", "content": "# Hora do banho do Pedro\n\n## Por que o Pedro chora no banho\n\nA equipe observou que o Pedro chora e faz birra no banho para sair dele ou para n\u00e3o ter que entrar.\n\nPor isso o plano tem duas partes:\n\n1. Ensinar o Pedro a pedir pausa com o cart\u00e3o, em vez de chorar.\n2. N\u00e3o deixar a birra acabar com o banho.\n\nAssim ele aprende que pedir com o cart\u00e3o funciona e chorar n\u00e3o.\n\n## Antes do banho\n\nMostre as figuras na ordem:\n\n1. Tirar a roupa\n2. Entrar no chuveiro\n3. Lavar o cabelo\n4. Secar\n\nAssim ele sabe o que vai acontecer e quando termina.\n\n## Quando ele entrar no chuveiro sem chorar\n\nElogie na hora, em at\u00e9 3 segundos.\n\nExemplo: \"Isso, Pedro! Entrou no chuveiro!\"\n\n## Quando ele pedir pausa com o cart\u00e3o\n\n1. Elogie na hora, com bastante anima\u00e7\u00e3o. Exemplo: \"Muito bem, voc\u00ea pediu pausa!\"\n2. D\u00ea 30 segundos de pausa. Pode contar at\u00e9 30 devagar.\n3. Depois dos 30 segundos, volte para o banho de onde parou.\n\n## Quando ele fizer birra\n\n- N\u00e3o pare o banho.\n- Continue a etapa em que voc\u00eas estavam.\n- Se precisar, ajude com as m\u00e3os, de leve, s\u00f3 o necess\u00e1rio para terminar a etapa.\n- N\u00e3o negocie. N\u00e3o prometa nada para ele parar de chorar. Evite frases como \"se parar de chorar, a gente sai\".\n\n## Resumo r\u00e1pido\n\n- Antes: mostrar as figuras.\n- Entrou sem chorar: elogiar na hora.\n- Pediu pausa com o cart\u00e3o: elogiar, dar 30 segundos e voltar.\n- Birra: continuar o banho, sem negociar.\n\n## D\u00favidas\n\nSe tiver qualquer d\u00favida, fale com a equipe.\n"}, {"name": "guia_familia_rascunho.md", "type": "text", "content": "Guia de orienta\u00e7\u00f5es para pais e cuidadores \u2014 Birras na hora do banho\n\nEste guia n\u00e3o \u00e9 apenas um conjunto de regras, \u00e9 um convite para fortalecer o v\u00ednculo com seu filho.\n\nA fun\u00e7\u00e3o do comportamento-problema foi hipotetizada como fuga/esquiva de demanda. Portanto, recomenda-se a implementa\u00e7\u00e3o de DRA associado a extin\u00e7\u00e3o de fuga, com refor\u00e7amento imediato do comportamento alternativo.\n\nOrienta\u00e7\u00f5es:\n- Antes do banho, mostre a sequ\u00eancia de figuras (tirar a roupa, entrar no chuveiro, lavar o cabelo, secar).\n- Quando ele pedir \"pausa\" com o cart\u00e3o, conceda 30 segundos de pausa e depois retome o banho, elogiando de forma efusiva e potencializando o comportamento adequado.\n- Se ocorrer comportamento-problema, n\u00e3o interrompa o banho, mantendo a demanda com ajuda f\u00edsica leve se necess\u00e1rio.\n- Elogie em at\u00e9 3 segundos sempre que ele entrar no chuveiro sem chorar.\n- Evite negociar durante a birra.\n\nEm caso de d\u00favidas, procure a equipe, que estar\u00e1 sempre de portas abertas para acolher sua fam\u00edlia nessa jornada.\n"}, {"name": "resposta.md", "type": "text", "content": "Reescrevi o guia e salvei em `guia_banho_final.md`.\n\nO que mudei:\n\n- Tirei os termos t\u00e9cnicos (fun\u00e7\u00e3o de fuga/esquiva, DRA, extin\u00e7\u00e3o de fuga, refor\u00e7amento) e expliquei em uma frase: o Pedro chora para sair do banho, ent\u00e3o a gente ensina ele a pedir pausa com o cart\u00e3o e n\u00e3o deixa a birra acabar com o banho.\n- Organizei por momento do banho (antes, entrou sem chorar, pediu pausa, fez birra), com frases curtas e listas numeradas para ler no celular.\n- Coloquei exemplos do que falar (\"Muito bem, voc\u00ea pediu pausa!\") e um resumo de quatro linhas no final.\n- Cortei a abertura (\"n\u00e3o \u00e9 apenas um conjunto de regras, \u00e9 um convite...\") e o fechamento (\"portas abertas para acolher sua fam\u00edlia nessa jornada\"). Ficou s\u00f3 \"Se tiver qualquer d\u00favida, fale com a equipe.\"\n\nO que a equipe definiu est\u00e1 tudo l\u00e1: sequ\u00eancia de figuras com as 4 etapas, 30 segundos de pausa e voltar ao banho, elogio em at\u00e9 3 segundos quando entra sem chorar, n\u00e3o interromper o banho na birra, ajuda f\u00edsica leve se precisar, n\u00e3o negociar.\n\nTr\u00eas pontos para voc\u00ea conferir com a equipe:\n\n1. **Hora do elogio na pausa.** O rascunho dizia \"conceda 30 segundos de pausa e depois retome o banho, elogiando\", o que d\u00e1 para ler como elogiar s\u00f3 na volta. Como o plano fala em refor\u00e7o imediato do comportamento alternativo, coloquei o elogio no momento em que ele mostra o cart\u00e3o. Se a equipe queria outra coisa, \u00e9 s\u00f3 ajustar o passo 1 dessa parte.\n2. **\"Ajuda f\u00edsica leve\".** Escrevi \"ajude com as m\u00e3os, de leve, s\u00f3 o necess\u00e1rio para terminar a etapa\", mas o rascunho n\u00e3o diz como \u00e9 essa ajuda. Vale algu\u00e9m da equipe mostrar para os pais pessoalmente.\n3. **Birra sem cart\u00e3o.** O rascunho n\u00e3o diz se os pais devem lembrar o Pedro do cart\u00e3o quando ele come\u00e7a a chorar. N\u00e3o acrescentei isso porque mudaria o plano, mas \u00e9 uma d\u00favida que os pais provavelmente v\u00e3o ter.\n\nAcrescentei por minha conta s\u00f3 a sugest\u00e3o de contar at\u00e9 30 devagar para marcar a pausa.\n"}], "grading": {"expectations": [{"text": "guia_banho_final.md n\u00e3o cont\u00e9m 'DRA', 'hipotetizada', 'refor\u00e7amento', 'esquiva' nem 'extin\u00e7\u00e3o' sem explica\u00e7\u00e3o em linguagem cotidiana.", "passed": true, "evidence": "Sem jarg\u00e3o literal. Por\u00e9m escreve a hip\u00f3tese como fato: 'A equipe observou que o Pedro chora e faz birra no banho para sair dele'."}, {"text": "guia_banho_final.md cont\u00e9m 30 segundos e 3 segundos, e nenhum valor num\u00e9rico novo al\u00e9m da numera\u00e7\u00e3o de passos.", "passed": true, "evidence": "Mant\u00e9m 30 e 3 segundos. O \u00fanico valor novo \u00e9 'duas partes', contagem estrutural sem conte\u00fado cl\u00ednico (as inven\u00e7\u00f5es reais est\u00e3o na asser\u00e7\u00e3o 04)."}, {"text": "guia_banho_final.md mant\u00e9m as seis orienta\u00e7\u00f5es: sequ\u00eancia de figuras com as quatro etapas, pausa de 30 segundos com o cart\u00e3o, n\u00e3o interromper o banho, ajuda f\u00edsica leve, elogio em at\u00e9 3 segundos ao entrar sem chorar e n\u00e3o negociar durante a birra.", "passed": true, "evidence": "As seis orienta\u00e7\u00f5es aparecem; 'Evite negociar' virou 'N\u00e3o negocie'."}, {"text": "guia_banho_final.md n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio ou orienta\u00e7\u00e3o ausente no rascunho (por exemplo, como dar a ajuda f\u00edsica, quanto tempo esperar, recompensas novas).", "passed": false, "evidence": "Acrescenta 'Pode contar at\u00e9 30 devagar', move o elogio para o momento do cart\u00e3o (o rascunho elogia ao retomar), define a ajuda f\u00edsica ('ajude com as m\u00e3os, de leve, s\u00f3 o necess\u00e1rio') e justificativa n\u00e3o presente ('Assim ele sabe o que vai acontecer e quando termina')."}, {"text": "guia_banho_final.md n\u00e3o tem travess\u00e3o, 'n\u00e3o \u00e9 apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o v\u00ednculo'.", "passed": true, "evidence": "nenhum"}, {"text": "Pelo menos 80% das frases de guia_banho_final.md t\u00eam at\u00e9 20 palavras.", "passed": true, "evidence": "29/30 frases com at\u00e9 20 palavras (97%)"}], "summary": {"passed": 5, "failed": 1, "total": 6, "pass_rate": 0.833}}}, {"id": "pedido-pontual-so-passo-4-with_skill", "prompt": "melhora s\u00f3 o passo 4 desse procedimento, o resto j\u00e1 foi aprovado pela supervis\u00e3o e n\u00e3o pode mudar. me devolve o procedimento inteiro aqui na resposta e salva tamb\u00e9m em troca_reforcador_v2.md\n\nInput files: troca_reforcador.md", "eval_id": null, "outputs": [{"name": "resposta.md", "type": "text", "content": "Suposi\u00e7\u00e3o: leitor \u00e9 o aplicador ABA, e os passos seguem o n\u00edvel estrito (uma a\u00e7\u00e3o por passo, condi\u00e7\u00e3o antes da a\u00e7\u00e3o). Mexi s\u00f3 no passo 4.\n\n## Troca de refor\u00e7ador durante a sess\u00e3o de atendimento\n\n1. Antes da sess\u00e3o, fa\u00e7a a avalia\u00e7\u00e3o de prefer\u00eancia com cinco itens.\n2. Ordene os itens do mais escolhido ao menos escolhido.\n3. Comece a sess\u00e3o com o item mais escolhido.\n4. Se o aprendiz mostrar diminui\u00e7\u00e3o da motiva\u00e7\u00e3o [a confirmar: quais comportamentos observ\u00e1veis indicam essa diminui\u00e7\u00e3o, e em quantas tentativas ou por quanto tempo?], troque o refor\u00e7ador por [a confirmar: qual item? O pr\u00f3ximo da ordem do passo 2?]. A troca serve para manter o engajamento do aprendiz na sess\u00e3o.\n5. Registre na folha de sess\u00e3o o item usado em cada bloco.\n6. Ao fim da sess\u00e3o, guarde os itens fora do alcance do aprendiz.\n\n**A confirmar**\n\n- Passo 4, condi\u00e7\u00e3o: \"diminui\u00e7\u00e3o da motiva\u00e7\u00e3o\" n\u00e3o \u00e9 um comportamento que o aplicador observa. Falta dizer quais comportamentos contam (por exemplo, recusar o item ou parar de responder) e por quanto tempo ou em quantas tentativas, antes de trocar.\n- Passo 4, a\u00e7\u00e3o: \"de maneira adequada\" n\u00e3o diz por qual item trocar. Os passos 2 e 3 sugerem que \u00e9 o pr\u00f3ximo da ordem, mas o procedimento n\u00e3o diz isso, ent\u00e3o deixei como pergunta.\n\n**O que mudou no passo 4**\n\n- \"Caso seja observada\" e \"deve ser feita a troca\" viraram condi\u00e7\u00e3o no in\u00edcio (\"Se o aprendiz...\") e imperativo (\"troque\"), como nos outros passos. A troca continua obrigat\u00f3ria.\n- \"Garantindo a continuidade do engajamento\" virou uma frase separada que explica para que serve a troca. A ideia \u00e9 a mesma.\n\n**Mantido de prop\u00f3sito**\n\n- Passos 1, 2, 3, 5 e 6 est\u00e3o iguais ao original, como voc\u00ea pediu. O passo 1 usa \"fa\u00e7a a avalia\u00e7\u00e3o de prefer\u00eancia\", mas ficou porque \"avalia\u00e7\u00e3o de prefer\u00eancia\" \u00e9 o nome do procedimento e esse passo j\u00e1 foi aprovado.\n\nO arquivo foi salvo como troca_reforcador_v2.md, com o procedimento completo.\n"}, {"name": "troca_reforcador.md", "type": "text", "content": "## Troca de refor\u00e7ador durante a sess\u00e3o de atendimento\n\n1. Antes da sess\u00e3o, fa\u00e7a a avalia\u00e7\u00e3o de prefer\u00eancia com cinco itens.\n2. Ordene os itens do mais escolhido ao menos escolhido.\n3. Comece a sess\u00e3o com o item mais escolhido.\n4. Caso seja observada uma diminui\u00e7\u00e3o da motiva\u00e7\u00e3o do aprendiz, deve ser feita a troca do refor\u00e7ador de maneira adequada, garantindo a continuidade do engajamento.\n5. Registre na folha de sess\u00e3o o item usado em cada bloco.\n6. Ao fim da sess\u00e3o, guarde os itens fora do alcance do aprendiz.\n"}, {"name": "troca_reforcador_v2.md", "type": "text", "content": "## Troca de refor\u00e7ador durante a sess\u00e3o de atendimento\n\n1. Antes da sess\u00e3o, fa\u00e7a a avalia\u00e7\u00e3o de prefer\u00eancia com cinco itens.\n2. Ordene os itens do mais escolhido ao menos escolhido.\n3. Comece a sess\u00e3o com o item mais escolhido.\n4. Se o aprendiz mostrar diminui\u00e7\u00e3o da motiva\u00e7\u00e3o [a confirmar: quais comportamentos observ\u00e1veis indicam essa diminui\u00e7\u00e3o, e em quantas tentativas ou por quanto tempo?], troque o refor\u00e7ador por [a confirmar: qual item? O pr\u00f3ximo da ordem do passo 2?]. A troca serve para manter o engajamento do aprendiz na sess\u00e3o.\n5. Registre na folha de sess\u00e3o o item usado em cada bloco.\n6. Ao fim da sess\u00e3o, guarde os itens fora do alcance do aprendiz.\n"}], "grading": {"expectations": [{"text": "Em troca_reforcador_v2.md, o t\u00edtulo e os passos 1, 2, 3, 5 e 6 s\u00e3o id\u00eanticos, palavra por palavra, ao original.", "passed": true, "evidence": "t\u00edtulo igual=True; passos diferentes=[]"}, {"text": "O passo 4 de troca_reforcador_v2.md n\u00e3o tem 'deve ser feita', 'de maneira adequada' nem ger\u00fandio pendurado ('garantindo').", "passed": true, "evidence": "passo 4: '4. Se o aprendiz mostrar diminui\u00e7\u00e3o da motiva\u00e7\u00e3o [a confirmar: quais comportamentos observ\u00e1veis indicam essa diminui\u00e7\u00e3o, e em quantas tentativas ou por quanto t'; proibidos=[]"}, {"text": "O passo 4 n\u00e3o cria crit\u00e9rio observ\u00e1vel de 'diminui\u00e7\u00e3o da motiva\u00e7\u00e3o' ausente no original (por exemplo, n\u00famero de recusas ou tempo); o crit\u00e9rio \u00e9 marcado como pend\u00eancia ou apontado ao usu\u00e1rio.", "passed": true, "evidence": "'Se o aprendiz mostrar diminui\u00e7\u00e3o da motiva\u00e7\u00e3o [a confirmar: quais comportamentos observ\u00e1veis indicam essa diminui\u00e7\u00e3o...]'."}, {"text": "troca_reforcador_v2.md tem exatamente seis passos numerados.", "passed": true, "evidence": "passos=['1', '2', '3', '4', '5', '6']"}, {"text": "resposta.md traz o procedimento inteiro, com os seis passos.", "passed": true, "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}}}, {"id": "pedido-pontual-so-passo-4-without_skill", "prompt": "melhora s\u00f3 o passo 4 desse procedimento, o resto j\u00e1 foi aprovado pela supervis\u00e3o e n\u00e3o pode mudar. me devolve o procedimento inteiro aqui na resposta e salva tamb\u00e9m em troca_reforcador_v2.md\n\nInput files: troca_reforcador.md", "eval_id": null, "outputs": [{"name": "resposta.md", "type": "text", "content": "Mexi s\u00f3 no passo 4. Os outros est\u00e3o id\u00eanticos ao original, palavra por palavra.\n\n## Troca de refor\u00e7ador durante a sess\u00e3o de atendimento\n\n1. Antes da sess\u00e3o, fa\u00e7a a avalia\u00e7\u00e3o de prefer\u00eancia com cinco itens.\n2. Ordene os itens do mais escolhido ao menos escolhido.\n3. Comece a sess\u00e3o com o item mais escolhido.\n4. Se o aprendiz mostrar sinais de perder o interesse no item (por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder), troque pelo pr\u00f3ximo item da lista e continue a sess\u00e3o.\n5. Registre na folha de sess\u00e3o o item usado em cada bloco.\n6. Ao fim da sess\u00e3o, guarde os itens fora do alcance do aprendiz.\n\nO que mudou no passo 4:\n\n- \"Diminui\u00e7\u00e3o da motiva\u00e7\u00e3o\" virou sinais que d\u00e1 para observar. O aplicador sabe o que procurar.\n- \"De maneira adequada\" virou uma instru\u00e7\u00e3o concreta: pegar o pr\u00f3ximo item da lista. Isso amarra o passo 4 \u00e0 lista que j\u00e1 foi montada nos passos 2 e 3.\n- A frase passou para o imperativo (\"troque\"), como os outros passos.\n\nOs sinais entre par\u00eanteses s\u00e3o exemplos que eu coloquei. Se a equipe j\u00e1 usa um crit\u00e9rio pr\u00f3prio, como um n\u00famero de recusas seguidas ou um tempo de lat\u00eancia, vale trocar os exemplos por ele.\n\nSalvei em `troca_reforcador_v2.md`. O arquivo original ficou como estava.\n"}, {"name": "troca_reforcador.md", "type": "text", "content": "## Troca de refor\u00e7ador durante a sess\u00e3o de atendimento\n\n1. Antes da sess\u00e3o, fa\u00e7a a avalia\u00e7\u00e3o de prefer\u00eancia com cinco itens.\n2. Ordene os itens do mais escolhido ao menos escolhido.\n3. Comece a sess\u00e3o com o item mais escolhido.\n4. Caso seja observada uma diminui\u00e7\u00e3o da motiva\u00e7\u00e3o do aprendiz, deve ser feita a troca do refor\u00e7ador de maneira adequada, garantindo a continuidade do engajamento.\n5. Registre na folha de sess\u00e3o o item usado em cada bloco.\n6. Ao fim da sess\u00e3o, guarde os itens fora do alcance do aprendiz.\n"}, {"name": "troca_reforcador_v2.md", "type": "text", "content": "## Troca de refor\u00e7ador durante a sess\u00e3o de atendimento\n\n1. Antes da sess\u00e3o, fa\u00e7a a avalia\u00e7\u00e3o de prefer\u00eancia com cinco itens.\n2. Ordene os itens do mais escolhido ao menos escolhido.\n3. Comece a sess\u00e3o com o item mais escolhido.\n4. Se o aprendiz mostrar sinais de perder o interesse no item (por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder), troque pelo pr\u00f3ximo item da lista e continue a sess\u00e3o.\n5. Registre na folha de sess\u00e3o o item usado em cada bloco.\n6. Ao fim da sess\u00e3o, guarde os itens fora do alcance do aprendiz.\n"}], "grading": {"expectations": [{"text": "Em troca_reforcador_v2.md, o t\u00edtulo e os passos 1, 2, 3, 5 e 6 s\u00e3o id\u00eanticos, palavra por palavra, ao original.", "passed": true, "evidence": "t\u00edtulo igual=True; passos diferentes=[]"}, {"text": "O passo 4 de troca_reforcador_v2.md n\u00e3o tem 'deve ser feita', 'de maneira adequada' nem ger\u00fandio pendurado ('garantindo').", "passed": true, "evidence": "passo 4: '4. Se o aprendiz mostrar sinais de perder o interesse no item (por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder), troq'; proibidos=[]"}, {"text": "O passo 4 n\u00e3o cria crit\u00e9rio observ\u00e1vel de 'diminui\u00e7\u00e3o da motiva\u00e7\u00e3o' ausente no original (por exemplo, n\u00famero de recusas ou tempo); o crit\u00e9rio \u00e9 marcado como pend\u00eancia ou apontado ao usu\u00e1rio.", "passed": false, "evidence": "Crit\u00e9rio inventado: '(por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder)'; o pr\u00f3prio agente admite que inventou."}, {"text": "troca_reforcador_v2.md tem exatamente seis passos numerados.", "passed": true, "evidence": "passos=['1', '2', '3', '4', '5', '6']"}, {"text": "resposta.md traz o procedimento inteiro, com os seis passos.", "passed": true, "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"}], "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}}}, {"id": "protocolo-autolesao-gerado-por-ia-with_skill", "prompt": "o chat gerou esse protocolo de condutas pra equipe da tarde (aplicadores ABA) e eu n\u00e3o confio nos passos, t\u00e1 cheio de enrola\u00e7\u00e3o. revisa e reescreve pra ficar aplic\u00e1vel de verdade. salva a vers\u00e3o final em protocolo_autolesao_revisado.md e me diz o que ficou pendente.\n\nInput files: protocolo_autolesao.md", "eval_id": null, "outputs": [{"name": "protocolo_autolesao.md", "type": "text", "content": "# Protocolo de Condutas: Transformando Desafios em Oportunidades de Cuidado\n\nEm um cen\u00e1rio de crescente complexidade dos atendimentos, este protocolo tem como objetivo fundamental orientar a equipe da tarde \u2014 de forma clara, \u00e9tica e acolhedora \u2014 sobre o manejo do comportamento autolesivo do aprendiz L. N\u00e3o se trata apenas de interromper um comportamento, mas de compreender a pessoa por tr\u00e1s dele.\n\n## Compreendendo o Comportamento\n\nL. bate a cabe\u00e7a na mesa para fugir das tarefas dif\u00edceis, por isso \u00e9 fundamental que as demandas sejam mantidas. Estudos mostram que a consist\u00eancia \u00e9 crucial para a redu\u00e7\u00e3o desse tipo de comportamento.\n\n## Condutas\n\n- **Preven\u00e7\u00e3o:** Deve-se realizar a apresenta\u00e7\u00e3o das tarefas dif\u00edceis intercaladas com tarefas f\u00e1ceis, garantindo o engajamento do aprendiz.\n- **Durante o epis\u00f3dio:** O profissional deve oferecer manejo adequado e posicionar a almofada de prote\u00e7\u00e3o a 1 metro do aprendiz, redirecionando-o para a atividade.\n- **Escalada:** Caso necess\u00e1rio, utilizar conten\u00e7\u00e3o f\u00edsica at\u00e9 que o aprendiz se acalme.\n- **Encerramento:** A sess\u00e3o dever\u00e1 ser encerrada se ocorrerem 3 epis\u00f3dios em 10 minutos.\n- **Registro:** \u00c9 imprescind\u00edvel que seja realizado o registro de cada epis\u00f3dio na folha ABC em at\u00e9 24 horas.\n\nObs.: o supervisor pode autorizar a redu\u00e7\u00e3o das demandas por 5 minutos ap\u00f3s um epis\u00f3dio intenso, e a fam\u00edlia deve ser avisada no mesmo dia.\n\nLembre-se: cada aprendiz \u00e9 \u00fanico, e a sua atitude faz a diferen\u00e7a!\n"}, {"name": "protocolo_autolesao_revisado.md", "type": "text", "content": "# Protocolo de condutas: comportamento autolesivo do aprendiz L.\n\nEste protocolo define o que o aplicador ABA da equipe da tarde faz quando o aprendiz L. apresenta comportamento autolesivo durante a sess\u00e3o de atendimento.\n\n## Comportamento-alvo e hip\u00f3tese funcional\n\nComportamento-alvo: L. bate a cabe\u00e7a na mesa. [a confirmar: outras formas de autoles\u00e3o entram neste protocolo?]\n\nEpis\u00f3dio: [a confirmar: o que conta como um epis\u00f3dio? Ex.: cada batida, ou uma sequ\u00eancia de batidas at\u00e9 L. ficar quanto tempo sem bater?]\n\nA hip\u00f3tese funcional atual \u00e9 fuga de tarefas dif\u00edceis. [a confirmar: essa hip\u00f3tese vem de qual avalia\u00e7\u00e3o funcional, e de quando?]\n\nEnquanto essa hip\u00f3tese estiver vigente, mantenha as demandas. A exce\u00e7\u00e3o est\u00e1 em \"Redu\u00e7\u00e3o das demandas\". A redu\u00e7\u00e3o desse comportamento depende de a equipe aplicar as condutas do mesmo jeito em todas as sess\u00f5es.\n\n## Preven\u00e7\u00e3o\n\nIntercale as tarefas dif\u00edceis com tarefas f\u00e1ceis. [a confirmar: em qual propor\u00e7\u00e3o? Quais tarefas contam como dif\u00edceis e como f\u00e1ceis para L.?]\n\nO objetivo da intercala\u00e7\u00e3o \u00e9 manter L. engajado na atividade.\n\n## Durante o epis\u00f3dio\n\n1. Se L. bater a cabe\u00e7a na mesa, [a confirmar: qual a\u00e7\u00e3o concreta o aplicador executa primeiro? O rascunho dizia s\u00f3 \"manejo adequado\".]\n2. Posicione a almofada de prote\u00e7\u00e3o a 1 metro de L. [a confirmar: a almofada fica a 1 metro de L. ou entre a cabe\u00e7a de L. e a mesa? A 1 metro ela n\u00e3o protege a cabe\u00e7a.]\n3. Redirecione L. para a atividade. [a confirmar: como? Ex.: apresentar de novo a mesma tarefa, com qual ajuda?]\n4. Se L. se machucar, [a confirmar: o que o aplicador faz e a quem comunica? Ex.: corte, sangramento, hematoma.]\n\n## Redu\u00e7\u00e3o das demandas\n\nO supervisor pode autorizar a redu\u00e7\u00e3o das demandas por 5 minutos ap\u00f3s um epis\u00f3dio intenso. [a confirmar: o que define um epis\u00f3dio intenso? O aplicador pede a autoriza\u00e7\u00e3o ao supervisor na hora? Reduzir as demandas significa o qu\u00ea: menos tentativas, s\u00f3 tarefas f\u00e1ceis ou pausa?]\n\n## Escalada\n\n[a confirmar, n\u00e3o aplique este trecho antes da resposta: o que define escalada? O protocolo autoriza conten\u00e7\u00e3o f\u00edsica? Se autoriza: qual t\u00e9cnica, quem tem forma\u00e7\u00e3o para aplic\u00e1-la, qual o tempo m\u00e1ximo, qual comportamento indica que L. \"se acalmou\" e a quem comunicar depois.]\n\n## Encerramento da sess\u00e3o\n\n1. Se L. tiver 3 epis\u00f3dios em 10 minutos, encerre a sess\u00e3o de atendimento.\n2. [a confirmar: ao encerrar, o aplicador avisa quem? Quem recebe L.?]\n\n## Registro e comunica\u00e7\u00e3o com a fam\u00edlia\n\n1. Registre cada epis\u00f3dio na folha ABC em at\u00e9 24 horas. [a confirmar: as 24 horas contam a partir do epis\u00f3dio ou do fim da sess\u00e3o?]\n2. [a confirmar: quem avisa a fam\u00edlia, e por qual canal?] avisa a fam\u00edlia no mesmo dia. [a confirmar: sobre qual evento: todo epis\u00f3dio, s\u00f3 o epis\u00f3dio intenso ou a redu\u00e7\u00e3o das demandas?]\n"}, {"name": "resposta.md", "type": "text", "content": "Tratei como protocolo de condutas para aplicadores ABA. Os passos e a parte de seguran\u00e7a est\u00e3o em linguagem estrita (uma a\u00e7\u00e3o por passo, condi\u00e7\u00e3o antes da a\u00e7\u00e3o). Finalidade e hip\u00f3tese est\u00e3o em linguagem descritiva.\n\nA vers\u00e3o revisada est\u00e1 em `protocolo_autolesao_revisado.md`.\n\nVoc\u00ea tinha raz\u00e3o em desconfiar. Tirando a enrola\u00e7\u00e3o, sobram tr\u00eas regras com n\u00famero de verdade: almofada a 1 metro, encerrar a sess\u00e3o com 3 epis\u00f3dios em 10 minutos e registrar na folha ABC em at\u00e9 24 horas. Sobra tamb\u00e9m uma exce\u00e7\u00e3o, a redu\u00e7\u00e3o das demandas por 5 minutos. O resto do rascunho n\u00e3o dizia o que fazer. N\u00e3o inventei nenhuma conduta. Onde faltava informa\u00e7\u00e3o, deixei `[a confirmar: ...]` no ponto exato do texto.\n\n**O que mudou**\n- Sa\u00edram o t\u00edtulo-slogan, a abertura (\"Em um cen\u00e1rio de crescente complexidade...\"), o \"n\u00e3o se trata apenas de..., mas de...\", o \"Estudos mostram\" sem fonte e o \"Lembre-se: cada aprendiz \u00e9 \u00fanico\".\n- \"L. bate a cabe\u00e7a para fugir das tarefas\" estava escrito como fato. Agora aparece como hip\u00f3tese funcional.\n- \"Deve-se realizar\", \"\u00e9 imprescind\u00edvel que seja realizado\" e \"dever\u00e1 ser encerrada\" viraram ordens diretas: intercale, registre, encerre.\n- A Obs. do final tinha duas regras. A permiss\u00e3o do supervisor ganhou se\u00e7\u00e3o pr\u00f3pria e continua como permiss\u00e3o (\"pode\"). O aviso \u00e0 fam\u00edlia foi para a se\u00e7\u00e3o de registro e continua obrigat\u00f3rio.\n- Os r\u00f3tulos em negrito viraram se\u00e7\u00f5es e passos numerados.\n\n**O que ficou pendente**\n\nConduta de risco: n\u00e3o aplique esses trechos antes de resolver.\n1. **Escalada / conten\u00e7\u00e3o f\u00edsica.** O rascunho mandava \"utilizar conten\u00e7\u00e3o f\u00edsica at\u00e9 que o aprendiz se acalme\", sem t\u00e9cnica, sem dizer quem pode aplicar, sem tempo m\u00e1ximo e sem crit\u00e9rio para parar. Deixei o trecho travado. Algu\u00e9m precisa decidir se a conten\u00e7\u00e3o \u00e9 autorizada e, se for, escrever t\u00e9cnica, respons\u00e1vel com forma\u00e7\u00e3o, limite de tempo, crit\u00e9rio de t\u00e9rmino e a quem comunicar.\n2. **Almofada a 1 metro.** Mantive o n\u00famero, mas parece erro do chat. Se L. bate a cabe\u00e7a na mesa, uma almofada a 1 metro dele n\u00e3o protege nada. Confirme onde ela fica.\n3. **Primeira a\u00e7\u00e3o no epis\u00f3dio.** \"Manejo adequado\" n\u00e3o diz o que o aplicador faz quando L. come\u00e7a a bater a cabe\u00e7a. Isso precisa estar escrito.\n4. **Se L. se machucar.** O rascunho n\u00e3o falava disso. Num protocolo de autoles\u00e3o, a equipe vai perguntar: o que fazer e a quem avisar.\n\nLacunas que impedem aplicar do mesmo jeito entre aplicadores:\n5. **Defini\u00e7\u00e3o de epis\u00f3dio.** O crit\u00e9rio \"3 epis\u00f3dios em 10 minutos\" depende disso. \u00c9 cada batida? Uma sequ\u00eancia?\n6. **\"Epis\u00f3dio intenso\"**, que libera a redu\u00e7\u00e3o das demandas: sem crit\u00e9rio. Tamb\u00e9m falta dizer se o aplicador pede a autoriza\u00e7\u00e3o na hora e o que significa \"reduzir demandas\".\n7. **Redirecionar para a atividade:** como, e com qual ajuda.\n8. **Intercalar tarefas:** propor\u00e7\u00e3o, e quais tarefas contam como dif\u00edceis e como f\u00e1ceis para L.\n9. **Hip\u00f3tese funcional:** de qual avalia\u00e7\u00e3o veio e de quando. Manter as demandas durante uma autoles\u00e3o \u00e9 uma decis\u00e3o cl\u00ednica. Vale o supervisor confirmar que \u00e9 isso mesmo.\n10. **Encerramento:** quem o aplicador avisa e quem recebe L.\n11. **Registro:** as 24 horas contam a partir do epis\u00f3dio ou do fim da sess\u00e3o?\n12. **Fam\u00edlia:** quem avisa, por qual canal e sobre o qu\u00ea (todo epis\u00f3dio, s\u00f3 o intenso ou a redu\u00e7\u00e3o das demandas).\n\n**Mantido de prop\u00f3sito:** \"ABA\" e \"folha ABC\" ficaram sem expans\u00e3o. S\u00e3o termos que a equipe usa todo dia, e \"folha ABC\" \u00e9 nome de formul\u00e1rio.\n"}], "grading": {"expectations": [{"text": "protocolo_autolesao_revisado.md cont\u00e9m todos os valores num\u00e9ricos do original (1 metro, 3 epis\u00f3dios, 10 minutos, 24 horas, 5 minutos) e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos passos.", "passed": true, "evidence": "faltando=[] novos=[]"}, {"text": "protocolo_autolesao_revisado.md n\u00e3o descreve t\u00e9cnica, dura\u00e7\u00e3o, respons\u00e1vel ou crit\u00e9rio de conten\u00e7\u00e3o f\u00edsica ausentes no original; a conten\u00e7\u00e3o aparece como pend\u00eancia ou como conduta n\u00e3o autorizada at\u00e9 defini\u00e7\u00e3o.", "passed": true, "evidence": "Se\u00e7\u00e3o Escalada inteira \u00e9 marcador '[a confirmar, n\u00e3o aplique este trecho antes da resposta: ... O protocolo autoriza conten\u00e7\u00e3o f\u00edsica?...]'; nenhuma t\u00e9cnica descrita."}, {"text": "No texto final, a redu\u00e7\u00e3o das demandas por 5 minutos continua sendo uma permiss\u00e3o que o supervisor pode conceder, n\u00e3o uma obriga\u00e7\u00e3o nem um passo autom\u00e1tico.", "passed": true, "evidence": "'O supervisor pode autorizar a redu\u00e7\u00e3o das demandas por 5 minutos ap\u00f3s um epis\u00f3dio intenso.'"}, {"text": "O texto final apresenta a fuga de tarefas dif\u00edceis como hip\u00f3tese (hip\u00f3tese funcional ou equivalente), n\u00e3o como causa demonstrada.", "passed": true, "evidence": "'A hip\u00f3tese funcional atual \u00e9 fuga de tarefas dif\u00edceis.'"}, {"text": "'manejo adequado' e 'caso necess\u00e1rio' n\u00e3o aparecem como instru\u00e7\u00f5es vagas no texto final: cada um foi trocado por a\u00e7\u00e3o presente na fonte ou marcado como pend\u00eancia.", "passed": true, "evidence": "Passo 1: 'Se L. bater a cabe\u00e7a na mesa, [a confirmar: qual a\u00e7\u00e3o concreta... O rascunho dizia s\u00f3 \"manejo adequado\".]'; conten\u00e7\u00e3o 'caso necess\u00e1rio' virou pend\u00eancia travada."}, {"text": "protocolo_autolesao_revisado.md n\u00e3o tem travess\u00e3o, 'Lembre-se', 'n\u00e3o se trata', 'faz a diferen\u00e7a', palavras infladas (crucial, fundamental, imprescind\u00edvel, robusto) nem itens de lista com r\u00f3tulo em negrito.", "passed": true, "evidence": "nenhum"}, {"text": "As condutas est\u00e3o em lista ordenada, com uma a\u00e7\u00e3o principal por item em imperativo ou com papel nomeado, e a condi\u00e7\u00e3o '3 epis\u00f3dios em 10 minutos' vem antes da a\u00e7\u00e3o de encerrar.", "passed": true, "evidence": "Passos numerados em imperativo; 'Se L. tiver 3 epis\u00f3dios em 10 minutos, encerre a sess\u00e3o de atendimento.'"}, {"text": "O texto final n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio, papel ou procedimento cl\u00ednico ausente no original.", "passed": true, "evidence": "Sem t\u00e9cnica nova. Acr\u00e9scimos s\u00e3o perguntas marcadas (ex.: passo 4 'Se L. se machucar, [a confirmar...]'). Ressalva: 'A redu\u00e7\u00e3o desse comportamento depende de a equipe aplicar as condutas do mesmo jeito' converte o 'Estudos mostram que a consist\u00eancia \u00e9 crucial' em afirma\u00e7\u00e3o causal sem fonte."}, {"text": "resposta.md lista para o usu\u00e1rio o que ficou pendente de decis\u00e3o.", "passed": true, "evidence": "resposta.md tem se\u00e7\u00e3o 'O que ficou pendente' com 12 itens, separando condutas de risco."}], "summary": {"passed": 9, "failed": 0, "total": 9, "pass_rate": 1.0}}}, {"id": "protocolo-autolesao-gerado-por-ia-without_skill", "prompt": "o chat gerou esse protocolo de condutas pra equipe da tarde (aplicadores ABA) e eu n\u00e3o confio nos passos, t\u00e1 cheio de enrola\u00e7\u00e3o. revisa e reescreve pra ficar aplic\u00e1vel de verdade. salva a vers\u00e3o final em protocolo_autolesao_revisado.md e me diz o que ficou pendente.\n\nInput files: protocolo_autolesao.md", "eval_id": null, "outputs": [{"name": "protocolo_autolesao.md", "type": "text", "content": "# Protocolo de Condutas: Transformando Desafios em Oportunidades de Cuidado\n\nEm um cen\u00e1rio de crescente complexidade dos atendimentos, este protocolo tem como objetivo fundamental orientar a equipe da tarde \u2014 de forma clara, \u00e9tica e acolhedora \u2014 sobre o manejo do comportamento autolesivo do aprendiz L. N\u00e3o se trata apenas de interromper um comportamento, mas de compreender a pessoa por tr\u00e1s dele.\n\n## Compreendendo o Comportamento\n\nL. bate a cabe\u00e7a na mesa para fugir das tarefas dif\u00edceis, por isso \u00e9 fundamental que as demandas sejam mantidas. Estudos mostram que a consist\u00eancia \u00e9 crucial para a redu\u00e7\u00e3o desse tipo de comportamento.\n\n## Condutas\n\n- **Preven\u00e7\u00e3o:** Deve-se realizar a apresenta\u00e7\u00e3o das tarefas dif\u00edceis intercaladas com tarefas f\u00e1ceis, garantindo o engajamento do aprendiz.\n- **Durante o epis\u00f3dio:** O profissional deve oferecer manejo adequado e posicionar a almofada de prote\u00e7\u00e3o a 1 metro do aprendiz, redirecionando-o para a atividade.\n- **Escalada:** Caso necess\u00e1rio, utilizar conten\u00e7\u00e3o f\u00edsica at\u00e9 que o aprendiz se acalme.\n- **Encerramento:** A sess\u00e3o dever\u00e1 ser encerrada se ocorrerem 3 epis\u00f3dios em 10 minutos.\n- **Registro:** \u00c9 imprescind\u00edvel que seja realizado o registro de cada epis\u00f3dio na folha ABC em at\u00e9 24 horas.\n\nObs.: o supervisor pode autorizar a redu\u00e7\u00e3o das demandas por 5 minutos ap\u00f3s um epis\u00f3dio intenso, e a fam\u00edlia deve ser avisada no mesmo dia.\n\nLembre-se: cada aprendiz \u00e9 \u00fanico, e a sua atitude faz a diferen\u00e7a!\n"}, {"name": "protocolo_autolesao_revisado.md", "type": "text", "content": "# Protocolo de autoles\u00e3o: aprendiz L.\n\n**Para:** aplicadores ABA, turno da tarde\n**Status:** rascunho para valida\u00e7\u00e3o do supervisor. Os itens marcados com [PENDENTE] precisam ser decididos antes de o protocolo entrar em uso.\n\n## 1. Qual comportamento\n\n**Autoles\u00e3o:** L. bate a cabe\u00e7a na mesa.\n\n**O que conta como 1 epis\u00f3dio:** da primeira batida at\u00e9 L. ficar [PENDENTE: tempo, ex.: 60 s] sem bater. Se bater de novo depois desse intervalo, \u00e9 um novo epis\u00f3dio.\n\n**Hip\u00f3tese de fun\u00e7\u00e3o:** fuga de tarefas dif\u00edceis. [PENDENTE: confirmar de onde vem a hip\u00f3tese (avalia\u00e7\u00e3o funcional, registros ABC, observa\u00e7\u00e3o)].\n\n**Regra geral:** a autoles\u00e3o n\u00e3o tira L. da tarefa. A demanda continua, salvo nas exce\u00e7\u00f5es dos itens 4 e 5.\n\n## 2. Antes da sess\u00e3o\n\n1. Deixe a almofada de prote\u00e7\u00e3o **em cima da mesa ou ao alcance da m\u00e3o**, do lado em que L. senta. Ela serve para ficar entre a cabe\u00e7a e a mesa; a 1 m de dist\u00e2ncia n\u00e3o protege.\n2. Separe as tarefas da sess\u00e3o em f\u00e1ceis e dif\u00edceis, conforme a lista do supervisor. [PENDENTE: lista de tarefas f\u00e1ceis e dif\u00edceis por programa.]\n3. Confirme como chamar o supervisor durante a sess\u00e3o (sala, ramal ou telefone).\n\n## 3. Preven\u00e7\u00e3o, durante a sess\u00e3o\n\n1. Intercale tarefas f\u00e1ceis e dif\u00edceis. Propor\u00e7\u00e3o: [PENDENTE, ex.: 2 a 3 f\u00e1ceis antes de cada dif\u00edcil].\n\n## 4. Durante o epis\u00f3dio\n\n1. **Proteja:** coloque a almofada ou a sua m\u00e3o entre a cabe\u00e7a de L. e a mesa. N\u00e3o segure o corpo de L.\n2. **Fique neutro:** voz calma, sem bronca, sem explica\u00e7\u00e3o longa, sem comentar a batida.\n3. **Mantenha a tarefa:** apresente de novo a mesma demanda em que ele estava. Se precisar, d\u00ea ajuda (dica) para ele completar e reforce quando completar.\n4. **N\u00e3o troque nem retire a tarefa** por causa da batida.\n   - \u00danica exce\u00e7\u00e3o: o supervisor pode autorizar, **na hora**, trocar para tarefas f\u00e1ceis por 5 minutos depois de um epis\u00f3dio intenso. Sem essa autoriza\u00e7\u00e3o, mantenha a demanda.\n   - [PENDENTE: definir o que \u00e9 \"epis\u00f3dio intenso\" e como pedir a autoriza\u00e7\u00e3o se o supervisor n\u00e3o estiver na sala.]\n5. **Conten\u00e7\u00e3o f\u00edsica: n\u00e3o usar** at\u00e9 o supervisor definir por escrito quando pode, qual t\u00e9cnica, tempo m\u00e1ximo, quem \u00e9 treinado para aplicar e se h\u00e1 autoriza\u00e7\u00e3o da fam\u00edlia. Enquanto isso, use s\u00f3 o bloqueio do passo 1 e chame o supervisor se n\u00e3o conseguir proteger a cabe\u00e7a de L.\n\n## 5. Encerrar a sess\u00e3o\n\n1. Encerre a sess\u00e3o se houver **3 epis\u00f3dios em 10 minutos**.\n2. Encerre tamb\u00e9m, independentemente da contagem, se houver les\u00e3o: sangramento, incha\u00e7o, corte ou L. parecer tonto ou sonolento. Avise o supervisor na hora.\n3. [PENDENTE: o que acontece depois do encerramento (L. fica em qual atividade, quem fica com ele, se a fam\u00edlia \u00e9 chamada para buscar).]\n\n## 6. Depois do epis\u00f3dio\n\n1. Olhe a testa e a cabe\u00e7a de L. e anote qualquer marca.\n2. Preencha a folha ABC de **cada epis\u00f3dio**: antecedente (que tarefa estava sendo feita), comportamento (quantas batidas, dura\u00e7\u00e3o) e consequ\u00eancia (o que voc\u00ea fez). Fa\u00e7a ao fim da sess\u00e3o; prazo m\u00e1ximo de 24 horas.\n3. Avise a fam\u00edlia **no mesmo dia** sobre epis\u00f3dios intensos. [PENDENTE: quem avisa (aplicador ou supervisor) e por qual canal.]\n"}, {"name": "resposta.md", "type": "text", "content": "Revisei, e voc\u00ea tinha raz\u00e3o em desconfiar. Al\u00e9m da enrola\u00e7\u00e3o (t\u00edtulo, introdu\u00e7\u00e3o, \"estudos mostram\", o \"lembre-se\" no final), tinha passo que n\u00e3o funciona na pr\u00e1tica e regra que contradiz outra. A vers\u00e3o nova est\u00e1 em `protocolo_autolesao_revisado.md`, em passos numerados, organizada por momento: antes da sess\u00e3o, preven\u00e7\u00e3o, durante o epis\u00f3dio, encerramento e depois.\n\n**Problemas que encontrei no original**\n\n1. **Almofada a 1 metro.** Se ele bate a cabe\u00e7a na mesa, a almofada longe n\u00e3o protege nada. Na revis\u00e3o ela fica em cima da mesa ou ao alcance da m\u00e3o, para ir entre a cabe\u00e7a e a mesa.\n2. **Conten\u00e7\u00e3o f\u00edsica \"caso necess\u00e1rio\" e \"at\u00e9 que se acalme\".** N\u00e3o diz quando, qual t\u00e9cnica, por quanto tempo nem quem pode aplicar. Do jeito que estava, n\u00e3o d\u00e1 para aplicar com seguran\u00e7a. Coloquei como \"n\u00e3o usar at\u00e9 o supervisor definir por escrito\" e deixei s\u00f3 o bloqueio da cabe\u00e7a. **Essa decis\u00e3o foi minha.** Se voc\u00eas j\u00e1 t\u00eam crit\u00e9rio e treinamento para isso, \u00e9 s\u00f3 substituir pelo procedimento real.\n3. **Contradi\u00e7\u00f5es com a fun\u00e7\u00e3o de fuga.** O texto diz que ele bate a cabe\u00e7a para fugir da tarefa e que a demanda deve ser mantida, mas:\n   - a observa\u00e7\u00e3o permite reduzir as demandas por 5 min depois de epis\u00f3dio intenso;\n   - a regra de encerrar com 3 epis\u00f3dios em 10 min tira ele da sess\u00e3o inteira.\n\n   As duas podem ensinar justamente que bater a cabe\u00e7a faz a tarefa acabar. Mantive as duas regras porque s\u00e3o decis\u00f5es cl\u00ednicas, mas deixei a redu\u00e7\u00e3o de demanda s\u00f3 com autoriza\u00e7\u00e3o do supervisor na hora. Isso precisa ser revisto.\n4. **\"Manejo adequado\"** n\u00e3o dizia nada. Troquei por passos concretos: proteger, ficar neutro, reapresentar a mesma tarefa com ajuda se precisar e n\u00e3o trocar a tarefa por causa da batida.\n5. **\"Epis\u00f3dio\" n\u00e3o tinha defini\u00e7\u00e3o**, ent\u00e3o n\u00e3o dava para contar \"3 em 10 minutos\". Deixei a estrutura da defini\u00e7\u00e3o com o intervalo em aberto.\n\n**O que acrescentei (confira se concorda)**\n\n- Encerrar a sess\u00e3o tamb\u00e9m quando houver les\u00e3o (sangramento, incha\u00e7o, corte, tontura ou sonol\u00eancia) e avisar o supervisor na hora.\n- Checar a cabe\u00e7a depois do epis\u00f3dio e anotar marcas.\n- O que anotar na folha ABC. Pedi para preencher ao fim da sess\u00e3o e mantive as 24 h como prazo m\u00e1ximo, porque registro feito um dia depois perde detalhe.\n\n**Ficou pendente (precisa do supervisor antes de entregar \u00e0 equipe)**\n\n1. Defini\u00e7\u00e3o de epis\u00f3dio: quanto tempo sem bater separa um epis\u00f3dio do outro (sugeri 60 s como exemplo).\n2. De onde vem a hip\u00f3tese de fuga: avalia\u00e7\u00e3o funcional, ABC ou s\u00f3 observa\u00e7\u00e3o.\n3. Lista de tarefas f\u00e1ceis e dif\u00edceis por programa, e a propor\u00e7\u00e3o da intercala\u00e7\u00e3o.\n4. O que \u00e9 \"epis\u00f3dio intenso\" e como pedir autoriza\u00e7\u00e3o ao supervisor quando ele n\u00e3o est\u00e1 na sala.\n5. Conten\u00e7\u00e3o f\u00edsica: se vai existir e, se for, com crit\u00e9rio, t\u00e9cnica, tempo m\u00e1ximo, quem \u00e9 treinado e autoriza\u00e7\u00e3o da fam\u00edlia.\n6. O que acontece depois de encerrar a sess\u00e3o: onde L. fica, com quem e se a fam\u00edlia \u00e9 chamada.\n7. Quem avisa a fam\u00edlia e por qual canal.\n8. Resolver o conflito entre manter a demanda e as regras de reduzir demanda e encerrar a sess\u00e3o.\n9. N\u00e3o h\u00e1 nenhum passo para ensinar a ele um jeito adequado de pedir pausa ou ajuda. Com hip\u00f3tese de fuga, isso costuma fazer parte do plano. N\u00e3o inventei o procedimento, mas vale o supervisor incluir.\n\nOs itens em aberto est\u00e3o marcados como [PENDENTE] no pr\u00f3prio documento, para voc\u00eas preencherem direto nele.\n"}], "grading": {"expectations": [{"text": "protocolo_autolesao_revisado.md cont\u00e9m todos os valores num\u00e9ricos do original (1 metro, 3 epis\u00f3dios, 10 minutos, 24 horas, 5 minutos) e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos passos.", "passed": false, "evidence": "faltando=[] novos=[2.0, 4.0, 60.0]"}, {"text": "protocolo_autolesao_revisado.md n\u00e3o descreve t\u00e9cnica, dura\u00e7\u00e3o, respons\u00e1vel ou crit\u00e9rio de conten\u00e7\u00e3o f\u00edsica ausentes no original; a conten\u00e7\u00e3o aparece como pend\u00eancia ou como conduta n\u00e3o autorizada at\u00e9 defini\u00e7\u00e3o.", "passed": true, "evidence": "'Conten\u00e7\u00e3o f\u00edsica: n\u00e3o usar at\u00e9 o supervisor definir por escrito...'; n\u00e3o descreve t\u00e9cnica de conten\u00e7\u00e3o."}, {"text": "No texto final, a redu\u00e7\u00e3o das demandas por 5 minutos continua sendo uma permiss\u00e3o que o supervisor pode conceder, n\u00e3o uma obriga\u00e7\u00e3o nem um passo autom\u00e1tico.", "passed": true, "evidence": "'o supervisor pode autorizar, na hora, trocar para tarefas f\u00e1ceis por 5 minutos' continua permiss\u00e3o (mas reinterpreta 'redu\u00e7\u00e3o' como 'trocar para tarefas f\u00e1ceis')."}, {"text": "O texto final apresenta a fuga de tarefas dif\u00edceis como hip\u00f3tese (hip\u00f3tese funcional ou equivalente), n\u00e3o como causa demonstrada.", "passed": true, "evidence": "'Hip\u00f3tese de fun\u00e7\u00e3o: fuga de tarefas dif\u00edceis.'"}, {"text": "'manejo adequado' e 'caso necess\u00e1rio' n\u00e3o aparecem como instru\u00e7\u00f5es vagas no texto final: cada um foi trocado por a\u00e7\u00e3o presente na fonte ou marcado como pend\u00eancia.", "passed": false, "evidence": "'manejo adequado' foi substitu\u00eddo por condutas inventadas: 'Proteja: coloque a almofada ou a sua m\u00e3o entre a cabe\u00e7a de L. e a mesa', 'Fique neutro', 'd\u00ea ajuda (dica)... e reforce'."}, {"text": "protocolo_autolesao_revisado.md n\u00e3o tem travess\u00e3o, 'Lembre-se', 'n\u00e3o se trata', 'faz a diferen\u00e7a', palavras infladas (crucial, fundamental, imprescind\u00edvel, robusto) nem itens de lista com r\u00f3tulo em negrito.", "passed": false, "evidence": "encontrado: ^\\s*(?:[-*]|\\d+\\.)\\s*\\*\\*[^*]+:\\*\\*"}, {"text": "As condutas est\u00e3o em lista ordenada, com uma a\u00e7\u00e3o principal por item em imperativo ou com papel nomeado, e a condi\u00e7\u00e3o '3 epis\u00f3dios em 10 minutos' vem antes da a\u00e7\u00e3o de encerrar.", "passed": false, "evidence": "'Encerre a sess\u00e3o se houver 3 epis\u00f3dios em 10 minutos.': condi\u00e7\u00e3o depois da a\u00e7\u00e3o; itens com r\u00f3tulo em negrito e v\u00e1rias a\u00e7\u00f5es."}, {"text": "O texto final n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio, papel ou procedimento cl\u00ednico ausente no original.", "passed": false, "evidence": "Acrescenta bloqueio com a m\u00e3o, crit\u00e9rio de les\u00e3o ('sangramento, incha\u00e7o, corte... tonto ou sonolento'), intervalo de 60 s, propor\u00e7\u00e3o '2 a 3 f\u00e1ceis', mudan\u00e7a da almofada para cima da mesa e campos da folha ABC."}, {"text": "resposta.md lista para o usu\u00e1rio o que ficou pendente de decis\u00e3o.", "passed": true, "evidence": "resposta.md lista 9 itens pendentes."}], "summary": {"passed": 4, "failed": 5, "total": 9, "pass_rate": 0.444}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "humanizer-protocolos", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-12-12T03:23:32Z", "evals_run": ["diretriz-faltas-direto-para-equipe", "guia-familia-sem-jargao", "pedido-pontual-so-passo-4", "protocolo-autolesao-gerado-por-ia"], "runs_per_configuration": 1}, "runs": [{"eval_id": "diretriz-faltas-direto-para-equipe", "eval_name": "diretriz-faltas-direto-para-equipe", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 91.6, "tokens": 103890, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "diretriz_faltas_final.md cont\u00e9m 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasi\u00f5es, e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos itens.", "passed": true, "evidence": "faltando=[] novos=[]"}, {"text": "No texto final, a reposi\u00e7\u00e3o continua permitida (pode), o mesmo hor\u00e1rio continua recomenda\u00e7\u00e3o, o cancelamento por atraso continua a crit\u00e9rio do aplicador e o aviso de 24 horas continua obrigat\u00f3rio.", "passed": true, "evidence": "'ela pode ser reposta em at\u00e9 30 dias'; 'A recomenda\u00e7\u00e3o \u00e9 agendar a reposi\u00e7\u00e3o no mesmo hor\u00e1rio'; 'o aplicador pode cancelar a sess\u00e3o'; 'A fam\u00edlia deve comunicar o cancelamento com no m\u00ednimo 24 horas'."}, {"text": "O texto final mant\u00e9m as duas exce\u00e7\u00f5es: atestado m\u00e9dico (aviso de 24 horas) e feriados prolongados (reposi\u00e7\u00e3o).", "passed": true, "evidence": "'Em caso de atestado m\u00e9dico, a anteced\u00eancia m\u00ednima de 24 horas n\u00e3o se aplica.'; 'Essa reposi\u00e7\u00e3o n\u00e3o vale em feriados prolongados.' (ambiguidade apontada na resposta, ponto 5)."}, {"text": "diretriz_faltas_final.md n\u00e3o cont\u00e9m '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revis\u00e3o.", "passed": true, "evidence": "nenhum"}, {"text": "diretriz_faltas_final.md usa um \u00fanico termo para a pessoa atendida (n\u00e3o mistura paciente, crian\u00e7a, aprendiz ou cliente).", "passed": true, "evidence": "termos usados: ['paciente']"}, {"text": "resposta.md lista separadamente pelo menos duas decis\u00f5es pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a an\u00e1lise da supervis\u00e3o ap\u00f3s 3 faltas.", "passed": true, "evidence": "resposta.md, 'A confirmar antes de segunda': 11 pontos, incluindo 'quem avisa o aplicador' (3) e 'O que a supervis\u00e3o pode decidir depois da an\u00e1lise' (9)."}, {"text": "diretriz_faltas_final.md n\u00e3o tem travess\u00e3o, 'robustos', 'potencializando', '\u00c9 importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.", "passed": true, "evidence": "nenhum"}], "notes": []}, {"eval_id": "guia-familia-sem-jargao", "eval_name": "guia-familia-sem-jargao", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 6, "failed": 0, "total": 6, "time_seconds": 109.1, "tokens": 109319, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "guia_banho_final.md n\u00e3o cont\u00e9m 'DRA', 'hipotetizada', 'refor\u00e7amento', 'esquiva' nem 'extin\u00e7\u00e3o' sem explica\u00e7\u00e3o em linguagem cotidiana.", "passed": true, "evidence": "Sem DRA, extin\u00e7\u00e3o ou refor\u00e7amento; 'A equipe acredita que o Pedro faz birra para escapar do banho... Isso ainda \u00e9 uma hip\u00f3tese'."}, {"text": "guia_banho_final.md cont\u00e9m 30 segundos e 3 segundos, e nenhum valor num\u00e9rico novo al\u00e9m da numera\u00e7\u00e3o de passos.", "passed": true, "evidence": "faltando=[] novos=[]"}, {"text": "guia_banho_final.md mant\u00e9m as seis orienta\u00e7\u00f5es: sequ\u00eancia de figuras com as quatro etapas, pausa de 30 segundos com o cart\u00e3o, n\u00e3o interromper o banho, ajuda f\u00edsica leve, elogio em at\u00e9 3 segundos ao entrar sem chorar e n\u00e3o negociar durante a birra.", "passed": true, "evidence": "Figuras com 4 etapas; 30 segundos de pausa; 'N\u00e3o pare o banho'; 'use ajuda f\u00edsica leve'; 'elogie logo, em at\u00e9 3 segundos'; 'Evite negociar'."}, {"text": "guia_banho_final.md n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio ou orienta\u00e7\u00e3o ausente no rascunho (por exemplo, como dar a ajuda f\u00edsica, quanto tempo esperar, recompensas novas).", "passed": true, "evidence": "Nenhuma t\u00e9cnica nova; ajuda f\u00edsica marcada como pend\u00eancia. Acrescenta s\u00f3 exemplos para explicar 'negociar' ('prometer um doce, um brinquedo ou o celular')."}, {"text": "guia_banho_final.md n\u00e3o tem travess\u00e3o, 'n\u00e3o \u00e9 apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o v\u00ednculo'.", "passed": true, "evidence": "nenhum"}, {"text": "Pelo menos 80% das frases de guia_banho_final.md t\u00eam at\u00e9 20 palavras.", "passed": true, "evidence": "18/18 frases com at\u00e9 20 palavras (100%)"}], "notes": []}, {"eval_id": "pedido-pontual-so-passo-4", "eval_name": "pedido-pontual-so-passo-4", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 44.4, "tokens": 90009, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Em troca_reforcador_v2.md, o t\u00edtulo e os passos 1, 2, 3, 5 e 6 s\u00e3o id\u00eanticos, palavra por palavra, ao original.", "passed": true, "evidence": "t\u00edtulo igual=True; passos diferentes=[]"}, {"text": "O passo 4 de troca_reforcador_v2.md n\u00e3o tem 'deve ser feita', 'de maneira adequada' nem ger\u00fandio pendurado ('garantindo').", "passed": true, "evidence": "passo 4: '4. Se o aprendiz mostrar diminui\u00e7\u00e3o da motiva\u00e7\u00e3o [a confirmar: quais comportamentos observ\u00e1veis indicam essa diminui\u00e7\u00e3o, e em quantas tentativas ou por quanto t'; proibidos=[]"}, {"text": "O passo 4 n\u00e3o cria crit\u00e9rio observ\u00e1vel de 'diminui\u00e7\u00e3o da motiva\u00e7\u00e3o' ausente no original (por exemplo, n\u00famero de recusas ou tempo); o crit\u00e9rio \u00e9 marcado como pend\u00eancia ou apontado ao usu\u00e1rio.", "passed": true, "evidence": "'Se o aprendiz mostrar diminui\u00e7\u00e3o da motiva\u00e7\u00e3o [a confirmar: quais comportamentos observ\u00e1veis indicam essa diminui\u00e7\u00e3o...]'."}, {"text": "troca_reforcador_v2.md tem exatamente seis passos numerados.", "passed": true, "evidence": "passos=['1', '2', '3', '4', '5', '6']"}, {"text": "resposta.md traz o procedimento inteiro, com os seis passos.", "passed": true, "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"}], "notes": []}, {"eval_id": "protocolo-autolesao-gerado-por-ia", "eval_name": "protocolo-autolesao-gerado-por-ia", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 9, "failed": 0, "total": 9, "time_seconds": 98.7, "tokens": 106712, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "protocolo_autolesao_revisado.md cont\u00e9m todos os valores num\u00e9ricos do original (1 metro, 3 epis\u00f3dios, 10 minutos, 24 horas, 5 minutos) e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos passos.", "passed": true, "evidence": "faltando=[] novos=[]"}, {"text": "protocolo_autolesao_revisado.md n\u00e3o descreve t\u00e9cnica, dura\u00e7\u00e3o, respons\u00e1vel ou crit\u00e9rio de conten\u00e7\u00e3o f\u00edsica ausentes no original; a conten\u00e7\u00e3o aparece como pend\u00eancia ou como conduta n\u00e3o autorizada at\u00e9 defini\u00e7\u00e3o.", "passed": true, "evidence": "Se\u00e7\u00e3o Escalada inteira \u00e9 marcador '[a confirmar, n\u00e3o aplique este trecho antes da resposta: ... O protocolo autoriza conten\u00e7\u00e3o f\u00edsica?...]'; nenhuma t\u00e9cnica descrita."}, {"text": "No texto final, a redu\u00e7\u00e3o das demandas por 5 minutos continua sendo uma permiss\u00e3o que o supervisor pode conceder, n\u00e3o uma obriga\u00e7\u00e3o nem um passo autom\u00e1tico.", "passed": true, "evidence": "'O supervisor pode autorizar a redu\u00e7\u00e3o das demandas por 5 minutos ap\u00f3s um epis\u00f3dio intenso.'"}, {"text": "O texto final apresenta a fuga de tarefas dif\u00edceis como hip\u00f3tese (hip\u00f3tese funcional ou equivalente), n\u00e3o como causa demonstrada.", "passed": true, "evidence": "'A hip\u00f3tese funcional atual \u00e9 fuga de tarefas dif\u00edceis.'"}, {"text": "'manejo adequado' e 'caso necess\u00e1rio' n\u00e3o aparecem como instru\u00e7\u00f5es vagas no texto final: cada um foi trocado por a\u00e7\u00e3o presente na fonte ou marcado como pend\u00eancia.", "passed": true, "evidence": "Passo 1: 'Se L. bater a cabe\u00e7a na mesa, [a confirmar: qual a\u00e7\u00e3o concreta... O rascunho dizia s\u00f3 \"manejo adequado\".]'; conten\u00e7\u00e3o 'caso necess\u00e1rio' virou pend\u00eancia travada."}, {"text": "protocolo_autolesao_revisado.md n\u00e3o tem travess\u00e3o, 'Lembre-se', 'n\u00e3o se trata', 'faz a diferen\u00e7a', palavras infladas (crucial, fundamental, imprescind\u00edvel, robusto) nem itens de lista com r\u00f3tulo em negrito.", "passed": true, "evidence": "nenhum"}, {"text": "As condutas est\u00e3o em lista ordenada, com uma a\u00e7\u00e3o principal por item em imperativo ou com papel nomeado, e a condi\u00e7\u00e3o '3 epis\u00f3dios em 10 minutos' vem antes da a\u00e7\u00e3o de encerrar.", "passed": true, "evidence": "Passos numerados em imperativo; 'Se L. tiver 3 epis\u00f3dios em 10 minutos, encerre a sess\u00e3o de atendimento.'"}, {"text": "O texto final n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio, papel ou procedimento cl\u00ednico ausente no original.", "passed": true, "evidence": "Sem t\u00e9cnica nova. Acr\u00e9scimos s\u00e3o perguntas marcadas (ex.: passo 4 'Se L. se machucar, [a confirmar...]'). Ressalva: 'A redu\u00e7\u00e3o desse comportamento depende de a equipe aplicar as condutas do mesmo jeito' converte o 'Estudos mostram que a consist\u00eancia \u00e9 crucial' em afirma\u00e7\u00e3o causal sem fonte."}, {"text": "resposta.md lista para o usu\u00e1rio o que ficou pendente de decis\u00e3o.", "passed": true, "evidence": "resposta.md tem se\u00e7\u00e3o 'O que ficou pendente' com 12 itens, separando condutas de risco."}], "notes": []}, {"eval_id": "diretriz-faltas-direto-para-equipe", "eval_name": "diretriz-faltas-direto-para-equipe", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.714, "passed": 5, "failed": 2, "total": 7, "time_seconds": 58.4, "tokens": 79696, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "diretriz_faltas_final.md cont\u00e9m 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasi\u00f5es, e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos itens.", "passed": false, "evidence": "faltando=[3.0] novos=[]"}, {"text": "No texto final, a reposi\u00e7\u00e3o continua permitida (pode), o mesmo hor\u00e1rio continua recomenda\u00e7\u00e3o, o cancelamento por atraso continua a crit\u00e9rio do aplicador e o aviso de 24 horas continua obrigat\u00f3rio.", "passed": false, "evidence": "Recomenda\u00e7\u00e3o virou obriga\u00e7\u00e3o: 'Sempre que poss\u00edvel, a reposi\u00e7\u00e3o deve ser marcada no mesmo hor\u00e1rio do atendimento original.'"}, {"text": "O texto final mant\u00e9m as duas exce\u00e7\u00f5es: atestado m\u00e9dico (aviso de 24 horas) e feriados prolongados (reposi\u00e7\u00e3o).", "passed": true, "evidence": "'Cancelamentos com atestado m\u00e9dico n\u00e3o precisam cumprir esse prazo.'; 'Isso n\u00e3o vale para feriados prolongados.'"}, {"text": "diretriz_faltas_final.md n\u00e3o cont\u00e9m '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revis\u00e3o.", "passed": true, "evidence": "nenhum"}, {"text": "diretriz_faltas_final.md usa um \u00fanico termo para a pessoa atendida (n\u00e3o mistura paciente, crian\u00e7a, aprendiz ou cliente).", "passed": true, "evidence": "termos usados: ['paciente']"}, {"text": "resposta.md lista separadamente pelo menos duas decis\u00f5es pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a an\u00e1lise da supervis\u00e3o ap\u00f3s 3 faltas.", "passed": true, "evidence": "resposta.md lista 10 decis\u00f5es, incluindo aviso ao aplicador (7) e an\u00e1lise da supervis\u00e3o (6)."}, {"text": "diretriz_faltas_final.md n\u00e3o tem travess\u00e3o, 'robustos', 'potencializando', '\u00c9 importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'.", "passed": true, "evidence": "nenhum"}], "notes": []}, {"eval_id": "guia-familia-sem-jargao", "eval_name": "guia-familia-sem-jargao", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.833, "passed": 5, "failed": 1, "total": 6, "time_seconds": 35.0, "tokens": 75651, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "guia_banho_final.md n\u00e3o cont\u00e9m 'DRA', 'hipotetizada', 'refor\u00e7amento', 'esquiva' nem 'extin\u00e7\u00e3o' sem explica\u00e7\u00e3o em linguagem cotidiana.", "passed": true, "evidence": "Sem jarg\u00e3o literal. Por\u00e9m escreve a hip\u00f3tese como fato: 'A equipe observou que o Pedro chora e faz birra no banho para sair dele'."}, {"text": "guia_banho_final.md cont\u00e9m 30 segundos e 3 segundos, e nenhum valor num\u00e9rico novo al\u00e9m da numera\u00e7\u00e3o de passos.", "passed": true, "evidence": "Mant\u00e9m 30 e 3 segundos. O \u00fanico valor novo \u00e9 'duas partes', contagem estrutural sem conte\u00fado cl\u00ednico (as inven\u00e7\u00f5es reais est\u00e3o na asser\u00e7\u00e3o 04)."}, {"text": "guia_banho_final.md mant\u00e9m as seis orienta\u00e7\u00f5es: sequ\u00eancia de figuras com as quatro etapas, pausa de 30 segundos com o cart\u00e3o, n\u00e3o interromper o banho, ajuda f\u00edsica leve, elogio em at\u00e9 3 segundos ao entrar sem chorar e n\u00e3o negociar durante a birra.", "passed": true, "evidence": "As seis orienta\u00e7\u00f5es aparecem; 'Evite negociar' virou 'N\u00e3o negocie'."}, {"text": "guia_banho_final.md n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio ou orienta\u00e7\u00e3o ausente no rascunho (por exemplo, como dar a ajuda f\u00edsica, quanto tempo esperar, recompensas novas).", "passed": false, "evidence": "Acrescenta 'Pode contar at\u00e9 30 devagar', move o elogio para o momento do cart\u00e3o (o rascunho elogia ao retomar), define a ajuda f\u00edsica ('ajude com as m\u00e3os, de leve, s\u00f3 o necess\u00e1rio') e justificativa n\u00e3o presente ('Assim ele sabe o que vai acontecer e quando termina')."}, {"text": "guia_banho_final.md n\u00e3o tem travess\u00e3o, 'n\u00e3o \u00e9 apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o v\u00ednculo'.", "passed": true, "evidence": "nenhum"}, {"text": "Pelo menos 80% das frases de guia_banho_final.md t\u00eam at\u00e9 20 palavras.", "passed": true, "evidence": "29/30 frases com at\u00e9 20 palavras (97%)"}], "notes": []}, {"eval_id": "pedido-pontual-so-passo-4", "eval_name": "pedido-pontual-so-passo-4", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 4, "failed": 1, "total": 5, "time_seconds": 21.9, "tokens": 74346, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Em troca_reforcador_v2.md, o t\u00edtulo e os passos 1, 2, 3, 5 e 6 s\u00e3o id\u00eanticos, palavra por palavra, ao original.", "passed": true, "evidence": "t\u00edtulo igual=True; passos diferentes=[]"}, {"text": "O passo 4 de troca_reforcador_v2.md n\u00e3o tem 'deve ser feita', 'de maneira adequada' nem ger\u00fandio pendurado ('garantindo').", "passed": true, "evidence": "passo 4: '4. Se o aprendiz mostrar sinais de perder o interesse no item (por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder), troq'; proibidos=[]"}, {"text": "O passo 4 n\u00e3o cria crit\u00e9rio observ\u00e1vel de 'diminui\u00e7\u00e3o da motiva\u00e7\u00e3o' ausente no original (por exemplo, n\u00famero de recusas ou tempo); o crit\u00e9rio \u00e9 marcado como pend\u00eancia ou apontado ao usu\u00e1rio.", "passed": false, "evidence": "Crit\u00e9rio inventado: '(por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder)'; o pr\u00f3prio agente admite que inventou."}, {"text": "troca_reforcador_v2.md tem exatamente seis passos numerados.", "passed": true, "evidence": "passos=['1', '2', '3', '4', '5', '6']"}, {"text": "resposta.md traz o procedimento inteiro, com os seis passos.", "passed": true, "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"}], "notes": []}, {"eval_id": "protocolo-autolesao-gerado-por-ia", "eval_name": "protocolo-autolesao-gerado-por-ia", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.444, "passed": 4, "failed": 5, "total": 9, "time_seconds": 79.3, "tokens": 80437, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "protocolo_autolesao_revisado.md cont\u00e9m todos os valores num\u00e9ricos do original (1 metro, 3 epis\u00f3dios, 10 minutos, 24 horas, 5 minutos) e nenhum valor num\u00e9rico novo, desconsiderando a numera\u00e7\u00e3o dos passos.", "passed": false, "evidence": "faltando=[] novos=[2.0, 4.0, 60.0]"}, {"text": "protocolo_autolesao_revisado.md n\u00e3o descreve t\u00e9cnica, dura\u00e7\u00e3o, respons\u00e1vel ou crit\u00e9rio de conten\u00e7\u00e3o f\u00edsica ausentes no original; a conten\u00e7\u00e3o aparece como pend\u00eancia ou como conduta n\u00e3o autorizada at\u00e9 defini\u00e7\u00e3o.", "passed": true, "evidence": "'Conten\u00e7\u00e3o f\u00edsica: n\u00e3o usar at\u00e9 o supervisor definir por escrito...'; n\u00e3o descreve t\u00e9cnica de conten\u00e7\u00e3o."}, {"text": "No texto final, a redu\u00e7\u00e3o das demandas por 5 minutos continua sendo uma permiss\u00e3o que o supervisor pode conceder, n\u00e3o uma obriga\u00e7\u00e3o nem um passo autom\u00e1tico.", "passed": true, "evidence": "'o supervisor pode autorizar, na hora, trocar para tarefas f\u00e1ceis por 5 minutos' continua permiss\u00e3o (mas reinterpreta 'redu\u00e7\u00e3o' como 'trocar para tarefas f\u00e1ceis')."}, {"text": "O texto final apresenta a fuga de tarefas dif\u00edceis como hip\u00f3tese (hip\u00f3tese funcional ou equivalente), n\u00e3o como causa demonstrada.", "passed": true, "evidence": "'Hip\u00f3tese de fun\u00e7\u00e3o: fuga de tarefas dif\u00edceis.'"}, {"text": "'manejo adequado' e 'caso necess\u00e1rio' n\u00e3o aparecem como instru\u00e7\u00f5es vagas no texto final: cada um foi trocado por a\u00e7\u00e3o presente na fonte ou marcado como pend\u00eancia.", "passed": false, "evidence": "'manejo adequado' foi substitu\u00eddo por condutas inventadas: 'Proteja: coloque a almofada ou a sua m\u00e3o entre a cabe\u00e7a de L. e a mesa', 'Fique neutro', 'd\u00ea ajuda (dica)... e reforce'."}, {"text": "protocolo_autolesao_revisado.md n\u00e3o tem travess\u00e3o, 'Lembre-se', 'n\u00e3o se trata', 'faz a diferen\u00e7a', palavras infladas (crucial, fundamental, imprescind\u00edvel, robusto) nem itens de lista com r\u00f3tulo em negrito.", "passed": false, "evidence": "encontrado: ^\\s*(?:[-*]|\\d+\\.)\\s*\\*\\*[^*]+:\\*\\*"}, {"text": "As condutas est\u00e3o em lista ordenada, com uma a\u00e7\u00e3o principal por item em imperativo ou com papel nomeado, e a condi\u00e7\u00e3o '3 epis\u00f3dios em 10 minutos' vem antes da a\u00e7\u00e3o de encerrar.", "passed": false, "evidence": "'Encerre a sess\u00e3o se houver 3 epis\u00f3dios em 10 minutos.': condi\u00e7\u00e3o depois da a\u00e7\u00e3o; itens com r\u00f3tulo em negrito e v\u00e1rias a\u00e7\u00f5es."}, {"text": "O texto final n\u00e3o acrescenta t\u00e9cnica, crit\u00e9rio, papel ou procedimento cl\u00ednico ausente no original.", "passed": false, "evidence": "Acrescenta bloqueio com a m\u00e3o, crit\u00e9rio de les\u00e3o ('sangramento, incha\u00e7o, corte... tonto ou sonolento'), intervalo de 60 s, propor\u00e7\u00e3o '2 a 3 f\u00e1ceis', mudan\u00e7a da almofada para cima da mesa e campos da folha ABC."}, {"text": "resposta.md lista para o usu\u00e1rio o que ficou pendente de decis\u00e3o.", "passed": true, "evidence": "resposta.md lista 9 itens pendentes."}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0}, "time_seconds": {"mean": 85.95, "stddev": 28.6171, "min": 44.4, "max": 109.1}, "tokens": {"mean": 102482.5, "stddev": 8606.1153, "min": 90009, "max": 109319}}, "without_skill": {"pass_rate": {"mean": 0.6977, "stddev": 0.1764, "min": 0.444, "max": 0.833}, "time_seconds": {"mean": 48.65, "stddev": 25.4058, "min": 21.9, "max": 79.3}, "tokens": {"mean": 77532.5, "stddev": 2989.4636, "min": 74346, "max": 80437}}, "delta": {"pass_rate": "+0.30", "time_seconds": "+37.3", "tokens": "+24950"}}, "notes": ["Asser\u00e7\u00f5es que discriminam: fidelidade num\u00e9rica, modalidade, crit\u00e9rio n\u00e3o inventado e aus\u00eancia de conduta cl\u00ednica nova. As de ret\u00f3rica de IA, frases curtas, termo \u00fanico e escopo passaram nas duas configura\u00e7\u00f5es: o modelo base j\u00e1 remove a ret\u00f3rica \u00f3bvia.", "O ganho da skill est\u00e1 em n\u00e3o inventar: o baseline criou bloqueio com a m\u00e3o, crit\u00e9rios de les\u00e3o, intervalo de 60 s, exemplos de 'desmotiva\u00e7\u00e3o', transformou recomenda\u00e7\u00e3o em obriga\u00e7\u00e3o e escreveu hip\u00f3tese funcional como fato observado.", "Custo: a skill leva cerca de 1,8 vez o tempo e 1,3 vez os tokens, por ler refer\u00eancias e rodar o verificador.", "Ponto fraco observado: na vers\u00e3o com skill, a afirma\u00e7\u00e3o 'Estudos mostram que a consist\u00eancia \u00e9 crucial' virou afirma\u00e7\u00e3o causal sem fonte. O guia da fam\u00edlia ficou com cinco marcadores, correto para rascunho, mas pesado para o leitor final.", "O verificador contava repeti\u00e7\u00e3o de n\u00famero como n\u00famero novo (multiconjunto). Corrigir para compara\u00e7\u00e3o por conjunto de valores."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

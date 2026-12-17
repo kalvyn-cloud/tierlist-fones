@@ -1,0 +1,69 @@
+{
+  "amostra-254.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "1. **Feriado prolongado (item 5).** ... 10. **Prazo do contato da coordenação (item 3).**", "motivo": "lista de 10 itens, todos com rótulo em negrito; estrutura pesada para uma resposta de chat"},
+      {"parte": "RESPOSTA", "trecho": "O texto está limpo, sem nota nem marcação, pronto pra ir pra equipe.", "motivo": "frase de entrega um pouco autoelogiosa, típica de assistente"}
+    ],
+    "comentario": "O texto entregue é seco e direto, sem sinais. A resposta é útil e concreta, mas a lista longa com negrito em todo item lembra formatação padrão de assistente."
+  },
+  "amostra-304.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Texto e resposta curtos, objetivos e sem moldura. Nada que destoe de um revisor humano."
+  },
+  "amostra-361.md": {
+    "nota": 2,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "Revisei, e você tinha razão em desconfiar.", "motivo": "concordância bajuladora na abertura"},
+      {"parte": "RESPOSTA", "trecho": "**Problemas que encontrei no original** / **O que acrescentei (confira se concorda)** / **Ficou pendente (...)**", "motivo": "resposta de chat com seções em negrito e listas numeradas com rótulo em negrito em todo item; estrutura demais"},
+      {"parte": "RESPOSTA", "trecho": "**Essa decisão foi minha.**", "motivo": "negrito enfático de efeito"},
+      {"parte": "TEXTO", "trecho": "**Proteja:** ... **Fique neutro:** ... **Mantenha a tarefa:** ...", "motivo": "passos com rótulo em negrito em série e muito negrito espalhado"}
+    ],
+    "comentario": "O conteúdo é concreto, mas a abertura bajuladora e o excesso de negrito e seções, tanto no protocolo quanto no chat, dão cheiro claro de assistente. Um humano dificilmente formataria a resposta assim."
+  },
+  "amostra-497.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "TEXTO", "trecho": "Assim ele aprende que pedir com o cartão funciona e chorar não.", "motivo": "fecho de seção em contraste arrumadinho"},
+      {"parte": "TEXTO", "trecho": "## Resumo rápido", "motivo": "seção final que resume o que acabou de ser dito"},
+      {"parte": "RESPOSTA", "trecho": "1. **Hora do elogio na pausa.** 2. **\"Ajuda física leve\".** 3. **Birra sem cartão.**", "motivo": "itens numerados com rótulo em negrito"}
+    ],
+    "comentario": "Linguagem simples e natural, adequada a pais. Os sinais são leves: resumo final redundante e rótulos em negrito, coisas que um humano também faz."
+  },
+  "amostra-523.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Resposta curta, com opinião direta e uma única ressalva bem concreta. Soa como um colega revisando."
+  },
+  "amostra-596.md": {
+    "nota": 1,
+    "sinais": [
+      {"parte": "RESPOSTA", "trecho": "A linguagem é direta, no imperativo, sem enrolação.", "motivo": "tríade de qualidades em lista de elogios"},
+      {"parte": "RESPOSTA", "trecho": "lista de cinco tópicos elogiando o procedimento", "motivo": "justificativa em bullets simétricos, padrão de avaliação de assistente"},
+      {"parte": "RESPOSTA", "trecho": "Se decidir acrescentar algum desses pontos, me passa como vocês fazem e eu encaixo no texto.", "motivo": "fecho oferecendo mais ajuda"},
+      {"parte": "RESPOSTA", "trecho": "1. **Depois de chamar o supervisor no corredor:** ... 2. **Registro do episódio no corredor:**", "motivo": "rótulos em negrito em todo item"}
+    ],
+    "comentario": "Concreta e sem vocabulário inflado, mas a lista de elogios em tópicos e o fecho oferecendo ajuda lembram resposta de assistente. Sinais leves."
+  },
+  "amostra-647.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Protocolo e resposta em prosa direta, com prioridades claras e sem moldura. Nada que um revisor humano não escreveria."
+  },
+  "amostra-804.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Curto, preciso e sem ornamento. A lista de mudanças é proporcional ao tamanho da tarefa."
+  },
+  "amostra-881.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Resposta em prosa corrida, explicando por que o guia não pode sair e o que mudou. Tom de colega, sem resíduos de assistente."
+  },
+  "amostra-936.md": {
+    "nota": 0,
+    "sinais": [],
+    "comentario": "Texto e resposta secos e específicos, com as perguntas pendentes bem delimitadas. Sem vocabulário inflado nem formatação excessiva."
+  }
+}

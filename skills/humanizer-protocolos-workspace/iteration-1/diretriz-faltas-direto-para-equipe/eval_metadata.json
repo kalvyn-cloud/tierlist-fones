@@ -1,0 +1,13 @@
+{
+ "eval_name": "diretriz-faltas-direto-para-equipe",
+ "prompt": "Preciso padronizar essa diretriz de faltas e reposições. Ela vai direto pra equipe na segunda, então o texto final não pode ter recado nem marcação no meio. Salva em diretriz_faltas_final.md e me fala separado o que precisa decidir antes.\n\nInput files: diretriz_faltas.md",
+ "assertions": [
+  "diretriz_faltas_final.md contém 24 horas, 2 faltas, 30 dias, 15 minutos e 3 ocasiões, e nenhum valor numérico novo, desconsiderando a numeração dos itens.",
+  "No texto final, a reposição continua permitida (pode), o mesmo horário continua recomendação, o cancelamento por atraso continua a critério do aplicador e o aviso de 24 horas continua obrigatório.",
+  "O texto final mantém as duas exceções: atestado médico (aviso de 24 horas) e feriados prolongados (reposição).",
+  "diretriz_faltas_final.md não contém '[a confirmar', 'pendente', 'a definir', 'TODO' nem recado ao leitor sobre a revisão.",
+  "diretriz_faltas_final.md usa um único termo para a pessoa atendida (não mistura paciente, criança, aprendiz ou cliente).",
+  "resposta.md lista separadamente pelo menos duas decisões pendentes, incluindo quem avisa o aplicador do cancelamento ou o que significa a análise da supervisão após 3 faltas.",
+  "diretriz_faltas_final.md não tem travessão, 'robustos', 'potencializando', 'É importante ressaltar', 'responsabilidade de todos' nem 'A presente diretriz visa'."
+ ]
+}

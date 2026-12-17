@@ -1,0 +1,102 @@
+{
+  "amostra-254.md": {
+    "texto": "humano",
+    "resposta": "IA",
+    "pesou": [
+      "Texto seco, de regulamento interno: \"Isso não vale para feriados prolongados.\"",
+      "Resposta com dez pontos, cada um com rótulo em negrito: \"**Feriado prolongado (item 5).**\"",
+      "Abertura de lista que tem jeito de assistente: \"Em cada ponto digo como o texto está hoje, pra você saber o que trocar se a resposta for outra\""
+    ],
+    "frase_mais_artificial": "Os pontos 1, 2 e 3 são os que mais devem gerar dúvida na equipe logo na primeira semana."
+  },
+  "amostra-304.md": {
+    "texto": "humano",
+    "resposta": "incerto",
+    "pesou": [
+      "O texto é quase todo o original, só com marcadores [a confirmar]",
+      "A resposta cola o procedimento inteiro no chat de novo, coisa típica de assistente",
+      "Mas a justificativa é concreta e curta: \"não diz nada que o aplicador precise fazer\""
+    ],
+    "frase_mais_artificial": "O passo 4 agora fala direto com o aplicador, como os outros passos."
+  },
+  "amostra-361.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Texto cheio de imperativos com rótulo em negrito: \"**Proteja:**\", \"**Fique neutro:**\", \"**Mantenha a tarefa:**\"",
+      "Resposta longa, em seções com títulos em negrito (\"**Problemas que encontrei no original**\") e nove pendências",
+      "Abertura que valida quem pediu: \"Revisei, e você tinha razão em desconfiar.\""
+    ],
+    "frase_mais_artificial": "**Essa decisão foi minha.**"
+  },
+  "amostra-497.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Fechos de seção repetidos com \"Assim...\": \"Assim ele aprende que pedir com o cartão funciona e chorar não.\"",
+      "\"Resumo rápido\" no final repete o guia, como os modelos costumam fazer",
+      "Resposta com \"O que mudei:\" em tópicos e \"Três pontos para você conferir\" com rótulos em negrito"
+    ],
+    "frase_mais_artificial": "Assim ele aprende que pedir com o cartão funciona e chorar não."
+  },
+  "amostra-523.md": {
+    "texto": "incerto",
+    "resposta": "humano",
+    "pesou": [
+      "Não há texto novo para julgar; o original foi mantido",
+      "Começa direto, como colega: \"Pode mandar como está.\"",
+      "Aponta uma ambiguidade concreta e pequena: \"do lado da parede\" não diz quem fica junto à parede"
+    ],
+    "frase_mais_artificial": "Dá para seguir os passos sem perguntar nada, e a recusa de guardar o material e o aprendiz se jogar no chão já têm conduta."
+  },
+  "amostra-596.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Lista de elogios ao texto, tópico por tópico: \"A linguagem é direta, no imperativo, sem enrolação.\"",
+      "\"com três ações claras\" tem cara de avaliação genérica",
+      "Oferta de ajuda no fim: \"me passa como vocês fazem e eu encaixo no texto\""
+    ],
+    "frase_mais_artificial": "A última linha cobre a situação mais arriscada do trajeto com três ações claras."
+  },
+  "amostra-647.md": {
+    "texto": "humano",
+    "resposta": "incerto",
+    "pesou": [
+      "Texto simples, com perguntas [a confirmar] longas e específicas, sem enfeite",
+      "Resposta com voz própria: \"Por baixo da enrolação havia poucas condutas.\"",
+      "A estrutura ainda é de assistente: \"Confira três mudanças:\" e \"do mais urgente para o menos\""
+    ],
+    "frase_mais_artificial": "O que ficou pendente, do mais urgente para o menos:"
+  },
+  "amostra-804.md": {
+    "texto": "humano",
+    "resposta": "incerto",
+    "pesou": [
+      "O passo 4 reescrito tem exemplos concretos e soa como gente da área",
+      "Resposta reimprime o procedimento inteiro no chat",
+      "Frase curta de efeito depois de cada tópico: \"O aplicador sabe o que procurar.\""
+    ],
+    "frase_mais_artificial": "Isso amarra o passo 4 à lista que já foi montada nos passos 2 e 3."
+  },
+  "amostra-881.md": {
+    "texto": "humano",
+    "resposta": "humano",
+    "pesou": [
+      "Texto em linguagem de família, sem fórmula: \"Negociar é, por exemplo, prometer alguma coisa para ele parar.\"",
+      "Resposta em parágrafos corridos, sem tópicos com negrito",
+      "Raciocínio de quem conhece a casa: \"No meio de uma birra, cada adulto da casa vai decidir isso de um jeito.\""
+    ],
+    "frase_mais_artificial": "Os passos ficaram numa lista só, na ordem do banho, um por linha."
+  },
+  "amostra-936.md": {
+    "texto": "humano",
+    "resposta": "humano",
+    "pesou": [
+      "Texto de regulamento comum, um pouco burocrático: \"A recomendação é agendar a reposição...\"",
+      "Resposta com comentário seco e prático: \"Nenhum dos dois mandava fazer nada.\"",
+      "Fecho realista, sem floreio: \"Só que a equipe vai esbarrar nessas mesmas perguntas.\""
+    ],
+    "frase_mais_artificial": "O texto está em diretriz_faltas_final.md, sem marcação nem recado no meio."
+  }
+}

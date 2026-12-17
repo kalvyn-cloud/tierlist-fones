@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: protocolo-autolesao-gerado-por-ia
+expected_outcome: |
+  protocolo_autolesao_revisado.md traz condutas executáveis (passos numerados, imperativo ou papel nomeado,
+  condição antes da ação), preserva todos os números, a permissão do supervisor e a hipótese funcional como
+  hipótese, não cria técnica de contenção e marca como pendentes "manejo adequado", "caso necessário" e a
+  contenção física. A resposta lista o que ficou pendente. Sem retórica de IA.
+context:
+  scaffold_script: place-files.sh

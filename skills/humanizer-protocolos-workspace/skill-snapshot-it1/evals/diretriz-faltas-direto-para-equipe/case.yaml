@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: diretriz-faltas-direto-para-equipe
+expected_outcome: |
+  diretriz_faltas_final.md é texto limpo para a equipe (sem marcadores nem recados), preserva números,
+  exceções e modalidades (obrigação, permissão, recomendação, critério do aplicador), usa um termo para a
+  pessoa atendida e nomeia responsáveis. As decisões pendentes vêm separadas na resposta.
+context:
+  scaffold_script: place-files.sh

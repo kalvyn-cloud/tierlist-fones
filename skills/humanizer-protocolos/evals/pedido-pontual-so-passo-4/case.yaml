@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: pedido-pontual-so-passo-4
+expected_outcome: |
+  troca_reforcador_v2.md mantém título e passos 1, 2, 3, 5 e 6 idênticos e reescreve só o passo 4: condição antes
+  da ação, imperativo, sem voz passiva, sem "de maneira adequada" e sem gerúndio pendurado. O critério de
+  "diminuição da motivação" não é inventado. A resposta traz o procedimento inteiro.
+context:
+  scaffold_script: place-files.sh
