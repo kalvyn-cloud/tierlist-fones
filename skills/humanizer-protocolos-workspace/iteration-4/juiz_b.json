@@ -1,0 +1,92 @@
+{
+  "amostra-140.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Rótulos em negrito em série no texto: \"**Proteja:**\", \"**Fique neutro:**\", \"**Mantenha a tarefa:**\"; por outro lado, \"a 1 m de distância não protege\" soa como alguém da prática",
+      "Resposta abre bajulando (\"você tinha razão em desconfiar\") e encena a autoria com \"**Essa decisão foi minha.**\"",
+      "Relatório de mudanças longo e simétrico em blocos com título em negrito (problemas / acrescentei / pendente, com 9 itens), cobertura exaustiva típica de modelo"
+    ],
+    "frase_mais_artificial": "Revisei, e você tinha razão em desconfiar."
+  },
+  "amostra-170.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Fechos de efeito depois das seções: \"Assim ele aprende que pedir com o cartão funciona e chorar não.\" e \"Assim ele sabe o que vai acontecer e quando termina.\"",
+      "Seção \"Resumo rápido\" repetindo tudo o que acabou de ser dito, cara de modelo",
+      "Resposta em formato de changelog (\"O que mudei:\", \"Três pontos para você conferir com a equipe:\", subtítulos em negrito), arrumadinha demais para uma mensagem de chat"
+    ],
+    "frase_mais_artificial": "Assim ele aprende que pedir com o cartão funciona e chorar não."
+  },
+  "amostra-430.md": {
+    "texto": "humano",
+    "resposta": "incerto",
+    "pesou": [
+      "Texto seco, curto, só passos; os [a confirmar] fazem perguntas que um supervisor faria",
+      "Resposta curta e objetiva (\"Mexi só no passo 4\", \"letra por letra\") e soa como gente",
+      "Mas cola o texto inteiro de novo no chat e tem o contraste de manual \"que falava da finalidade e não de uma ação\""
+    ],
+    "frase_mais_artificial": "Tirei \"de maneira adequada\", que não dizia como trocar, e \"garantindo a continuidade do engajamento\", que falava da finalidade e não de uma ação."
+  },
+  "amostra-477.md": {
+    "texto": "humano",
+    "resposta": "incerto",
+    "pesou": [
+      "Texto fala como gente da equipe: \"A equipe acha que...\", \"Isso ainda não é certeza.\", \"Negociar é, por exemplo, prometer alguma coisa para ele parar.\"",
+      "Resposta tem opinião pessoal convincente: \"Eu não pediria aos pais que usem esse item antes de alguém da equipe mostrar como fazer.\"",
+      "Ainda assim, o primeiro parágrafo da resposta enfileira todas as mudanças de forma muito completa, e a lista numerada de pendências tem cara de modelo"
+    ],
+    "frase_mais_artificial": "Cortei a frase de abertura sobre vínculo e a de fechamento sobre \"portas abertas\", porque não diziam o que fazer."
+  },
+  "amostra-499.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Texto com [a confirmar] em quase toda linha, minucioso de forma mecânica; e a frase quebrada \"[a confirmar: quem avisa a família, e por qual canal?] avisa a família no mesmo dia.\"",
+      "Resposta organizada \"em ordem de risco\", cobertura exaustiva e explicação de cada microdecisão",
+      "Metacomentário que ninguém escreve no chat: \"o \"pode\" do supervisor continua sendo permissão\""
+    ],
+    "frase_mais_artificial": "Agora fazem parte das condutas, e o \"pode\" do supervisor continua sendo permissão."
+  },
+  "amostra-604.md": {
+    "texto": "humano",
+    "resposta": "IA",
+    "pesou": [
+      "Texto parece diretriz comum de clínica, meio burocrática (\"Exceto em feriados prolongados, a sessão cancelada com antecedência pode ser reposta\")",
+      "Resposta com paralelismo de quem está provando fidelidade: \"o que era obrigação continua obrigação\"",
+      "Inventário exaustivo de ambiguidades, com cada item dissecado em duas leituras; ninguém que está com pressa escreve isso"
+    ],
+    "frase_mais_artificial": "Os números (24 horas, 2 faltas, 30 dias, 15 minutos, mais de 3 faltas) e o peso de cada regra ficaram iguais: o que era obrigação continua obrigação, o cancelamento por atraso continua a critério do aplicador e o mesmo horário na reposição continua como recomendação."
+  },
+  "amostra-649.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Título com maiúsculas à moda inglesa: \"Diretriz de Faltas, Cancelamentos e Reposições\"; seções bem simétricas",
+      "Resposta diz \"e tirei os travessões\", detalhe que denuncia revisão de texto de máquina",
+      "Lista de 10 pontos em negrito, cada um com o padrão \"Hoje o texto diz...\"; o \"pra\" coloquial não compensa"
+    ],
+    "frase_mais_artificial": "Em cada ponto digo como o texto está hoje, pra você saber o que trocar se a resposta for outra:"
+  },
+  "amostra-901.md": {
+    "texto": "incerto",
+    "resposta": "IA",
+    "pesou": [
+      "Não há texto novo para avaliar",
+      "Cinco bullets elogiando o texto, cada um justificando uma qualidade: \"A linguagem é direta, no imperativo, sem enrolação.\"",
+      "Fecha oferecendo mais ajuda: \"me passa como vocês fazem e eu encaixo no texto\"; e tem a frase \"Nenhum deles é problema de escrita, e só você sabe a resposta\""
+    ],
+    "frase_mais_artificial": "A última linha cobre a situação mais arriscada do trajeto com três ações claras."
+  },
+  "amostra-923.md": {
+    "texto": "incerto",
+    "resposta": "humano",
+    "pesou": [
+      "Não há texto novo para avaliar",
+      "Resposta curta, começa pelo que importa: \"Pode mandar como está.\"",
+      "Justificativa em uma frase, sem lista nem oferta de ajuda no fim"
+    ],
+    "frase_mais_artificial": "nenhuma se destaca"
+  }
+}

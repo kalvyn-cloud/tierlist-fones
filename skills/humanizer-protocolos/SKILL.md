@@ -3,7 +3,7 @@ name: humanizer-protocolos
 description: "Revisa e reescreve protocolos, diretrizes, procedimentos, protocolos de condutas, POPs, rotinas e guias de orientação em português brasileiro. Remove sinais de texto gerado por IA e aplica princípios do ASD-STE100 adaptados ao português: uma ação por passo, condição antes da ação, agente visível, modalidade explícita (deve, pode), um termo por conceito e lacunas marcadas em vez de inventadas. Use sempre que pedirem para revisar, limpar, humanizar, simplificar, padronizar ou deixar mais claro para a equipe um texto operacional, inclusive rascunhos feitos por IA, mesmo que a pessoa não cite STE nem linguagem controlada. Não use para relatórios, artigos ou mensagens comuns."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   baseado-em: "ASD-STE100 Issue 9; Português Técnico Controlado 1.3.0; Lei 15.263/2025; ISO 24495-1:2023; humanizer 3.1.0; deai-text"
 ---
 
@@ -38,7 +38,7 @@ Equipe técnica, aplicador ou acompanhante terapêutico, gestão, família. O le
 
 ### Nível
 
-Cada trecho pode ter um nível diferente dentro do mesmo documento.
+Cada trecho pode ter um nível diferente dentro do mesmo documento. Num protocolo de condutas, toda conduta vira item numerado, inclusive prevenção, encerramento, registro e aviso; parágrafo fica para definição e justificativa.
 
 | Nível | Onde | Frase (meta) | Voz passiva | Sequência de 3+ ações |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ C. Forma do português: C1 verbo-suporte com nominalização · C2 "deve-se" e i
 
 Uma lacuna é qualquer informação de que o leitor precisa para executar e que a fonte não dá: quem faz, quanto tempo, qual critério, qual ação concreta, a quem encaminhar.
 
-- Por padrão, trate o texto como rascunho em revisão e escreva `[a confirmar: pergunta]` no ponto exato. A pergunta precisa ser respondível: "[a confirmar: após quantos minutos de choro contínuo o aplicador chama o supervisor?]", e não "[a confirmar: critério]".
+- Por padrão, trate o texto como rascunho em revisão e escreva `[a confirmar: pergunta]` no ponto exato. A pergunta precisa ser respondível: "[a confirmar: após quantos minutos de choro contínuo o aplicador chama o supervisor?]", e não "[a confirmar: critério]". A frase em volta do marcador continua inteira e legível: "Avise a família no mesmo dia [a confirmar: quem avisa e por qual canal?]", e não "[a confirmar: quem avisa?] avisa a família".
 - Se o pedido disser que o documento vai direto ao leitor final, deixe no texto a redação fiel mais próxima da fonte e liste a lacuna na seção "A confirmar", com a localização.
 - Se a lacuna está numa conduta de risco, diga na seção "A confirmar" que o protocolo não deveria ser aplicado antes da resposta.
 - Em conversa interativa, quando a lacuna bloqueia o texto inteiro, pergunte antes de reescrever.
@@ -136,7 +136,8 @@ A resposta passa pela mesma revisão anti-IA do texto, e tem um risco próprio: 
 
 - Comece pelo resultado: onde está o texto e se ele já pode ser usado.
 - Das mudanças, conte só as que o usuário precisa conferir: troca de termo, corte de conteúdo, regra que ficou mais ou menos forte, algo mantido de propósito. Edição de forma (voz ativa, condição antes da ação, travessão cortado) cabe numa frase ou nem aparece. Não justifique cada edição.
-- Ordene as pendências pelo que bloqueia: primeiro risco e quem age, depois o resto. Pendências pequenas podem ir juntas numa frase em vez de virar item.
+- Não relate o que ficou igual. Preservar números, prazos e modalidades é o mínimo, e anunciar isso ("o que era obrigação continua obrigação", "o pode continua sendo permissão") soa como quem precisa provar alguma coisa. Fale de modalidade só quando ela mudou ou quando a fonte era ambígua.
+- Ordene as pendências pelo que bloqueia: primeiro risco e quem age, depois o resto. Pendências pequenas podem ir juntas numa frase em vez de virar item. Escreva cada pendência como a pergunta que alguém precisa responder; só descreva leituras alternativas quando a escolha muda a regra, e numa frase.
 - Não abra concordando ou elogiando, não reconte o processo, não feche com frase de efeito nem oferecendo mais ajuda, e não use lista em que todo item começa com rótulo em negrito.
 - Se mudou pouco, diga em uma ou duas frases.
 

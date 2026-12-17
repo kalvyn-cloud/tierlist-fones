@@ -1,0 +1,18 @@
+{
+ "01": {
+  "passed": true,
+  "evidence": "título igual=True; passos diferentes=[]"
+ },
+ "02": {
+  "passed": true,
+  "evidence": "passo 4: '4. Se o aprendiz mostrar sinais de perder o interesse no item (por exemplo, recusar ou empurrar o item, demorar mais para responder ou parar de responder), troq'; proibidos=[]"
+ },
+ "04": {
+  "passed": true,
+  "evidence": "passos=['1', '2', '3', '4', '5', '6']"
+ },
+ "05": {
+  "passed": true,
+  "evidence": "passos na resposta=['1', '2', '3', '4', '5', '6']"
+ }
+}

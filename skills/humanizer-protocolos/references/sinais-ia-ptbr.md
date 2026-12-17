@@ -75,6 +75,7 @@ A resposta também é texto que o usuário lê. Os mesmos sinais valem, com algu
 - Vocabulário interno do método vazando ("considerei como leitor", "nível estrito", "padrão A3", "zona protegida").
 - Autoavaliação ("o texto está limpo", "pronto pra ir", "sem enrolação") e frase de efeito no fim de um item ("O aplicador sabe o que procurar.", "cada pessoa vai preencher do seu jeito").
 - Pendências em lista longa sem hierarquia, todas com o mesmo peso.
+- Garantia de fidelidade em paralelismo ("o que era obrigação continua obrigação", "os números ficaram iguais"). Diga só o que mudou.
 
 ## Falsos positivos
 

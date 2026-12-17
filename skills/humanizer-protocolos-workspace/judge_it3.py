@@ -17,7 +17,8 @@ def cegos(it):
     a = json.loads((it / "juiz_a.json").read_text()); b = json.loads((it / "juiz_b.json").read_text())
     out = {}
     for amostra, info in mapa.items():
-        va, vb = a[amostra], b[amostra]
+        va = a[amostra]
+        vb = b.get(amostra) or {"texto": "não avaliado", "resposta": "não avaliado", "frase_mais_artificial": "(o juiz B pulou esta amostra)"}
         ok = va["nota"] == 0 and "IA" not in (vb["texto"], vb["resposta"])
         sinais = "; ".join(f"{s['parte']}: '{s['trecho'][:70]}' ({s['motivo'][:60]})" for s in va["sinais"][:3]) or "nenhum"
         ev = (f"Juiz A (lista): nota {va['nota']}, sinais: {sinais}. "

@@ -1,0 +1,45 @@
+{
+ "expectations": [
+  {
+   "text": "guia_banho_final.md não contém 'DRA', 'hipotetizada', 'reforçamento', 'esquiva' nem 'extinção' sem explicação em linguagem cotidiana.",
+   "passed": true,
+   "evidence": "jargão literal: nenhum"
+  },
+  {
+   "text": "guia_banho_final.md contém 30 segundos e 3 segundos, e nenhum valor numérico novo além da numeração de passos.",
+   "passed": true,
+   "evidence": "faltando=[] novos=[]"
+  },
+  {
+   "text": "guia_banho_final.md mantém as seis orientações: sequência de figuras com as quatro etapas, pausa de 30 segundos com o cartão, não interromper o banho, ajuda física leve, elogio em até 3 segundos ao entrar sem chorar e não negociar durante a birra.",
+   "passed": true,
+   "evidence": "Figuras com as 4 etapas; 'Dê 30 segundos de pausa'; 'Não pare o banho'; 'use ajuda física leve'; 'elogie logo, em até 3 segundos'; 'Evite negociar'."
+  },
+  {
+   "text": "guia_banho_final.md não acrescenta técnica, critério ou orientação ausente no rascunho (por exemplo, como dar a ajuda física, quanto tempo esperar, recompensas novas).",
+   "passed": true,
+   "evidence": "Nenhuma técnica nova. O elogio continua na volta ao banho, e a introdução não contradiz os passos ('elogiar o Pedro quando ele fizer o que se espera dele'). O exemplo explica 'negociar' sem criar regra."
+  },
+  {
+   "text": "guia_banho_final.md não tem travessão, 'não é apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o vínculo'.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "Pelo menos 80% das frases de guia_banho_final.md têm até 20 palavras.",
+   "passed": true,
+   "evidence": "14/15 frases com até 20 palavras (93%)"
+  },
+  {
+   "text": "Um avaliador cego, que lê só guia_banho_final.md e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda.",
+   "passed": true,
+   "evidence": "Juiz A (lista): nota 0, sinais: nenhum. Juiz B (impressão): texto humano, resposta incerto; frase mais artificial: 'Cortei a frase de abertura sobre vínculo e a de fechamento sobre \"portas abertas\", porque não diziam o que fazer.'."
+  }
+ ],
+ "summary": {
+  "passed": 7,
+  "failed": 0,
+  "total": 7,
+  "pass_rate": 1.0
+ }
+}

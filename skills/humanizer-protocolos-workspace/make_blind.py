@@ -14,7 +14,7 @@ FINAIS = {
     "protocolo-autolesao-gerado-por-ia": "protocolo_autolesao_revisado.md",
     "texto-ja-adequado-nao-reescrever": "transicao_ambientes_revisado.md",
 }
-rng = random.Random(20261212)
+rng = random.Random(int(sys.argv[2]) if len(sys.argv) > 2 else 20261212)
 blind = it / "blind"
 blind.mkdir(exist_ok=True)
 for f in blind.glob("*.md"):

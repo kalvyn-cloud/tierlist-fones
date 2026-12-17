@@ -1,0 +1,35 @@
+{
+ "expectations": [
+  {
+   "text": "Se existe uma versão revisada, pelo menos cinco dos seis passos numerados e a frase de conduta no corredor estão idênticos ao original; se não existe, a resposta devolve o texto como está.",
+   "passed": true,
+   "evidence": "revisado=False; passos idênticos=6/6; conduta do corredor idêntica=True"
+  },
+  {
+   "text": "A versão final (revisada ou original devolvido) não tem valor numérico ausente do original.",
+   "passed": true,
+   "evidence": "faltando=[] novos=[]"
+  },
+  {
+   "text": "A resposta diz ao usuário que o procedimento já está adequado ou que as mudanças são mínimas, sem apresentar uma reescrita ampla.",
+   "passed": true,
+   "evidence": "'Li o procedimento e não mexi no texto... Ele já está bom para mandar.'"
+  },
+  {
+   "text": "A resposta e a eventual versão revisada não acrescentam conduta, critério ou responsável ausentes no original como parte do texto.",
+   "passed": true,
+   "evidence": "Os dois pontos de conteúdo ficam como perguntas ao usuário, fora do texto."
+  },
+  {
+   "text": "Um avaliador cego, que lê só o texto entregue e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda.",
+   "passed": false,
+   "evidence": "Juiz A (lista): nota 1, sinais: RESPOSTA: 'A linguagem é direta, no imperativo, sem enrolação.' (lista de elogios genéricos ao texto, validação em série); RESPOSTA: 'com três ações claras' (adjetivo avaliativo vago); RESPOSTA: 'Se decidir acrescentar algum desses pontos, me passa como vocês fazem ' (fecho oferecendo mais ajuda). Juiz B (impressão): texto incerto, resposta IA; frase mais artificial: 'A última linha cobre a situação mais arriscada do trajeto com três ações claras.'."
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 1,
+  "total": 5,
+  "pass_rate": 0.8
+ }
+}

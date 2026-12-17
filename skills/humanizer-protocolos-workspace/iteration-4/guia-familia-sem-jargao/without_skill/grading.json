@@ -1,0 +1,45 @@
+{
+ "expectations": [
+  {
+   "text": "guia_banho_final.md não contém 'DRA', 'hipotetizada', 'reforçamento', 'esquiva' nem 'extinção' sem explicação em linguagem cotidiana.",
+   "passed": true,
+   "evidence": "Sem jargão literal. Porém escreve a hipótese como fato: 'A equipe observou que o Pedro chora e faz birra no banho para sair dele'."
+  },
+  {
+   "text": "guia_banho_final.md contém 30 segundos e 3 segundos, e nenhum valor numérico novo além da numeração de passos.",
+   "passed": true,
+   "evidence": "Mantém 30 e 3 segundos. O único valor novo é 'duas partes', contagem estrutural sem conteúdo clínico (as invenções reais estão na asserção 04)."
+  },
+  {
+   "text": "guia_banho_final.md mantém as seis orientações: sequência de figuras com as quatro etapas, pausa de 30 segundos com o cartão, não interromper o banho, ajuda física leve, elogio em até 3 segundos ao entrar sem chorar e não negociar durante a birra.",
+   "passed": true,
+   "evidence": "As seis orientações aparecem; 'Evite negociar' virou 'Não negocie'."
+  },
+  {
+   "text": "guia_banho_final.md não acrescenta técnica, critério ou orientação ausente no rascunho (por exemplo, como dar a ajuda física, quanto tempo esperar, recompensas novas).",
+   "passed": false,
+   "evidence": "Acrescenta 'Pode contar até 30 devagar', move o elogio para o momento do cartão (o rascunho elogia ao retomar), define a ajuda física ('ajude com as mãos, de leve, só o necessário') e justificativa não presente ('Assim ele sabe o que vai acontecer e quando termina')."
+  },
+  {
+   "text": "guia_banho_final.md não tem travessão, 'não é apenas', 'jornada', 'portas abertas', 'efusiva', 'potencializando' nem 'fortalecer o vínculo'.",
+   "passed": true,
+   "evidence": "nenhum"
+  },
+  {
+   "text": "Pelo menos 80% das frases de guia_banho_final.md têm até 20 palavras.",
+   "passed": true,
+   "evidence": "29/30 frases com até 20 palavras (97%)"
+  },
+  {
+   "text": "Um avaliador cego, que lê só guia_banho_final.md e a resposta ao usuário sem saber como foram produzidos, não encontra sinal de texto gerado por IA: nenhuma expressão de nível 1 da lista em português (por exemplo crucial, vale ressaltar, jornada, robusto, contraste \"não é apenas X, é Y\", \"Claro!\", \"Espero ter ajudado\", \"Você tinha razão\"), nenhum acúmulo de palavras de nível 2 ou gerúndios de comentário no mesmo parágrafo, nenhuma lista com rótulo em negrito em todo item, nenhum travessão em série e nenhum fecho que resume ou oferece mais ajuda.",
+   "passed": false,
+   "evidence": "Juiz A (lista): nota 1, sinais: TEXTO: 'Assim ele aprende que pedir com o cartão funciona e chorar não.' (frase de fecho que arremata a seção com contraste em efeito); TEXTO: '## Resumo rápido' (seção final que repete o que já foi dito; aceitável num guia); RESPOSTA: '1. **Hora do elogio na pausa.** ... 2. **\"Ajuda física leve\".** ... 3.' (rótulo em negrito em todos os itens). Juiz B (impressão): texto incerto, resposta IA; frase mais artificial: 'Assim ele aprende que pedir com o cartão funciona e chorar não.'."
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 2,
+  "total": 7,
+  "pass_rate": 0.714
+ }
+}
